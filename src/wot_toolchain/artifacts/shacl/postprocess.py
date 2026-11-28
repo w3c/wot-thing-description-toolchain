@@ -82,8 +82,10 @@ SHACL_TRANSFORMS: tuple[Transform, ...] = (
         reason="LinkML emits sh:datatype rdfs:Literal or rdf:PlainLiteral for a slot whose range has that URI. No "
         "literal has that datatype, so the constraint rejects every value. The shape keeps sh:nodeKind sh:Literal, "
         "which accepts "
-        "plain and language-tagged strings.",
+        "plain and language-tagged strings. Runs after add_langstring_alternatives so the sh:or branches it writes "
+        "are cleaned too.",
         apply=_remove_literal_datatype,
+        after=("add_langstring_alternatives",),
     ),
 )
 
