@@ -1,10 +1,17 @@
 """JSON-LD context generator for WoT schemas, a subclass of the LinkML context generator."""
 
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Self
 
 from linkml.generators.jsonldcontextgen import ContextGenerator
-from linkml_runtime.linkml_model.meta import ClassDefinitionName, SchemaDefinition, SlotDefinition
+from linkml_runtime.linkml_model.meta import (
+    LINKML,
+    ClassDefinition,
+    ClassDefinitionName,
+    SchemaDefinition,
+    SlotDefinition,
+)
 from linkml_runtime.utils.formatutils import underscore
 
 from .options import JsonLdContextOptions
@@ -23,7 +30,33 @@ class WotContextGenerator(ContextGenerator):
         """Build a generator for ``schema`` and its imports configured by ``options``."""
         return cls(schema, mergeimports=True, options=options)
 
+    def visit_schema(self, *args: object, **kwargs: object) -> None:
+        super().visit_schema(*args, **kwargs)
+        # The LinkML metamodel describes schemas, not instances, so its prefix has no use in a context.
+        self.emit_prefixes -= {prefix for prefix in self.emit_prefixes if self._is_metamodel(f"{prefix}:")}
+
+    def visit_class(self, cls: ClassDefinition) -> bool:
+        if self._is_metamodel(cls.class_uri):
+            return True
+        return bool(super().visit_class(cls))
+
+    def _is_metamodel(self, curie: str | None) -> bool:
+        """Return whether ``curie`` names a term of the LinkML metamodel."""
+        return curie is not None and str(self.namespaces.uri_for(curie)).startswith(str(LINKML))
+
+    @cached_property
+    def _slots_of_classes(self) -> frozenset[str]:
+        """The names of the slots that a class has, each also under the name of the slot that it refines."""
+        own = {str(name) for cls in self.schema.classes.values() for name in cls.slots}
+        refined = {
+            str(self.schema.slots[name].usage_slot_name) for name in own if self.schema.slots[name].usage_slot_name
+        }
+        return frozenset(own | refined)
+
     def visit_slot(self, aliased_slot_name: str, slot: SlotDefinition) -> None:
+        if slot.name not in self._slots_of_classes:
+            # No instance can hold a slot that no class has, so it gets no term.
+            return
         term = underscore(aliased_slot_name)
         before = self.context_body.get(term, _NO_TERM)
         super().visit_slot(aliased_slot_name, slot)

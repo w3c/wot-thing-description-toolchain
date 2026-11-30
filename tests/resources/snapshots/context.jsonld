@@ -10,9 +10,6 @@
     "AdditionalExpectedResponse": {
       "@id": "hctl:AdditionalExpectedResponse"
     },
-    "Any": {
-      "@id": "linkml:Any"
-    },
     "ArraySchema": {
       "@id": "jsonschema:ArraySchema"
     },
@@ -215,13 +212,6 @@
       "@id": "hasForm",
       "@type": "@id"
     },
-    "hasInstanceConfiguration": {
-      "@id": "hasInstanceConfiguration"
-    },
-    "hasInteractionAffordance": {
-      "@id": "hasInteractionAffordance",
-      "@type": "@id"
-    },
     "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "href": {
       "@id": "hctl:hasTarget",
@@ -261,7 +251,6 @@
     "language_value": {
       "@id": "language_value"
     },
-    "linkml": "https://w3id.org/linkml/",
     "links": {
       "@id": "hasLink",
       "@type": "@id"
@@ -334,9 +323,6 @@
     "properties": {
       "@id": "hasPropertyAffordance",
       "@type": "@id"
-    },
-    "propertyName": {
-      "@id": "jsonschema:propertyName"
     },
     "proxy": {
       "@id": "wotsec:proxy",
