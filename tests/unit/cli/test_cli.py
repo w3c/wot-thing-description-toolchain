@@ -232,3 +232,23 @@ def test_snippet_in_template_without_snippets_directory_is_rejected(tmp_path, ca
     result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
     assert result.exit_code != 0
     assert "simple-td" in caplog.text + result.output
+
+
+def test_class_defined_in_two_schemas_exits_4(tmp_path, caplog):
+    config = _one_ontology_config(tmp_path, "integer")
+    probe = yaml.safe_load((tmp_path / "probe.yaml").read_text(encoding="utf-8"))
+    probe["imports"] = [*probe.get("imports", []), "other"]
+    (tmp_path / "probe.yaml").write_text(yaml.safe_dump(probe), encoding="utf-8")
+    other = {
+        "id": "https://example.org/other",
+        "name": "other",
+        "prefixes": {"ot": "https://example.org/other#"},
+        "default_prefix": "ot",
+        "classes": {"Endpoint": {"class_uri": "ot:Endpoint"}},
+    }
+    (tmp_path / "other.yaml").write_text(yaml.safe_dump(other), encoding="utf-8")
+
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
+
+    assert result.exit_code == 4
+    assert "class 'Endpoint' is defined in schema 'other' and in schema 'probe'" in caplog.text
