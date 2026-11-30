@@ -9,14 +9,21 @@ from linkml_runtime.linkml_model.meta import (
     LINKML,
     ClassDefinition,
     ClassDefinitionName,
+    EnumDefinition,
     SchemaDefinition,
     SlotDefinition,
 )
 from linkml_runtime.utils.formatutils import underscore
+from linkml_runtime.utils.rdf_terms import type_term
+from rdflib import OWL, RDF, SKOS, XSD
 
 from .options import JsonLdContextOptions
 
 _NO_TERM = object()
+_STRING = "xsd:string"
+# Values of these datatypes are left as JSON-LD reads them: a language tag stays possible on text, and
+# a JSON number with a fraction would get the lexical form of a double, which is not a valid decimal.
+_UNCOERCED_DATATYPES = frozenset({str(RDF.PlainLiteral), str(RDF.langString), str(XSD.decimal)})
 
 
 @dataclass
@@ -40,6 +47,15 @@ class WotContextGenerator(ContextGenerator):
             return True
         return bool(super().visit_class(cls))
 
+    def _build_scoped_context(self, cls: ClassDefinition) -> dict[str, object]:
+        """Return the terms that ``cls`` coerces differently, leaving out the slots that hold enum values."""
+        scoped: dict[str, object] = super()._build_scoped_context(cls)
+        for name in (*cls.attributes, *cls.slot_usage):
+            if name in self.schema.slots and self.schema.slots[name].range in self.schema.enums:
+                # A class that narrows an enum slot to some of its strings restricts the values, not their kind.
+                scoped.pop(underscore(name), None)
+        return scoped
+
     def _is_metamodel(self, curie: str | None) -> bool:
         """Return whether ``curie`` names a term of the LinkML metamodel."""
         return curie is not None and str(self.namespaces.uri_for(curie)).startswith(str(LINKML))
@@ -59,7 +75,11 @@ class WotContextGenerator(ContextGenerator):
             return
         term = underscore(aliased_slot_name)
         before = self.context_body.get(term, _NO_TERM)
+        skos_was_used = self.namespaces.prefix_for(SKOS) in self.emit_prefixes
         super().visit_slot(aliased_slot_name, slot)
+        if not skos_was_used:
+            # LinkML adds this prefix for the enum value objects that `_coerce_values` drops.
+            self.emit_prefixes.discard(self.namespaces.prefix_for(SKOS))
         if term.startswith("@"):
             # A JSON-LD keyword cannot be redefined as a term; processors reject the whole context.
             self.context_body.pop(term, None)
@@ -67,6 +87,37 @@ class WotContextGenerator(ContextGenerator):
             self.context_body[term] = self.options.keyword_aliases[term]
         elif slot.identifier and self._is_map_key(slot):
             self._emit_map_key_term(term, slot, before)
+        elif not slot.usage_slot_name and isinstance(self.context_body.get(term), dict):
+            self._coerce_values(self.context_body[term], slot)
+
+    def _type_coercion(self, type_name: str) -> str | None:
+        """Return the datatype that values of ``type_name`` are coerced to; an IRI type gives an IRI literal."""
+        datatype = self.type_schemaview().induced_type(type_name).uri
+        return None if str(self.namespaces.uri_for(datatype)) in _UNCOERCED_DATATYPES else str(datatype)
+
+    def _coerce_values(self, definition: dict[str, object], slot: SlotDefinition) -> None:
+        """Set the coercion of ``definition`` where it depends on the slot and not only on its type."""
+        if slot.range in self.schema.enums:
+            aliases = self._value_aliases(self.schema.enums[slot.range])
+            definition["@type"] = "@vocab" if aliases else _STRING
+            definition.pop("@context", None)
+            if aliases:
+                definition["@context"] = aliases
+        elif slot.range in self.schema.classes:
+            if self._is_metamodel(self.schema.classes[slot.range].class_uri):
+                # Any value fits a metamodel class such as `linkml:Any`, so no coercion holds for all of them.
+                definition.pop("@type", None)
+        elif self._is_object_property(slot) and type_term(self.type_schemaview(), slot.range).kind.is_node:
+            definition["@type"] = "@id"
+
+    @staticmethod
+    def _value_aliases(enum: EnumDefinition) -> dict[str, str]:
+        """Return the term per value of ``enum`` that names its ``meaning``, or nothing unless every value has one."""
+        values = enum.permissible_values.values()
+        return {str(value.text): str(value.meaning) for value in values} if all(v.meaning for v in values) else {}
+
+    def _is_object_property(self, slot: SlotDefinition) -> bool:
+        return any(str(self.namespaces.uri_for(iri)) == str(OWL.ObjectProperty) for iri in slot.implements)
 
     def _emit_map_key_term(self, term: str, slot: SlotDefinition, before: object) -> None:
         """Emit the term of an identifier whose value is the key of a JSON map, not the IRI of a node."""

@@ -119,22 +119,24 @@
       "@type": "@id"
     },
     "alg": {
-      "@id": "wotsec:alg"
+      "@id": "wotsec:alg",
+      "@type": "xsd:string"
     },
     "allOf": {
-      "@id": "wotsec:allOf"
+      "@id": "wotsec:allOf",
+      "@type": "xsd:string"
     },
     "anchor": {
       "@id": "hctl:hasAnchor",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "authorization": {
       "@id": "wotsec:authorization",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "base": {
       "@id": "baseURI",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "bcp47": {
       "@id": "https://tools.ietf.org/html/bcp47",
@@ -145,20 +147,23 @@
       "@type": "@id"
     },
     "const": {
-      "@id": "jsonschema:const",
-      "@type": "@id"
+      "@id": "jsonschema:const"
     },
     "contentCoding": {
-      "@id": "hctl:forContentCoding"
+      "@id": "hctl:forContentCoding",
+      "@type": "xsd:string"
     },
     "contentEncoding": {
-      "@id": "jsonschema:contentEncoding"
+      "@id": "jsonschema:contentEncoding",
+      "@type": "xsd:string"
     },
     "contentMediaType": {
-      "@id": "jsonschema:contentMediaType"
+      "@id": "jsonschema:contentMediaType",
+      "@type": "xsd:string"
     },
     "contentType": {
-      "@id": "hctl:forContentType"
+      "@id": "hctl:forContentType",
+      "@type": "xsd:string"
     },
     "created": {
       "@id": "dcterms:created",
@@ -174,39 +179,36 @@
     },
     "dcterms": "http://purl.org/dc/terms/",
     "default": {
-      "@id": "jsonschema:default",
-      "@type": "@id"
+      "@id": "jsonschema:default"
     },
     "description": {
-      "@id": "description",
-      "@type": "rdf:PlainLiteral"
+      "@id": "description"
     },
     "descriptions": {
       "@id": "descriptionInLanguage",
       "@type": "@id"
     },
     "enum": {
-      "@id": "jsonschema:enum",
-      "@type": "@id"
+      "@id": "jsonschema:enum"
     },
     "events": {
       "@id": "hasEventAffordance",
       "@type": "@id"
     },
     "exclusiveMaximum": {
-      "@id": "jsonschema:exclusiveMaximum",
-      "@type": "xsd:decimal"
+      "@id": "jsonschema:exclusiveMaximum"
     },
     "exclusiveMinimum": {
-      "@id": "jsonschema:exclusiveMinimum",
-      "@type": "xsd:decimal"
+      "@id": "jsonschema:exclusiveMinimum"
     },
     "flow": {
-      "@id": "wotsec:flow"
+      "@id": "wotsec:flow",
+      "@type": "xsd:string"
     },
     "foaf": "http://xmlns.com/foaf/0.1/",
     "format": {
-      "@id": "jsonschema:format"
+      "@id": "jsonschema:format",
+      "@type": "xsd:string"
     },
     "forms": {
       "@id": "hasForm",
@@ -215,10 +217,11 @@
     "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "href": {
       "@id": "hctl:hasTarget",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "hreflang": {
-      "@id": "hctl:hasHreflang"
+      "@id": "hctl:hasHreflang",
+      "@type": "xsd:string"
     },
     "id": "@id",
     "idempotent": {
@@ -226,22 +229,20 @@
       "@type": "xsd:boolean"
     },
     "identity": {
-      "@id": "wotsec:identity"
+      "@id": "wotsec:identity",
+      "@type": "xsd:string"
     },
     "in": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "wotsec:in"
+      "@id": "wotsec:in",
+      "@type": "xsd:string"
     },
     "input": {
       "@id": "hasInputSchema",
       "@type": "@id"
     },
     "instance": {
-      "@id": "instance"
+      "@id": "instance",
+      "@type": "xsd:string"
     },
     "items": {
       "@id": "jsonschema:items",
@@ -249,7 +250,8 @@
     },
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
     "language_value": {
-      "@id": "language_value"
+      "@id": "language_value",
+      "@type": "xsd:string"
     },
     "links": {
       "@id": "hasLink",
@@ -264,8 +266,7 @@
       "@type": "xsd:nonNegativeInteger"
     },
     "maximum": {
-      "@id": "jsonschema:maximum",
-      "@type": "xsd:decimal"
+      "@id": "jsonschema:maximum"
     },
     "minItems": {
       "@id": "jsonschema:minItems",
@@ -276,19 +277,18 @@
       "@type": "xsd:nonNegativeInteger"
     },
     "minimum": {
-      "@id": "jsonschema:minimum",
-      "@type": "xsd:decimal"
+      "@id": "jsonschema:minimum"
     },
     "model": {
-      "@id": "model"
+      "@id": "model",
+      "@type": "xsd:string"
     },
     "modified": {
       "@id": "dcterms:modified",
       "@type": "xsd:dateTime"
     },
     "multipleOf": {
-      "@id": "jsonschema:multipleOf",
-      "@type": "xsd:decimal"
+      "@id": "jsonschema:multipleOf"
     },
     "name": {
       "@id": "name"
@@ -298,15 +298,32 @@
       "@type": "xsd:boolean"
     },
     "oneOf": {
-      "@id": "wotsec:oneOf"
+      "@id": "wotsec:oneOf",
+      "@type": "xsd:string"
     },
     "op": {
       "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
+        "cancelaction": "td:cancelAction",
+        "invokeaction": "td:invokeAction",
+        "observeallproperties": "td:observeAllProperties",
+        "observeproperty": "td:observeProperty",
+        "queryaction": "td:queryAction",
+        "queryallactions": "td:queryAllActions",
+        "readallproperties": "td:readAllProperties",
+        "readmultipleproperties": "td:readMultipleProperties",
+        "readproperty": "td:readProperty",
+        "subscribeallevents": "td:subscribeAllEvents",
+        "subscribeevent": "td:subscribeEvent",
+        "unobserveallproperties": "td:unobserveAllProperties",
+        "unobserveproperty": "td:unobserveProperty",
+        "unsubscribeallevents": "td:unsubscribeAllEvents",
+        "unsubscribeevent": "td:unsubscribeEvent",
+        "writeallproperties": "td:writeAllProperties",
+        "writemultipleproperties": "td:writeMultipleProperties",
+        "writeproperty": "td:writeProperty"
       },
-      "@id": "hctl:hasOperationType"
+      "@id": "hctl:hasOperationType",
+      "@type": "@vocab"
     },
     "output": {
       "@id": "hasOutputSchema",
@@ -314,11 +331,12 @@
     },
     "owl": "http://www.w3.org/2002/07/owl#",
     "pattern": {
-      "@id": "jsonschema:pattern"
+      "@id": "jsonschema:pattern",
+      "@type": "xsd:string"
     },
     "profile": {
       "@id": "followsProfile",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "properties": {
       "@id": "hasPropertyAffordance",
@@ -326,15 +344,11 @@
     },
     "proxy": {
       "@id": "wotsec:proxy",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "qop": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "wotsec:qop"
+      "@id": "wotsec:qop",
+      "@type": "xsd:string"
     },
     "qudt": "http://qudt.org/schema/qudt/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -345,13 +359,15 @@
     },
     "refresh": {
       "@id": "wotsec:refresh",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "rel": {
-      "@id": "hctl:hasRelationType"
+      "@id": "hctl:hasRelationType",
+      "@type": "xsd:string"
     },
     "required": {
-      "@id": "jsonschema:required"
+      "@id": "jsonschema:required",
+      "@type": "xsd:string"
     },
     "response": {
       "@id": "hctl:returns",
@@ -371,14 +387,22 @@
     },
     "scheme": {
       "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
+        "apikey": "wotsec:APIKeySecurityScheme",
+        "auto": "wotsec:AutoSecurityScheme",
+        "basic": "wotsec:BasicSecurityScheme",
+        "bearer": "wotsec:BearerSecurityScheme",
+        "combo": "wotsec:ComboSecurityScheme",
+        "digest": "wotsec:DigestSecurityScheme",
+        "nosec": "wotsec:NoSecurityScheme",
+        "oauth2": "wotsec:OAuth2SecurityScheme",
+        "psk": "wotsec:PSKSecurityScheme"
       },
-      "@id": "wotsec:scheme"
+      "@id": "wotsec:scheme",
+      "@type": "@vocab"
     },
     "scopes": {
-      "@id": "wotsec:scopes"
+      "@id": "wotsec:scopes",
+      "@type": "xsd:string"
     },
     "security": {
       "@id": "hasSecurityConfiguration",
@@ -390,16 +414,13 @@
     },
     "shex": "http://www.w3.org/ns/shex#",
     "sizes": {
-      "@id": "hctl:hasSizes"
+      "@id": "hctl:hasSizes",
+      "@type": "xsd:string"
     },
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "subprotocol": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "hctl:forSubProtocol"
+      "@id": "hctl:forSubProtocol",
+      "@type": "xsd:string"
     },
     "subscription": {
       "@id": "hasSubscriptionSchema",
@@ -411,7 +432,7 @@
     },
     "support": {
       "@id": "supportContact",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "synchronous": {
       "@id": "isSynchronous",
@@ -419,8 +440,7 @@
     },
     "td": "https://www.w3.org/2019/wot/td#",
     "title": {
-      "@id": "title",
-      "@type": "rdf:PlainLiteral"
+      "@id": "title"
     },
     "titles": {
       "@id": "titleInLanguage",
@@ -429,15 +449,20 @@
     "tm": "https://www.w3.org/2019/wot/tm#",
     "token": {
       "@id": "wotsec:token",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "type": {
       "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
+        "array": "jsonschema:ArraySchema",
+        "boolean": "jsonschema:BooleanSchema",
+        "integer": "jsonschema:IntegerSchema",
+        "null": "jsonschema:NullSchema",
+        "number": "jsonschema:NumberSchema",
+        "object": "jsonschema:ObjectSchema",
+        "string": "jsonschema:StringSchema"
       },
-      "@id": "jsonschema:type"
+      "@id": "jsonschema:type",
+      "@type": "@vocab"
     },
     "unit": {
       "@id": "qudt:unit",
