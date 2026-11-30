@@ -1,5 +1,6 @@
 {
   "@context": {
+    "@version": 1.1,
     "@vocab": "https://www.w3.org/2019/wot/td#",
     "APIKeySecurityScheme": {
       "@id": "wotsec:APIKeySecurityScheme"
@@ -74,9 +75,6 @@
     "Link": {
       "@id": "hctl:Link"
     },
-    "MultiLanguage": {
-      "@id": "MultiLanguage"
-    },
     "NoSecurityScheme": {
       "@id": "wotsec:NoSecurityScheme"
     },
@@ -111,7 +109,9 @@
       "@id": "VersionInfo"
     },
     "actions": {
+      "@container": "@index",
       "@id": "hasActionAffordance",
+      "@index": "name",
       "@type": "@id"
     },
     "additionalResponses": {
@@ -185,14 +185,16 @@
       "@id": "description"
     },
     "descriptions": {
-      "@id": "descriptionInLanguage",
-      "@type": "@id"
+      "@container": "@language",
+      "@id": "descriptionInLanguage"
     },
     "enum": {
       "@id": "jsonschema:enum"
     },
     "events": {
+      "@container": "@index",
       "@id": "hasEventAffordance",
+      "@index": "name",
       "@type": "@id"
     },
     "exclusiveMaximum": {
@@ -249,10 +251,6 @@
       "@type": "@id"
     },
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
-    "language_value": {
-      "@id": "language_value",
-      "@type": "xsd:string"
-    },
     "links": {
       "@id": "hasLink",
       "@type": "@id"
@@ -291,7 +289,8 @@
       "@id": "jsonschema:multipleOf"
     },
     "name": {
-      "@id": "name"
+      "@id": "name",
+      "@type": "xsd:string"
     },
     "observable": {
       "@id": "isObservable",
@@ -339,7 +338,9 @@
       "@type": "xsd:anyURI"
     },
     "properties": {
+      "@container": "@index",
       "@id": "hasPropertyAffordance",
+      "@index": "name",
       "@type": "@id"
     },
     "proxy": {
@@ -382,6 +383,7 @@
       "@type": "@id"
     },
     "schemaDefinitions": {
+      "@container": "@id",
       "@id": "schemaDefinitions",
       "@type": "@id"
     },
@@ -409,6 +411,7 @@
       "@type": "@id"
     },
     "securityDefinitions": {
+      "@container": "@id",
       "@id": "definesSecurityScheme",
       "@type": "@id"
     },
@@ -443,8 +446,8 @@
       "@id": "title"
     },
     "titles": {
-      "@id": "titleInLanguage",
-      "@type": "@id"
+      "@container": "@language",
+      "@id": "titleInLanguage"
     },
     "tm": "https://www.w3.org/2019/wot/tm#",
     "token": {
@@ -469,7 +472,9 @@
       "@type": "@id"
     },
     "uriVariables": {
+      "@container": "@index",
       "@id": "hasUriTemplateSchema",
+      "@index": "name",
       "@type": "@id"
     },
     "vann": "http://purl.org/vocab/vann/",

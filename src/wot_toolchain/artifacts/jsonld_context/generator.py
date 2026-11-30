@@ -17,6 +17,8 @@ from linkml_runtime.utils.formatutils import underscore
 from linkml_runtime.utils.rdf_terms import type_term
 from rdflib import OWL, RDF, SKOS, XSD
 
+from ...errors import SchemaError
+from ...schema_utils import annotation_str_value
 from .options import JsonLdContextOptions
 
 _NO_TERM = object()
@@ -24,6 +26,8 @@ _STRING = "xsd:string"
 # Values of these datatypes are left as JSON-LD reads them: a language tag stays possible on text, and
 # a JSON number with a fraction would get the lexical form of a double, which is not a valid decimal.
 _UNCOERCED_DATATYPES = frozenset({str(RDF.PlainLiteral), str(RDF.langString), str(XSD.decimal)})
+_LANGUAGE_MAP = "@language"
+_CONTAINERS = frozenset({_LANGUAGE_MAP, "@id", "@index", "@set", "@list", "@graph", "@type"})
 
 
 @dataclass
@@ -31,6 +35,7 @@ class WotContextGenerator(ContextGenerator):
     """Emits a context whose terms expand instances to the triples that the ontology describes."""
 
     options: JsonLdContextOptions = field(default_factory=JsonLdContextOptions)
+    _map_key_terms: dict[str, str] = field(default_factory=dict, init=False, repr=False)
 
     @classmethod
     def from_options(cls, schema: SchemaDefinition, options: JsonLdContextOptions) -> Self:
@@ -41,9 +46,26 @@ class WotContextGenerator(ContextGenerator):
         super().visit_schema(*args, **kwargs)
         # The LinkML metamodel describes schemas, not instances, so its prefix has no use in a context.
         self.emit_prefixes -= {prefix for prefix in self.emit_prefixes if self._is_metamodel(f"{prefix}:")}
+        # Maps keyed by a property and terms scoped to a class are read only by JSON-LD 1.1 processors.
+        self.context_body["@version"] = 1.1
+
+    def end_schema(self, *args: object, **kwargs: object) -> str:
+        for term, definition in self.context_body.items():
+            if isinstance(definition, dict) and "@index" in definition:
+                definition["@index"] = self._map_key_term(term, definition["@index"])
+        return str(super().end_schema(*args, **kwargs))
+
+    def _map_key_term(self, term: str, index: str) -> str:
+        """Return the term of the map key slot that has the property ``index``, which coerces the keys of ``term``."""
+        iri = str(self.namespaces.uri_for(index))
+        if iri not in self._map_key_terms:
+            raise SchemaError(
+                f"term {term!r}: jsonld_index {index!r} is not the slot_uri of a slot that holds the key of a map."
+            )
+        return self._map_key_terms[iri]
 
     def visit_class(self, cls: ClassDefinition) -> bool:
-        if self._is_metamodel(cls.class_uri):
+        if self._is_metamodel(cls.class_uri) or cls.name in self._language_map_classes:
             return True
         return bool(super().visit_class(cls))
 
@@ -69,9 +91,18 @@ class WotContextGenerator(ContextGenerator):
         }
         return frozenset(own | refined)
 
+    @cached_property
+    def _language_map_classes(self) -> frozenset[str]:
+        """The names of the classes that only model the entries of a language map, which JSON-LD reads itself."""
+        ranges_by_use: dict[bool, set[str]] = {True: set(), False: set()}
+        for slot in self.schema.slots.values():
+            is_language_map = annotation_str_value(slot, "jsonld_container") == _LANGUAGE_MAP
+            ranges_by_use[is_language_map].update(self._class_ranges(slot))
+        return frozenset(ranges_by_use[True] - ranges_by_use[False])
+
     def visit_slot(self, aliased_slot_name: str, slot: SlotDefinition) -> None:
-        if slot.name not in self._slots_of_classes:
-            # No instance can hold a slot that no class has, so it gets no term.
+        if slot.name not in self._slots_of_classes or slot.owner in self._language_map_classes:
+            # No instance can hold a slot that no class has, or a slot of a language map entry, so it gets no term.
             return
         term = underscore(aliased_slot_name)
         before = self.context_body.get(term, _NO_TERM)
@@ -89,6 +120,7 @@ class WotContextGenerator(ContextGenerator):
             self._emit_map_key_term(term, slot, before)
         elif not slot.usage_slot_name and isinstance(self.context_body.get(term), dict):
             self._coerce_values(self.context_body[term], slot)
+            self._contain_values(self.context_body[term], slot)
 
     def _type_coercion(self, type_name: str) -> str | None:
         """Return the datatype that values of ``type_name`` are coerced to; an IRI type gives an IRI literal."""
@@ -111,6 +143,26 @@ class WotContextGenerator(ContextGenerator):
             definition["@type"] = "@id"
 
     @staticmethod
+    def _contain_values(definition: dict[str, object], slot: SlotDefinition) -> None:
+        """Set the container that the ``jsonld_container`` or ``jsonld_index`` annotation of ``slot`` asks for."""
+        container = annotation_str_value(slot, "jsonld_container")
+        index = annotation_str_value(slot, "jsonld_index")
+        if index and container:
+            raise SchemaError(f"slot {slot.name!r} has both 'jsonld_index' and 'jsonld_container'; state one of them.")
+        if index:
+            # The keys of the map become values of the property `index` on the nodes that the map holds.
+            definition["@container"], definition["@index"] = "@index", index
+        elif container:
+            if container not in _CONTAINERS:
+                raise SchemaError(
+                    f"slot {slot.name!r}: jsonld_container {container!r} is not one of {sorted(_CONTAINERS)}."
+                )
+            definition["@container"] = container
+            if container == _LANGUAGE_MAP:
+                # The values of a language map are language-tagged strings, not nodes.
+                definition.pop("@type", None)
+
+    @staticmethod
     def _value_aliases(enum: EnumDefinition) -> dict[str, str]:
         """Return the term per value of ``enum`` that names its ``meaning``, or nothing unless every value has one."""
         values = enum.permissible_values.values()
@@ -125,7 +177,12 @@ class WotContextGenerator(ContextGenerator):
         if declared_uri is not None:
             definition: dict[str, str] = {}
             self._build_element_id(definition, declared_uri)
+            coercion = self._type_coercion(slot.range) if slot.range in self.schema.types else None
+            if coercion:
+                # Without a datatype, a key would get the default language of the instance.
+                definition["@type"] = coercion
             self.context_body[term] = definition
+            self._map_key_terms[str(self.namespaces.uri_for(declared_uri))] = term
         elif before is _NO_TERM:
             del self.context_body[term]
         else:
