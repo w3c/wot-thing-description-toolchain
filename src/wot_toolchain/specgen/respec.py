@@ -55,6 +55,7 @@ def assemble(
         final_content = template_path.read_text(encoding="utf-8")
     for fragment in fragments_html:
         final_content = final_content.replace(placeholder, fragment, 1)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(final_content, encoding="utf-8")
     if final_content.count(placeholder) > 0:
         logging.warning(

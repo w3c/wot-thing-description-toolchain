@@ -127,6 +127,8 @@ classes:
         description: >-
           Directory of the section prose files. <Class>.html is shown after the vocabulary table of the class and
           <Class>.intro.html before it, in place of the class description.
+      figures:
+        description: Directory of hand-made figures of the specification, copied next to the class diagrams.
       snippets:
         description: Directory of the example snippets.
         required: true

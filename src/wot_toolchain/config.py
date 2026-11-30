@@ -38,6 +38,7 @@ class SpecConfig:
     output: Path
     sections: Mapping[str, Path]
     prose: Path | None
+    figures: Path | None
     snippets: Path
     glossary: Path
     extra_asserts: Path | None
@@ -143,12 +144,13 @@ def _vocabularies(path: Path, entries: list[dict[str, Any]]) -> tuple[Vocabulary
 def _spec(path: Path, spec: dict[str, Any], vocabularies: tuple[Vocabulary, ...]) -> SpecConfig:
     where = "/generators/spec"
     extra_asserts, assertions_csv = spec.get("extra_asserts"), spec.get("assertions_csv")
-    prose = spec.get("prose")
+    prose, figures = spec.get("prose"), spec.get("figures")
     return SpecConfig(
         template=_input(path, spec["template"], f"{where}/template", "file"),
         output=_output(path, spec["output"]),
         sections=_sections(path, spec["sections"], {vocabulary.schema for vocabulary in vocabularies}),
         prose=None if prose is None else _input(path, prose, f"{where}/prose", "directory"),
+        figures=None if figures is None else _input(path, figures, f"{where}/figures", "directory"),
         snippets=_input(path, spec["snippets"], f"{where}/snippets", "directory"),
         glossary=_input(path, spec["glossary"], f"{where}/glossary", "file"),
         extra_asserts=None if extra_asserts is None else _input(path, extra_asserts, f"{where}/extra_asserts", "file"),

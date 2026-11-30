@@ -161,7 +161,7 @@ When reviewing HTML changes, do not evaluate the entire document — scope the c
 | `tests` | The whole test suite: `uv run pytest` |
 | `deploy-pages` | Pushes to `main` only: publishes the tested `resources/gens/` to GitHub Pages once `tests` passes |
 
-The hand-drawn spec figures live in `resources/static/visualization/` (copied from `w3c/wot-thing-description`) and are copied into `resources/gens/visualization/` during `-d` generation.
+The hand-drawn spec figures live in `resources/static/visualization/` (copied from `w3c/wot-thing-description`). The config names the directory in `generators.spec.figures`; the spec build copies it into `resources/gens/static/visualization/`.
 
 ## Language Style
 

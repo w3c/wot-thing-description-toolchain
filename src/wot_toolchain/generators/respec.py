@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from functools import partial
 from html import escape
+from importlib.resources import files
 import logging
 import re
 import yaml
@@ -20,7 +21,7 @@ from ..specgen.respec import build_jinja_env, assemble
 from ..specgen.tables import collect_slot_rows
 from ..specgen.assertions import html_assertions_to_csv
 
-JINJA_TEMPLATE_DIR = Path('resources') / 'jinja_templates'
+JINJA_TEMPLATE_DIR = Path(str(files("wot_toolchain") / "specgen" / "templates"))
 CORE_SCHEMA_PLACEHOLDER = "%s"
 
 
@@ -226,10 +227,6 @@ def generate_respec_spec(
             section_classes_to_render = [
                 cls for cls in section_classes_to_render if cls not in non_core_classes
             ]
-        # Enforce 'Thing' first
-        if 'Thing' in section_classes_to_render:
-            section_classes_to_render.remove('Thing')
-            section_classes_to_render.insert(0, 'Thing')
         for cls in section_classes_to_render:
             cdef = sv.get_class(cls)
             if not cdef:

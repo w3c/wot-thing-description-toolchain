@@ -31,9 +31,6 @@ from .generators.respec import generate_respec_spec
 from .schema_utils import SchemaStore
 from .schema_utils import resolve_prefix_namespace
 
-# Hand-drawn spec figures copied from w3c/wot-thing-description visualization/.
-STATIC_VISUALIZATION_PATH = Path('resources') / 'static' / 'visualization'
-
 
 def _for_rdf(schema: SchemaDefinition) -> SchemaDefinition:
     """Return a copy of ``schema`` without "not empty" on optional slots, which SHACL would read as mandatory."""
@@ -147,9 +144,10 @@ def run_pipeline(config: Config) -> None:
             generate_visualizations(schema_view, store, diagrams, visualization_dir, config.diagram_range_labels)
 
     if config.spec is not None:
-        shutil.copytree(STATIC_VISUALIZATION_PATH, visualization_dir, dirs_exist_ok=True)
         logging.info("Starting ReSpec specification generation...")
         with _generation_errors("spec"):
+            if config.spec.figures is not None:
+                shutil.copytree(config.spec.figures, visualization_dir, dirs_exist_ok=True)
             generate_respec_spec(schema_view, store, config.spec, config.schema_prefixes)
         logging.info("ReSpec specification generation complete.")
 

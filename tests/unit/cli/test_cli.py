@@ -186,3 +186,22 @@ def test_one_property_with_one_range_in_two_classes_is_generated(tmp_path):
     assert list(ontology.objects(rdflib.URIRef("https://example.org/probe#local"), rdflib.RDFS.range)) == [
         rdflib.XSD.integer
     ]
+
+
+def test_spec_is_generated_from_another_working_directory(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    config = _config(tmp_path, "spec", output=str(tmp_path / "gens" / "index.html"))
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
+    assert result.exit_code == 0
+    assert (tmp_path / "gens" / "index.html").stat().st_size > 0
+    assert (tmp_path / "gens" / "static" / "visualization" / "binding-templates.svg").is_file()
+
+
+def test_spec_without_figures_copies_none(tmp_path):
+    config = _config(tmp_path, "spec", output=str(tmp_path / "gens" / "index.html"))
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    del data["generators"]["spec"]["figures"]
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
+    assert result.exit_code == 0
+    assert not (tmp_path / "gens" / "static").exists()
