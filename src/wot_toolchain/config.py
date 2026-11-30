@@ -10,6 +10,7 @@ from typing import Any, Literal
 import yaml
 from linkml.validator import validate
 
+from .artifacts.jsonld_context.options import JsonLdContextOptions
 from .artifacts.owl.options import MetadataProfile, OwlOptions, PermissibleValueKind
 from .errors import ConfigError
 
@@ -57,6 +58,7 @@ class Config:
     generators: tuple[str, ...]
     top_class: str | None
     jsonschema_profile: Path | None
+    jsonld_context: JsonLdContextOptions
     owl: OwlOptions
     vocabularies: tuple[Vocabulary, ...]
     diagram_range_labels: Mapping[str, str]
@@ -85,6 +87,7 @@ def load_config(path: Path) -> Config:
         jsonschema_profile=_input(path, generators["jsonschema"]["schema"], "/generators/jsonschema/schema", "file")
         if generators.get("jsonschema", {}).get("schema")
         else None,
+        jsonld_context=_jsonld_context_options(generators.get("jsonldcontext") or {}),
         owl=_owl_options(generators.get("owl") or {}),
         vocabularies=vocabularies,
         diagram_range_labels=_range_labels((generators.get("visualization") or {}).get("range_labels")),
@@ -111,6 +114,16 @@ def _read_yaml(path: Path) -> Any:
         return yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise ConfigError(f"{path}: config file is not valid YAML: {exc}") from exc
+
+
+def _jsonld_context_options(settings: dict[str, Any]) -> JsonLdContextOptions:
+    """Return the JSON-LD context options of the config; an alias is ``term: keyword`` or ``term: {keyword: keyword}``."""
+    aliases = settings.get("keyword_aliases") or {}
+    return JsonLdContextOptions(
+        keyword_aliases=MappingProxyType(
+            {term: entry if isinstance(entry, str) else entry["keyword"] for term, entry in aliases.items()}
+        )
+    )
 
 
 def _owl_options(settings: dict[str, Any]) -> OwlOptions:

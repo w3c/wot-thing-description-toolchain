@@ -77,7 +77,14 @@ classes:
       schema:
         description: LinkML schema that the JSON Schema is generated from instead of the root schema.
 
-  JsonLdContextSettings: {}
+  JsonLdContextSettings:
+    attributes:
+      keyword_aliases:
+        description: >-
+          Terms that stand for a JSON-LD keyword, such as id for @id. The slot of that name gets no IRI of its own.
+        range: KeywordAlias
+        multivalued: true
+        inlined: true
 
   ShaclSettings: {}
 
@@ -155,6 +162,16 @@ classes:
       schema:
         description: Path of the vocabulary schema whose tables fill the section.
         required: true
+
+  KeywordAlias:
+    attributes:
+      term:
+        description: Name of the slot, as written in the instances.
+        key: true
+      keyword:
+        description: JSON-LD keyword that the term stands for.
+        required: true
+        pattern: "^@[a-z]+$"
 
   RangeLabel:
     attributes:

@@ -11,7 +11,6 @@ from pathlib import Path
 
 from linkml.generators.jsonschemagen import JsonSchemaGenerator
 from linkml.generators.shaclgen import ShaclGenerator
-from linkml.generators.jsonldcontextgen import ContextGenerator
 from linkml.generators.linkmlgen import LinkmlGenerator
 from linkml_runtime.linkml_model import SchemaDefinition
 from linkml_runtime.utils.schemaview import SchemaView
@@ -19,6 +18,7 @@ from rdflib import URIRef
 
 from .config import Config
 from .errors import GenerationError, SchemaError, WotToolchainError
+from .artifacts.jsonld_context.generator import WotContextGenerator
 from .artifacts.jsonschema.generator import WotJsonSchemaGenerator
 from .artifacts.jsonschema.options import JsonSchemaOptions
 from .artifacts.jsonschema.postprocess import post_process_jsonschema
@@ -41,8 +41,9 @@ def _for_rdf(schema: SchemaDefinition) -> SchemaDefinition:
     return rdf_schema
 
 
-def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: Path, top_class: str | None) -> None:
+def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: Path, config: Config) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
+    top_class = config.top_class
 
     if generator == 'jsonschema':
         logging.info("Proceeding with LinkML to JSON Schema conversion")
@@ -66,7 +67,7 @@ def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: P
 
     elif generator == 'jsonldcontext':
         logging.info("Proceeding with LinkML to JSON-LD Context conversion")
-        context_generator = ContextGenerator(schema_view.schema, mergeimports=True)
+        context_generator = WotContextGenerator.from_options(schema_view.schema, config.jsonld_context)
         (output_dir / 'context.jsonld').write_text(context_generator.serialize())
         logging.info(f"JSON-LD context saved to {output_dir / 'context.jsonld'}")
 
@@ -135,7 +136,7 @@ def run_pipeline(config: Config) -> None:
             view = schema_view
             if generator == "jsonschema" and config.jsonschema_profile is not None:
                 view = store.view(config.jsonschema_profile, merge_imports=True)
-            _run_linkml_generator(view, generator, config.output_dir / generator, config.top_class)
+            _run_linkml_generator(view, generator, config.output_dir / generator, config)
 
     visualization_dir = config.output_dir / "static" / "visualization"
     if "visualization" in config.generators:

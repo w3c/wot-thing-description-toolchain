@@ -1,11 +1,5 @@
 {
   "@context": {
-    "@context": {
-      "@id": "@context"
-    },
-    "@type": {
-      "@id": "@type"
-    },
     "@vocab": "https://www.w3.org/2019/wot/td#",
     "APIKeySecurityScheme": {
       "@id": "wotsec:APIKeySecurityScheme"
@@ -236,10 +230,7 @@
     "hreflang": {
       "@id": "hctl:hasHreflang"
     },
-    "id": {
-      "@id": "id",
-      "@type": "@id"
-    },
+    "id": "@id",
     "idempotent": {
       "@id": "isIdempotent",
       "@type": "xsd:boolean"
@@ -267,7 +258,6 @@
       "@type": "@id"
     },
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
-    "language_tag": "@id",
     "language_value": {
       "@id": "language_value"
     },
@@ -311,7 +301,9 @@
       "@id": "jsonschema:multipleOf",
       "@type": "xsd:decimal"
     },
-    "name": "@id",
+    "name": {
+      "@id": "name"
+    },
     "observable": {
       "@id": "isObservable",
       "@type": "xsd:boolean"
@@ -410,7 +402,6 @@
       "@id": "definesSecurityScheme",
       "@type": "@id"
     },
-    "security_scheme_key": "@id",
     "shex": "http://www.w3.org/ns/shex#",
     "sizes": {
       "@id": "hctl:hasSizes"

@@ -27,6 +27,8 @@ generators:
     top_class: JsonThing
     schema: resources/schemas/profiles/td_jsonschema.yaml
   jsonldcontext:
+    keyword_aliases:
+      id: "@id"
   shacl:
   owl:
     metadata_profile: rdfs
