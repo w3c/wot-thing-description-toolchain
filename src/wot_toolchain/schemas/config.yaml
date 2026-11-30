@@ -130,11 +130,9 @@ classes:
       figures:
         description: Directory of hand-made figures of the specification, copied next to the class diagrams.
       snippets:
-        description: Directory of the example snippets.
-        required: true
+        description: Directory of the example snippets that the template refers to as %snippet('name')%.
       glossary:
         description: Path of the glossary used for cross-references.
-        required: true
       extra_asserts:
         description: >-
           Path of an HTML file listing assertions that are tested but are not in the specification.
