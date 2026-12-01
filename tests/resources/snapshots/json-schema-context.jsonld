@@ -75,11 +75,11 @@
     },
     "exclusiveMaximum": {
       "@id": "exclusiveMaximum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "exclusiveMinimum": {
       "@id": "exclusiveMinimum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "foaf": "http://xmlns.com/foaf/0.1/",
     "format": {
@@ -136,7 +136,7 @@
     },
     "maximum": {
       "@id": "maximum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "minItems": {
       "@id": "minItems",
@@ -148,11 +148,11 @@
     },
     "minimum": {
       "@id": "minimum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "multipleOf": {
       "@id": "multipleOf",
-      "@language": null
+      "@type": "xsd:double"
     },
     "oneOf": {
       "@context": {

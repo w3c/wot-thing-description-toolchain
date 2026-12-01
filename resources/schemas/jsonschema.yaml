@@ -72,31 +72,31 @@ slots:
     description: >-
       Specifies a minimum numeric value, representing an inclusive lower limit. Only applicable for associated number or integer types.
     slot_uri: jsonschema:minimum
-    range: decimal
+    range: double
   maximum:
     description: >-
       Specifies a maximum numeric value, representing an inclusive upper limit.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:maximum
-    range: decimal
+    range: double
   exclusiveMinimum:
     description: >-
       Specifies a minimum numeric value, representing an exclusive lower limit.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:exclusiveMinimum
-    range: decimal
+    range: double
   exclusiveMaximum:
     description: >-
       Specifies a maximum numeric value, representing an exclusive upper limit.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:exclusiveMaximum
-    range: decimal
+    range: double
   multipleOf:
     description: >-
       Specifies the multipleOf value number. The value must strictly greater than 0.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:multipleOf
-    range: decimal
+    range: double
     minimum_value: 0
     none_of:
       - equals_number: 0

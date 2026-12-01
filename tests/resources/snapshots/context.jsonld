@@ -319,11 +319,11 @@
     },
     "exclusiveMaximum": {
       "@id": "jsonschema:exclusiveMaximum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "exclusiveMinimum": {
       "@id": "jsonschema:exclusiveMinimum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "flow": {
       "@id": "wotsec:flow",
@@ -451,7 +451,7 @@
     },
     "maximum": {
       "@id": "jsonschema:maximum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "minItems": {
       "@id": "jsonschema:minItems",
@@ -463,7 +463,7 @@
     },
     "minimum": {
       "@id": "jsonschema:minimum",
-      "@language": null
+      "@type": "xsd:double"
     },
     "model": {
       "@id": "model",
@@ -475,7 +475,7 @@
     },
     "multipleOf": {
       "@id": "jsonschema:multipleOf",
-      "@language": null
+      "@type": "xsd:double"
     },
     "name": {
       "@id": "name",
