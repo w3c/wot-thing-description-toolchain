@@ -153,8 +153,27 @@ class SchemaStore:
         """Return the shared view of ``schema_path``; callers must not mutate it or its schema."""
         key = (schema_path.resolve(), merge_imports)
         if key not in self._views:
+            if merge_imports:
+                _require_one_definition_per_name(self.view(schema_path, merge_imports=False))
             self._views[key] = SchemaView(str(schema_path), merge_imports=merge_imports)
         return self._views[key]
+
+
+_ELEMENT_KINDS = {"classes": "class", "slots": "slot", "enums": "enum", "types": "type"}
+
+
+def _require_one_definition_per_name(sv: SchemaView) -> None:
+    """Reject a name that two schemas of the import closure define, since merging keeps only one of them."""
+    for collection, kind in _ELEMENT_KINDS.items():
+        defined_in: dict[str, str] = {}
+        for schema_name in sv.imports_closure():
+            for name in getattr(sv.schema_map[schema_name], collection):
+                if name in defined_in:
+                    raise SchemaError(
+                        f"{kind} {name!r} is defined in schema {defined_in[name]!r} and in schema {schema_name!r}; "
+                        "LinkML keeps only one definition per name, whatever the prefix."
+                    )
+                defined_in[name] = schema_name
 
 
 def load_schema_view(store: SchemaStore, schema_path: Path, *, merge_imports: bool) -> SchemaView:

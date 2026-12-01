@@ -200,32 +200,27 @@ def generate_respec_spec(
 
     prose = SectionProse(spec.prose, process_description, {"enum_rows": partial(_enum_rows, sv, process_description)})
 
-    file_to_classes: Dict[str, List[str]] = {}
-    for section_path in spec.sections.values():
+    section_classes: Dict[str, List[str]] = {}
+    for section_id, section_path in spec.sections.items():
         try:
             section_sv = store.view(section_path, merge_imports=False)
         except (yaml.YAMLError, OSError) as e:
             raise SchemaError(f"{section_path}: section schema could not be loaded: {e}") from e
-        file_to_classes[section_path.name] = list(section_sv.all_classes(imports=False).keys())
+        section_classes[section_id] = list(section_sv.all_classes(imports=False).keys())
 
-    # Identify all non-core classes (defined outside the primary TD schema)
-    non_core_classes: set[str] = set()
-    try:
-        core_section_id = next(iter(spec.sections.keys()))
-    except StopIteration:
-        core_section_id = None
-
-    for section_id, section_path in spec.sections.items():
-        if section_id != core_section_id:
-            non_core_classes.update(file_to_classes.get(section_path.name, []))
+    # A class that the first section schema shares with a later one is rendered in the later section only.
+    first_section_id = next(iter(spec.sections), None)
+    classes_of_later_sections = {
+        cls for section_id, classes in section_classes.items() if section_id != first_section_id for cls in classes
+    }
     sections_content: List[str] = []
     for section_id, section_path in spec.sections.items():
-        section_classes_to_render = file_to_classes.get(section_path.name, [])
+        section_classes_to_render = section_classes[section_id]
         schema_prefix = schema_prefixes[section_path]
         sections_html: List[str] = []
-        if section_id == core_section_id and core_section_id is not None:
+        if section_id == first_section_id:
             section_classes_to_render = [
-                cls for cls in section_classes_to_render if cls not in non_core_classes
+                cls for cls in section_classes_to_render if cls not in classes_of_later_sections
             ]
         for cls in section_classes_to_render:
             cdef = sv.get_class(cls)

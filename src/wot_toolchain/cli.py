@@ -44,7 +44,7 @@ extra_asserts_option = click.option('--extra-asserts',
               help="Log more. -v shows progress messages, -vv also shows debug messages.")
 @click.option("-q", "--quiet", is_flag=True, help="Log errors only. Wins over -v.")
 def main(verbose: int, quiet: bool) -> None:
-    """Generate the W3C Web of Things Thing Description artifacts from LinkML schemas."""
+    """Generate W3C Web of Things artifacts from LinkML schemas."""
     logger = logging.getLogger()
     if verbose >= 2:
         logger.setLevel(level=logging.DEBUG)
