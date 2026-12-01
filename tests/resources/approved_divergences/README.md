@@ -13,6 +13,9 @@ assertion wording. Use `snippets.yaml` only when a complete generated TD or TM
 must differ from an illustrative upstream inline example.
 Use `owl.yaml` for terms of the generated ontology and `jsonld_context.yaml`
 for terms of the generated JSON-LD context that differ from the upstream files.
+In `jsonld_context.yaml` an entry with `review: proposed` records the current
+output and awaits a ruling; a term listed under `absent` is one the generated
+context does not define.
 
 Do not add an entry for a semantic change to a normative requirement without
 Working Group agreement. Remove an entry when upstream aligns or when the

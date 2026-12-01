@@ -4,8 +4,11 @@ upstream:
   artifact: context/td-context-1.1.jsonld
   revision: 7fe7899f
 policy: >-
-  Entries are terms of the generated JSON-LD context that differ on purpose from the upstream context, each
-  reviewed. A term is named by its key, a term of a scoped context by the keys that lead to it.
+  Entries cover every difference between the generated JSON-LD context and the upstream context. An entry
+  with review approved is a difference the maintainers ruled on; an entry with review proposed records the
+  current output and awaits a ruling. A term is named by its key, a term of a scoped context by the keys
+  that lead to it. A key under absent is defined by no context; a path under absent is not defined by that
+  scoped context.
 divergences:
   - id: jsonld-numeric-keywords-double
     category: semantic-correction
@@ -51,6 +54,7 @@ divergences:
       terms:
         title: {"@id": "title"}
         description: {"@id": "description"}
+      absent: [properties/title, properties/description]
   - id: jsonld-uri-values-any-uri
     category: semantic-correction
     review: approved
@@ -85,12 +89,77 @@ divergences:
         contentType: {"@type": "xsd:string", "@id": "hctl:forContentType"}
         contentCoding: {"@type": "xsd:string", "@id": "hctl:forContentCoding"}
         scopes: {"@type": "xsd:string", "@id": "wotsec:scopes"}
+  - id: jsonld-string-values-typed
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [alg, flow, identity, in, name, qop, format, contentEncoding, contentMediaType, hreflang, rel, sizes, subprotocol, pattern, propertyName, model, required, type]
+    rationale: >-
+      Upstream gives these terms no datatype, so a string value takes the default language of the Thing
+      Description. Only title and description are text for people, so the generated terms type the values as
+      xsd:string.
+    expected_generated:
+      terms:
+        alg: {"@type": "xsd:string", "@id": "wotsec:alg"}
+        flow: {"@type": "xsd:string", "@id": "wotsec:flow"}
+        identity: {"@type": "xsd:string", "@id": "wotsec:identity"}
+        securityDefinitions/in: {"@id": "wotsec:in", "@type": "xsd:string"}
+        name: {"@id": "name", "@type": "xsd:string"}
+        securityDefinitions/name: {"@type": "xsd:string", "@id": "wotsec:name"}
+        qop: {"@id": "wotsec:qop", "@type": "xsd:string"}
+        properties/format: {"@type": "xsd:string", "@id": "jsonschema:format"}
+        securityDefinitions/format: {"@type": "xsd:string", "@id": "wotsec:format"}
+        contentEncoding: {"@type": "xsd:string", "@id": "jsonschema:contentEncoding"}
+        contentMediaType: {"@type": "xsd:string", "@id": "jsonschema:contentMediaType"}
+        hreflang: {"@type": "xsd:string", "@id": "hctl:hasHreflang"}
+        rel: {"@type": "xsd:string", "@id": "hctl:hasRelationType"}
+        sizes: {"@type": "xsd:string", "@id": "hctl:hasSizes"}
+        subprotocol: {"@type": "xsd:string", "@id": "hctl:forSubProtocol"}
+        pattern: {"@type": "xsd:string", "@id": "jsonschema:pattern"}
+        propertyName: {"@type": "xsd:string", "@id": "jsonschema:propertyName"}
+        model: {"@type": "xsd:string", "@id": "model"}
+        required: {"@type": "xsd:string", "@id": "jsonschema:required"}
+        links/type: {"@type": "xsd:string", "@id": "hctl:hintsAtMediaType"}
+  - id: jsonld-boolean-values-typed
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [idempotent, observable, safe, synchronous, success, writeOnly]
+    rationale: >-
+      Upstream gives these terms no datatype. The generated context types them as xsd:boolean, the range the
+      generated ontology gives the properties, as it does for readOnly. A JSON true or false gives the same
+      literal under both contexts.
+    expected_generated:
+      terms:
+        idempotent: {"@type": "xsd:boolean", "@id": "isIdempotent"}
+        observable: {"@type": "xsd:boolean", "@id": "isObservable"}
+        safe: {"@type": "xsd:boolean", "@id": "isSafe"}
+        synchronous: {"@type": "xsd:boolean", "@id": "isSynchronous"}
+        success: {"@type": "xsd:boolean", "@id": "hctl:isSuccess"}
+        writeOnly: {"@type": "xsd:boolean", "@id": "jsonschema:writeOnly"}
+  - id: jsonld-count-keywords-non-negative-integer
+    category: semantic-correction
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [maxItems, minItems, maxLength, minLength]
+    rationale: >-
+      Upstream gives these terms no datatype, so a value becomes an xsd:integer literal. The generated context
+      types them as xsd:nonNegativeInteger, the range the generated ontology gives the properties.
+    expected_generated:
+      terms:
+        maxItems: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:maxItems"}
+        minItems: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:minItems"}
+        maxLength: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:maxLength"}
+        minLength: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:minLength"}
   - id: jsonld-type-and-scheme-vocabulary-terms
     category: semantic-correction
     review: approved
     upstream_locator:
       kind: terms
-      terms: [scheme, properties/type]
+      terms: [scheme, type]
     rationale: >-
       Upstream maps the scheme of a security definition and the type of a data schema to @type. The generated
       ontology declares wotsec:scheme and jsonschema:type as object properties, so the generated context maps the
@@ -104,7 +173,7 @@ divergences:
     review: approved
     upstream_locator:
       kind: terms
-      terms: [allOf, securityDefinitions/oneOf]
+      terms: [allOf, oneOf]
     rationale: >-
       Upstream gives the members of a combination no datatype, so they take the default language. They are names
       of security definitions, so the generated terms type them as xsd:string.
@@ -117,10 +186,238 @@ divergences:
     review: approved
     upstream_locator:
       kind: terms
-      terms: [schemaorg]
+      terms: [schema, schemaorg]
     rationale: >-
       Upstream uses the key schema both as the prefix of schema.org and as the term of the additional output
       schema of a form. The generated context names the prefix schemaorg, so schema has one meaning.
     expected_generated:
       terms:
         schemaorg: "http://schema.org/"
+        schema: {"@type": "@id", "@id": "hctl:hasAdditionalOutputSchema"}
+      absent: [properties/schema]
+  - id: jsonld-version-info-property
+    category: vocabulary-change
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [version]
+    rationale: >-
+      Upstream maps version to td:versionInfo. The generated ontology names the object property
+      td:hasVersionInfo, so the generated context maps version to it.
+    expected_generated:
+      terms:
+        version: {"@type": "@id", "@id": "hasVersionInfo"}
+  - id: jsonld-definition-maps-keyed-by-identifier
+    category: semantic-correction
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [securityDefinitions, schemaDefinitions, security, hasInstanceConfiguration]
+    rationale: >-
+      Upstream reads the keys of securityDefinitions as values of td:hasInstanceConfiguration on blank nodes, the
+      keys of schemaDefinitions as index values that leave no statement, and a value of security as an xsd:string
+      literal at the Thing and as a node identifier in a form. The generated context reads the keys of both maps
+      as the identifiers of the defined nodes and a value of security as a node identifier, so a security name
+      and its definition are the same node. No class of the schemas uses td:hasInstanceConfiguration, so the
+      generated context has no term for it.
+    expected_generated:
+      terms:
+        securityDefinitions: {"@type": "@id", "@id": "definesSecurityScheme", "@container": "@id"}
+        schemaDefinitions: {"@type": "@id", "@id": "schemaDefinitions", "@container": "@id"}
+        security: {"@type": "@id", "@id": "hasSecurityConfiguration"}
+      absent: [hasInstanceConfiguration]
+  - id: jsonld-data-schema-properties
+    category: semantic-correction
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [properties]
+    rationale: >-
+      Upstream indexes the properties of a data schema by td:name at the first level and by
+      jsonschema:propertyName below it. The generated term always indexes by jsonschema:propertyName and reads a
+      string value as a node identifier.
+    expected_generated:
+      terms:
+        properties: {"@type": "@id", "@id": "hasPropertyAffordance", "@container": "@index", "@index": "name"}
+        properties/properties: {"@type": "@id", "@id": "jsonschema:properties", "@container": "@index", "@index": "propertyName"}
+  - id: jsonld-node-references
+    category: semantic-correction
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [additionalResponses, response, oneOf]
+    rationale: >-
+      Upstream gives these terms no value type. The generated ontology declares the properties as object
+      properties, so the generated terms read a string value as a node identifier. A value that is an object
+      gives the same node under both contexts.
+    expected_generated:
+      terms:
+        additionalResponses: {"@type": "@id", "@id": "hctl:additionalReturns"}
+        response: {"@type": "@id", "@id": "hctl:returns"}
+        properties/oneOf: {"@type": "@id", "@id": "jsonschema:oneOf"}
+  - id: jsonld-unit-qudt
+    category: vocabulary-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [unit]
+    rationale: >-
+      Upstream maps unit to schema.org unitCode and reads the value as a term of the vocabulary. The schema
+      declares unit with the property qudt:unit and a URI or CURIE as value, so the generated context maps unit
+      to qudt:unit and reads the value as a node identifier.
+    expected_generated:
+      terms:
+        unit: {"@type": "@id", "@id": "qudt:unit"}
+  - id: jsonld-combination-keywords-left-out
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [allOf, anyOf]
+    rationale: >-
+      Upstream maps allOf and anyOf of a data schema to jsonschema:allOf and jsonschema:anyOf. The schemas define
+      neither keyword for a data schema, so the generated context has no terms for them. Inside a data schema
+      anyOf falls back to the td vocabulary and allOf takes the term of the security vocabulary. Both
+      properties were approved as left out of the generated ontology.
+    expected_generated:
+      absent: [anyOf, properties/allOf]
+  - id: jsonld-security-scheme-terms-left-out
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [cert, pop, public]
+    rationale: >-
+      Upstream maps cert, pop and public to the classes wotsec:CertSecurityScheme, wotsec:PoPSecurityScheme and
+      wotsec:PublicSecurityScheme of the upstream security ontology. The schemas define no such security
+      schemes, so the generated context has no terms for them.
+    expected_generated:
+      absent: [cert, pop, public]
+  - id: jsonld-license-term-left-out
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [license]
+    rationale: >-
+      Upstream maps license to the Dublin Core license property. The schemas define no license property of a
+      Thing Description, so the generated context has no term for it.
+    expected_generated:
+      absent: [license]
+  - id: jsonld-security-uri-variables-left-out
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [uriVariables]
+    rationale: >-
+      Upstream maps uriVariables inside a security definition to td:uriVariables with no value type. The schemas
+      define no uriVariables of a security scheme, so the generated context has one uriVariables term, the one
+      of the Thing and its affordances.
+    expected_generated:
+      terms:
+        uriVariables: {"@type": "@id", "@id": "hasUriTemplateSchema", "@container": "@index", "@index": "name"}
+      absent: [securityDefinitions/uriVariables]
+  - id: jsonld-single-vocabulary
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: ["@vocab", actions, events, items, op, forms, links]
+    rationale: >-
+      Upstream changes the default vocabulary inside the contexts of data schemas, security definitions, forms
+      and links, so a key with no term there belongs to that vocabulary. The generated context has one default
+      vocabulary, td, declares every term once with its own prefix, and scopes a context to a term only where a
+      key has a second meaning. A key with no term therefore always belongs to the td vocabulary.
+    expected_generated:
+      terms:
+        "@vocab": "https://www.w3.org/2019/wot/td#"
+        actions: {"@type": "@id", "@id": "hasActionAffordance", "@container": "@index", "@index": "name"}
+        events: {"@type": "@id", "@id": "hasEventAffordance", "@container": "@index", "@index": "name"}
+        items: {"@type": "@id", "@id": "jsonschema:items"}
+        op: {"@id": "hctl:hasOperationType", "@type": "@vocab"}
+      absent: [properties/@vocab, securityDefinitions/@vocab, forms/@vocab, links/@vocab]
+  - id: jsonld-set-containers-left-out
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [forms, links, additionalResponses, required, enum, allOf, oneOf]
+    rationale: >-
+      Upstream declares these terms with a set container. A set container changes only the compacted form of a
+      document, not its statements, and the generated terms have none.
+    expected_generated:
+      terms:
+        forms: {"@type": "@id", "@id": "hasForm"}
+        links: {"@type": "@id", "@id": "hasLink"}
+  - id: jsonld-class-terms
+    category: structure-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [APIKeySecurityScheme, AutoSecurityScheme, BasicSecurityScheme, BearerSecurityScheme, ComboSecurityScheme, DigestSecurityScheme, NoSecurityScheme, OAuth2SecurityScheme, PSKSecurityScheme, SecurityScheme, ArraySchema, BooleanSchema, IntegerSchema, NullSchema, NumberSchema, ObjectSchema, StringSchema, ExpectedResponse, AdditionalExpectedResponse]
+    rationale: >-
+      Upstream has no terms for the classes of the security, data schema and hypermedia vocabularies, which it
+      reaches through the default vocabulary of its scoped contexts. The generated context has one default
+      vocabulary, so it declares a term for each class of the schemas.
+    expected_generated:
+      terms:
+        APIKeySecurityScheme: {"@id": "wotsec:APIKeySecurityScheme"}
+        AutoSecurityScheme: {"@id": "wotsec:AutoSecurityScheme"}
+        BasicSecurityScheme: {"@id": "wotsec:BasicSecurityScheme"}
+        BearerSecurityScheme: {"@id": "wotsec:BearerSecurityScheme"}
+        ComboSecurityScheme: {"@id": "wotsec:ComboSecurityScheme"}
+        DigestSecurityScheme: {"@id": "wotsec:DigestSecurityScheme"}
+        NoSecurityScheme: {"@id": "wotsec:NoSecurityScheme"}
+        OAuth2SecurityScheme: {"@id": "wotsec:OAuth2SecurityScheme"}
+        PSKSecurityScheme: {"@id": "wotsec:PSKSecurityScheme"}
+        SecurityScheme: {"@id": "wotsec:SecurityScheme"}
+        ArraySchema: {"@id": "jsonschema:ArraySchema"}
+        BooleanSchema: {"@id": "jsonschema:BooleanSchema"}
+        IntegerSchema: {"@id": "jsonschema:IntegerSchema"}
+        NullSchema: {"@id": "jsonschema:NullSchema"}
+        NumberSchema: {"@id": "jsonschema:NumberSchema"}
+        ObjectSchema: {"@id": "jsonschema:ObjectSchema"}
+        StringSchema: {"@id": "jsonschema:StringSchema"}
+        ExpectedResponse: {"@id": "hctl:ExpectedResponse"}
+        AdditionalExpectedResponse: {"@id": "hctl:AdditionalExpectedResponse"}
+  - id: jsonld-class-scoped-terms
+    category: semantic-correction
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [in, minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf]
+    rationale: >-
+      The generated context scopes a second meaning of in to the class APIKeySecurityScheme and the datatype
+      xsd:integer of the five numeric keywords to the class IntegerSchema; upstream has neither. A processor
+      applies such a context only to a node whose @type is the class. The keys scheme and type do not set @type,
+      so these terms do not apply to a Thing Description that names the scheme or the type the usual way.
+    expected_generated:
+      terms:
+        APIKeySecurityScheme/in: {"@id": "wotsec:apikeyIn", "@type": "xsd:string"}
+        IntegerSchema/minimum: {"@id": "jsonschema:minimum", "@type": "xsd:integer"}
+        IntegerSchema/maximum: {"@id": "jsonschema:maximum", "@type": "xsd:integer"}
+        IntegerSchema/exclusiveMinimum: {"@id": "jsonschema:exclusiveMinimum", "@type": "xsd:integer"}
+        IntegerSchema/exclusiveMaximum: {"@id": "jsonschema:exclusiveMaximum", "@type": "xsd:integer"}
+        IntegerSchema/multipleOf: {"@id": "jsonschema:multipleOf", "@type": "xsd:integer"}
+  - id: jsonld-prefixes
+    category: vocabulary-change
+    review: proposed
+    upstream_locator:
+      kind: terms
+      terms: [dct, dcterms, bcp47, foaf, owl, qudt, skos, vann, xml]
+    rationale: >-
+      The generated context declares every prefix of the schemas, so it adds seven prefixes and names the Dublin
+      Core terms prefix dcterms where upstream names it dct. A Thing Description that uses dct without
+      declaring it no longer gets it from the context.
+    expected_generated:
+      terms:
+        dcterms: "http://purl.org/dc/terms/"
+        bcp47: {"@id": "https://tools.ietf.org/html/bcp47", "@prefix": true}
+        foaf: "http://xmlns.com/foaf/0.1/"
+        owl: "http://www.w3.org/2002/07/owl#"
+        qudt: "http://qudt.org/schema/qudt/"
+        skos: "http://www.w3.org/2004/02/skos/core#"
+        vann: "http://purl.org/vocab/vann/"
+        xml: {"@id": "http://www.w3.org/XML/1998/namespace", "@prefix": true}
+      absent: [dct]
