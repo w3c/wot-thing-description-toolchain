@@ -1,0 +1,126 @@
+schema_version: 1
+upstream:
+  repository: w3c/wot-thing-description
+  artifact: context/td-context-1.1.jsonld
+  revision: 7fe7899f
+policy: >-
+  Entries are terms of the generated JSON-LD context that differ on purpose from the upstream context, each
+  reviewed. A term is named by its key, a term of a scoped context by the keys that lead to it.
+divergences:
+  - id: jsonld-numeric-keywords-double
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf]
+    rationale: >-
+      Upstream gives the five numeric keywords no datatype, so an integer value becomes an xsd:integer literal and
+      a value with a fraction an xsd:double literal, while the upstream ontology gives them the range xsd:decimal.
+      The generated context types them as xsd:double, the range the generated ontology and shapes use.
+    expected_generated:
+      terms:
+        minimum: {"@type": "xsd:double", "@id": "jsonschema:minimum"}
+        maximum: {"@type": "xsd:double", "@id": "jsonschema:maximum"}
+        exclusiveMinimum: {"@type": "xsd:double", "@id": "jsonschema:exclusiveMinimum"}
+        exclusiveMaximum: {"@type": "xsd:double", "@id": "jsonschema:exclusiveMaximum"}
+        multipleOf: {"@type": "xsd:double", "@id": "jsonschema:multipleOf"}
+  - id: jsonld-language-neutral-values
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [const, default, enum]
+    rationale: >-
+      Upstream gives these terms no datatype and no language, so a string value takes the default language of the
+      Thing Description. Such a value is data, not text for people, so the generated terms reset the language.
+    expected_generated:
+      terms:
+        const: {"@id": "jsonschema:const", "@language": null}
+        default: {"@id": "jsonschema:default", "@language": null}
+        enum: {"@id": "jsonschema:enum", "@language": null}
+  - id: jsonld-title-and-description-default-language
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [title, description]
+    rationale: >-
+      Upstream fixes the language of title and description to en inside the data schema contexts, which overrides
+      the default language the Thing Description declares. The generated terms fix no language.
+    expected_generated:
+      terms:
+        title: {"@id": "title"}
+        description: {"@id": "description"}
+  - id: jsonld-uri-values-any-uri
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [base, profile, anchor, authorization, proxy, refresh, token]
+    rationale: >-
+      Upstream leaves base and profile untyped and reads the other values as node identifiers. The generated
+      ontology declares all of them as datatype properties with the range xsd:anyURI, so the generated context
+      types the values as xsd:anyURI literals.
+    expected_generated:
+      terms:
+        base: {"@type": "xsd:anyURI", "@id": "baseURI"}
+        profile: {"@type": "xsd:anyURI", "@id": "followsProfile"}
+        anchor: {"@type": "xsd:anyURI", "@id": "hctl:hasAnchor"}
+        authorization: {"@type": "xsd:anyURI", "@id": "wotsec:authorization"}
+        proxy: {"@type": "xsd:anyURI", "@id": "wotsec:proxy"}
+        refresh: {"@type": "xsd:anyURI", "@id": "wotsec:refresh"}
+        token: {"@type": "xsd:anyURI", "@id": "wotsec:token"}
+  - id: jsonld-datatype-coercion
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [readOnly, contentType, contentCoding, scopes]
+    rationale: >-
+      Upstream gives these terms no datatype. The generated context types each value with the range the
+      generated ontology gives the property, which also keeps the default language away from the strings.
+    expected_generated:
+      terms:
+        readOnly: {"@type": "xsd:boolean", "@id": "jsonschema:readOnly"}
+        contentType: {"@type": "xsd:string", "@id": "hctl:forContentType"}
+        contentCoding: {"@type": "xsd:string", "@id": "hctl:forContentCoding"}
+        scopes: {"@type": "xsd:string", "@id": "wotsec:scopes"}
+  - id: jsonld-type-and-scheme-vocabulary-terms
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [scheme, properties/type]
+    rationale: >-
+      Upstream maps the scheme of a security definition and the type of a data schema to @type. The generated
+      ontology declares wotsec:scheme and jsonschema:type as object properties, so the generated context maps the
+      keys to these properties and reads each value as a term of the vocabulary.
+    expected_generated:
+      terms:
+        scheme: {"@id": "wotsec:scheme", "@type": "@vocab"}
+        properties/type: {"@id": "jsonschema:type", "@type": "@vocab"}
+  - id: jsonld-security-combination-names
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [allOf, securityDefinitions/oneOf]
+    rationale: >-
+      Upstream gives the members of a combination no datatype, so they take the default language. They are names
+      of security definitions, so the generated terms type them as xsd:string.
+    expected_generated:
+      terms:
+        allOf: {"@type": "xsd:string", "@id": "wotsec:allOf"}
+        securityDefinitions/oneOf: {"@type": "xsd:string", "@id": "wotsec:oneOf"}
+  - id: jsonld-schemaorg-prefix
+    category: vocabulary-change
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [schemaorg]
+    rationale: >-
+      Upstream uses the key schema both as the prefix of schema.org and as the term of the additional output
+      schema of a form. The generated context names the prefix schemaorg, so schema has one meaning.
+    expected_generated:
+      terms:
+        schemaorg: "http://schema.org/"
