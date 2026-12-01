@@ -1,5 +1,10 @@
 {
-    "@context": "https://www.w3.org/ns/wot-next/td",
+    "@context": [
+        "https://www.w3.org/ns/wot-next/td",
+        {
+            "htv": "http://www.w3.org/2011/http#"
+        }
+    ],
     "id": "urn:uuid:3deca264-4f90-4321-a5ea-f197e6a1c7cf",
     "@type": "Thing",
     "title": "MyLampThing",
