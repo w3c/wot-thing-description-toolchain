@@ -411,7 +411,7 @@ divergences:
       absent: [rdf, rdfs]
   - id: jsonld-dublin-core-prefix
     category: vocabulary-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [dct, dcterms]
