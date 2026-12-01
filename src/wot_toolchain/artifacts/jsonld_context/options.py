@@ -11,3 +11,5 @@ class JsonLdContextOptions:
 
     # Terms that stand for a JSON-LD keyword, e.g. {"id": "@id"}; the slot of that name gets no IRI of its own.
     keyword_aliases: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
+    # Leave out the classes and terms whose IRI is not in the namespace of the schema itself.
+    only_root_schema: bool = False

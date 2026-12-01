@@ -49,6 +49,11 @@ classes:
       ontology:
         description: File name of the OWL ontology in Turtle generated from this schema.
         pattern: '^(?!\.\.?$)[^/\\]+\.ttl$'
+      context:
+        description: >-
+          File name of the JSON-LD context that holds only the terms of this schema. The context of the
+          root schema, context.jsonld, holds the terms of every schema.
+        pattern: '^(?!\.\.?$)(?!context\.jsonld$)[^/\\]+\.jsonld$'
 
   Generators:
     description: Settings of each generator.

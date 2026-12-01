@@ -6,6 +6,7 @@ import warnings
 from collections.abc import Iterator
 from contextlib import contextmanager
 from copy import deepcopy
+from dataclasses import replace
 
 from pathlib import Path
 
@@ -118,6 +119,17 @@ def _generation_errors(generator: str) -> Iterator[None]:
         raise GenerationError(f"{generator} generation failed: {exc}") from exc
 
 
+def _generate_vocabulary_contexts(config: Config, output_dir: Path, store: SchemaStore) -> None:
+    """Write one JSON-LD context of its own terms per vocabulary that names a context file."""
+    options = replace(config.jsonld_context, only_root_schema=True)
+    for vocabulary in config.vocabularies:
+        if vocabulary.context is None:
+            continue
+        schema = store.view(vocabulary.schema, merge_imports=True).schema
+        (output_dir / vocabulary.context).write_text(WotContextGenerator.from_options(schema, options).serialize())
+        logging.info(f'JSON-LD context saved to {output_dir / vocabulary.context}')
+
+
 def run_pipeline(config: Config) -> None:
     """Run the configured generators, the spec last; raises SchemaError or GenerationError."""
     store = SchemaStore()
@@ -137,6 +149,8 @@ def run_pipeline(config: Config) -> None:
             if generator == "jsonschema" and config.jsonschema_profile is not None:
                 view = store.view(config.jsonschema_profile, merge_imports=True)
             _run_linkml_generator(view, generator, config.output_dir / generator, config)
+            if generator == 'jsonldcontext':
+                _generate_vocabulary_contexts(config, config.output_dir / generator, store)
 
     visualization_dir = config.output_dir / "static" / "visualization"
     if "visualization" in config.generators:

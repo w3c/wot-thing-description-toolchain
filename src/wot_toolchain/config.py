@@ -23,12 +23,13 @@ type _Kind = Literal["file", "directory"]
 
 @dataclass(frozen=True)
 class Vocabulary:
-    """A LinkML schema of the vocabulary, its prefix and the names of its class diagram and ontology files, if any."""
+    """A LinkML schema of the vocabulary, its prefix and the names of the files generated from it alone, if any."""
 
     schema: Path
     prefix: str
     diagram: str | None
     ontology: str | None
+    context: str | None
 
 
 @dataclass(frozen=True)
@@ -145,6 +146,7 @@ def _vocabularies(path: Path, entries: list[dict[str, Any]]) -> tuple[Vocabulary
             prefix=entry["prefix"],
             diagram=entry.get("diagram"),
             ontology=entry.get("ontology"),
+            context=entry.get("context"),
         )
         if any(other.prefix == vocabulary.prefix for other in vocabularies):
             raise _error(path, f"{where}/prefix", f"prefix {vocabulary.prefix!r} is used by more than one vocabulary")

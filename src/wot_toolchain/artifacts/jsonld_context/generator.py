@@ -70,6 +70,8 @@ class WotContextGenerator(ContextGenerator):
     def end_schema(self, *args: object, **kwargs: object) -> str:
         self.context_body.update(self._root_terms())
         for class_name, terms in self._class_scoped.items():
+            if self._is_left_out(self.schema.classes[class_name].class_uri):
+                continue
             scoped = self.slot_class_maps.setdefault(camelcase(class_name), {}).setdefault("@context", {})
             scoped.update({key: self._define([term], {}, ()) for key, term in terms.items()})
         return str(super().end_schema(*args, **kwargs))
@@ -80,16 +82,33 @@ class WotContextGenerator(ContextGenerator):
         for terms in self._terms_of_classes.values():
             for key, term in terms.items():
                 by_key.setdefault(key, []).append(term)
-        roots = [name for name, cls in self.schema.classes.items() if cls.tree_root]
-        ambiguous = self._scope(self._with_descendants(roots))
+        ambiguous = self._scope(self._with_descendants(self._root_classes()))
         for term in self._terms.values():
             if self._is_map_key_property(term):
                 by_key.setdefault(term.key, []).append(term)
-        return {
-            key: self._define(ambiguous.get(key, terms), {}, ())
+        terms_by_key = {
+            key: ambiguous.get(key, terms)
             for key, terms in by_key.items()
             if key not in self._ambiguous_keys or key in ambiguous
-        } | {key: self._define(terms, {}, ()) for key, terms in ambiguous.items() if key not in by_key}
+        } | {key: terms for key, terms in ambiguous.items() if key not in by_key}
+        return {
+            key: self._define(terms, {}, ())
+            for key, terms in terms_by_key.items()
+            if not self._is_left_out(terms[0].meaning)
+        }
+
+    def _root_classes(self) -> list[str]:
+        """Return the classes of the node that a document starts with; any class of the schema itself when alone."""
+        if self.options.only_root_schema:
+            return [str(name) for name, cls in self.schema.classes.items() if not self._is_left_out(cls.class_uri)]
+        return [str(name) for name, cls in self.schema.classes.items() if cls.tree_root]
+
+    def _is_left_out(self, curie: str | None) -> bool:
+        """Return whether ``only_root_schema`` excludes the element named ``curie``."""
+        if not self.options.only_root_schema or curie is None:
+            return False
+        own_namespace = str(self.namespaces.uri_for(f"{self.schema.default_prefix}:"))
+        return not str(self.namespaces.uri_for(curie)).startswith(own_namespace)
 
     def _is_map_key_property(self, term: _Term) -> bool:
         """Return whether a ``jsonld_index`` annotation names the property of ``term`` and no class has its slot."""
@@ -237,6 +256,8 @@ class WotContextGenerator(ContextGenerator):
 
     def visit_class(self, cls: ClassDefinition) -> bool:
         if self._is_metamodel(cls.class_uri) or cls.name in self._language_map_classes:
+            return True
+        if self._is_left_out(cls.class_uri):
             return True
         return bool(super().visit_class(cls))
 
