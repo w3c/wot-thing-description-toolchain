@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from .spec_html_compare import normalize_text
+
 TESTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TESTS_DIR.parent.parent
 OUR_CSV = REPO_ROOT / "resources" / "gens" / "assertions" / "assertions.csv"
@@ -54,10 +56,10 @@ def test_assertion_ids_vs_upstream() -> None:
         assert ours[assertion_id]["Status"] == upstream[assertion_id]["Status"], (
             f"approved assertion divergence '{assertion_id}' changed status"
         )
-        assert ours[assertion_id]["Assertion"] == expected_text, (
+        assert normalize_text(ours[assertion_id]["Assertion"]) == expected_text, (
             f"approved assertion divergence '{assertion_id}' no longer has its expected correction"
         )
-        assert upstream[assertion_id]["Assertion"] != expected_text, (
+        assert normalize_text(upstream[assertion_id]["Assertion"]) != expected_text, (
             f"approved assertion divergence '{assertion_id}' is stale because upstream now matches"
         )
 
