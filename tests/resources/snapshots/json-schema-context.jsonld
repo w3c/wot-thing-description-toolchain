@@ -12,28 +12,6 @@
       "@id": "DataSchema"
     },
     "IntegerSchema": {
-      "@context": {
-        "exclusiveMaximum": {
-          "@id": "exclusiveMaximum",
-          "@type": "xsd:integer"
-        },
-        "exclusiveMinimum": {
-          "@id": "exclusiveMinimum",
-          "@type": "xsd:integer"
-        },
-        "maximum": {
-          "@id": "maximum",
-          "@type": "xsd:integer"
-        },
-        "minimum": {
-          "@id": "minimum",
-          "@type": "xsd:integer"
-        },
-        "multipleOf": {
-          "@id": "multipleOf",
-          "@type": "xsd:integer"
-        }
-      },
       "@id": "IntegerSchema"
     },
     "NullSchema": {
@@ -48,10 +26,6 @@
     "StringSchema": {
       "@id": "StringSchema"
     },
-    "bcp47": {
-      "@id": "https://tools.ietf.org/html/bcp47",
-      "@prefix": true
-    },
     "const": {
       "@id": "const",
       "@language": null
@@ -64,7 +38,6 @@
       "@id": "contentMediaType",
       "@type": "xsd:string"
     },
-    "dcterms": "http://purl.org/dc/terms/",
     "default": {
       "@id": "default",
       "@language": null
@@ -81,12 +54,10 @@
       "@id": "exclusiveMinimum",
       "@type": "xsd:double"
     },
-    "foaf": "http://xmlns.com/foaf/0.1/",
     "format": {
       "@id": "format",
       "@type": "xsd:string"
     },
-    "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "id": "@id",
     "items": {
       "@context": {
@@ -128,11 +99,11 @@
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
     "maxItems": {
       "@id": "maxItems",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "maxLength": {
       "@id": "maxLength",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "maximum": {
       "@id": "maximum",
@@ -140,11 +111,11 @@
     },
     "minItems": {
       "@id": "minItems",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "minLength": {
       "@id": "minLength",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "minimum": {
       "@id": "minimum",
@@ -191,7 +162,6 @@
       "@id": "oneOf",
       "@type": "@id"
     },
-    "owl": "http://www.w3.org/2002/07/owl#",
     "pattern": {
       "@id": "pattern",
       "@type": "xsd:string"
@@ -239,9 +209,6 @@
       "@id": "propertyName",
       "@type": "xsd:string"
     },
-    "qudt": "http://qudt.org/schema/qudt/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "readOnly": {
       "@id": "readOnly",
       "@type": "xsd:boolean"
@@ -250,10 +217,7 @@
       "@id": "required",
       "@type": "xsd:string"
     },
-    "schemaorg": "http://schema.org/",
-    "skos": "http://www.w3.org/2004/02/skos/core#",
     "td": "https://www.w3.org/2019/wot/td#",
-    "tm": "https://www.w3.org/2019/wot/tm#",
     "type": {
       "@context": {
         "array": "jsonschema:ArraySchema",
@@ -267,15 +231,9 @@
       "@id": "type",
       "@type": "@vocab"
     },
-    "vann": "http://purl.org/vocab/vann/",
-    "wotsec": "https://www.w3.org/2019/wot/security#",
     "writeOnly": {
       "@id": "writeOnly",
       "@type": "xsd:boolean"
-    },
-    "xml": {
-      "@id": "http://www.w3.org/XML/1998/namespace",
-      "@prefix": true
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }

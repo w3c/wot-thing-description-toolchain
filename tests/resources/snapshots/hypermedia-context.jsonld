@@ -22,10 +22,6 @@
       "@id": "hasAnchor",
       "@type": "xsd:anyURI"
     },
-    "bcp47": {
-      "@id": "https://tools.ietf.org/html/bcp47",
-      "@prefix": true
-    },
     "contentCoding": {
       "@id": "forContentCoding",
       "@type": "xsd:string"
@@ -34,8 +30,6 @@
       "@id": "forContentType",
       "@type": "xsd:string"
     },
-    "dcterms": "http://purl.org/dc/terms/",
-    "foaf": "http://xmlns.com/foaf/0.1/",
     "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "href": {
       "@id": "hasTarget",
@@ -46,7 +40,6 @@
       "@type": "xsd:string"
     },
     "id": "@id",
-    "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
     "op": {
       "@context": {
         "cancelaction": "td:cancelAction",
@@ -71,10 +64,6 @@
       "@id": "hasOperationType",
       "@type": "@vocab"
     },
-    "owl": "http://www.w3.org/2002/07/owl#",
-    "qudt": "http://qudt.org/schema/qudt/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "rel": {
       "@id": "hasRelationType",
       "@type": "xsd:string"
@@ -87,12 +76,10 @@
       "@id": "hasAdditionalOutputSchema",
       "@type": "@id"
     },
-    "schemaorg": "http://schema.org/",
     "sizes": {
       "@id": "hasSizes",
       "@type": "xsd:string"
     },
-    "skos": "http://www.w3.org/2004/02/skos/core#",
     "subprotocol": {
       "@id": "forSubProtocol",
       "@type": "xsd:string"
@@ -102,16 +89,9 @@
       "@type": "xsd:boolean"
     },
     "td": "https://www.w3.org/2019/wot/td#",
-    "tm": "https://www.w3.org/2019/wot/tm#",
     "type": {
       "@id": "hintsAtMediaType",
       "@type": "xsd:string"
-    },
-    "vann": "http://purl.org/vocab/vann/",
-    "wotsec": "https://www.w3.org/2019/wot/security#",
-    "xml": {
-      "@id": "http://www.w3.org/XML/1998/namespace",
-      "@prefix": true
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }

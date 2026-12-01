@@ -3,12 +3,6 @@
     "@version": 1.1,
     "@vocab": "https://www.w3.org/2019/wot/td#",
     "APIKeySecurityScheme": {
-      "@context": {
-        "in": {
-          "@id": "wotsec:apikeyIn",
-          "@type": "xsd:string"
-        }
-      },
       "@id": "wotsec:APIKeySecurityScheme"
     },
     "ActionAffordance": {
@@ -51,28 +45,6 @@
       "@id": "hctl:Form"
     },
     "IntegerSchema": {
-      "@context": {
-        "exclusiveMaximum": {
-          "@id": "jsonschema:exclusiveMaximum",
-          "@type": "xsd:integer"
-        },
-        "exclusiveMinimum": {
-          "@id": "jsonschema:exclusiveMinimum",
-          "@type": "xsd:integer"
-        },
-        "maximum": {
-          "@id": "jsonschema:maximum",
-          "@type": "xsd:integer"
-        },
-        "minimum": {
-          "@id": "jsonschema:minimum",
-          "@type": "xsd:integer"
-        },
-        "multipleOf": {
-          "@id": "jsonschema:multipleOf",
-          "@type": "xsd:integer"
-        }
-      },
       "@id": "jsonschema:IntegerSchema"
     },
     "InteractionAffordance": {
@@ -149,10 +121,6 @@
     "base": {
       "@id": "baseURI",
       "@type": "xsd:anyURI"
-    },
-    "bcp47": {
-      "@id": "https://tools.ietf.org/html/bcp47",
-      "@prefix": true
     },
     "cancellation": {
       "@context": {
@@ -329,7 +297,6 @@
       "@id": "wotsec:flow",
       "@type": "xsd:string"
     },
-    "foaf": "http://xmlns.com/foaf/0.1/",
     "forms": {
       "@id": "hasForm",
       "@type": "@id"
@@ -443,11 +410,11 @@
     },
     "maxItems": {
       "@id": "jsonschema:maxItems",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "maxLength": {
       "@id": "jsonschema:maxLength",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "maximum": {
       "@id": "jsonschema:maximum",
@@ -455,11 +422,11 @@
     },
     "minItems": {
       "@id": "jsonschema:minItems",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "minLength": {
       "@id": "jsonschema:minLength",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "minimum": {
       "@id": "jsonschema:minimum",
@@ -546,7 +513,6 @@
       "@id": "hasOutputSchema",
       "@type": "@id"
     },
-    "owl": "http://www.w3.org/2002/07/owl#",
     "pattern": {
       "@id": "jsonschema:pattern",
       "@type": "xsd:string"
@@ -607,8 +573,6 @@
       "@type": "xsd:string"
     },
     "qudt": "http://qudt.org/schema/qudt/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "readOnly": {
       "@id": "jsonschema:readOnly",
       "@type": "xsd:boolean"
@@ -675,7 +639,6 @@
       "@id": "schemaDefinitions",
       "@type": "@id"
     },
-    "schemaorg": "http://schema.org/",
     "scheme": {
       "@context": {
         "apikey": "wotsec:APIKeySecurityScheme",
@@ -726,7 +689,6 @@
       "@id": "hctl:hasSizes",
       "@type": "xsd:string"
     },
-    "skos": "http://www.w3.org/2004/02/skos/core#",
     "subprotocol": {
       "@id": "hctl:forSubProtocol",
       "@type": "xsd:string"
@@ -836,7 +798,6 @@
       "@index": "name",
       "@type": "@id"
     },
-    "vann": "http://purl.org/vocab/vann/",
     "version": {
       "@id": "hasVersionInfo",
       "@type": "@id"
@@ -845,10 +806,6 @@
     "writeOnly": {
       "@id": "jsonschema:writeOnly",
       "@type": "xsd:boolean"
-    },
-    "xml": {
-      "@id": "http://www.w3.org/XML/1998/namespace",
-      "@prefix": true
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }

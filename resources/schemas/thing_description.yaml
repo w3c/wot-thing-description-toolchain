@@ -36,6 +36,8 @@ prefixes:
   tm: https://www.w3.org/2019/wot/tm#
 default_range: string
 default_prefix: td
+emit_prefixes:
+  - tm
 imports:
   - linkml:types
   - hypermedia

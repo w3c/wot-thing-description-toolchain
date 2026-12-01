@@ -36,10 +36,6 @@
       "@id": "baseURI",
       "@type": "xsd:anyURI"
     },
-    "bcp47": {
-      "@id": "https://tools.ietf.org/html/bcp47",
-      "@prefix": true
-    },
     "cancellation": {
       "@context": {
         "format": {
@@ -151,7 +147,6 @@
       "@id": "hasNotificationResponseSchema",
       "@type": "@id"
     },
-    "dcterms": "http://purl.org/dc/terms/",
     "description": {
       "@id": "description"
     },
@@ -171,7 +166,6 @@
       "@index": "name",
       "@type": "@id"
     },
-    "foaf": "http://xmlns.com/foaf/0.1/",
     "forms": {
       "@id": "hasForm",
       "@type": "@id"
@@ -283,7 +277,6 @@
       "@id": "hasOutputSchema",
       "@type": "@id"
     },
-    "owl": "http://www.w3.org/2002/07/owl#",
     "profile": {
       "@id": "followsProfile",
       "@type": "xsd:anyURI"
@@ -327,9 +320,6 @@
       "@index": "name",
       "@type": "@id"
     },
-    "qudt": "http://qudt.org/schema/qudt/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "safe": {
       "@id": "isSafe",
       "@type": "xsd:boolean"
@@ -372,7 +362,6 @@
       "@id": "schemaDefinitions",
       "@type": "@id"
     },
-    "schemaorg": "http://schema.org/",
     "security": {
       "@id": "hasSecurityConfiguration",
       "@type": "@id"
@@ -400,7 +389,6 @@
       "@id": "definesSecurityScheme",
       "@type": "@id"
     },
-    "skos": "http://www.w3.org/2004/02/skos/core#",
     "subscription": {
       "@context": {
         "format": {
@@ -494,16 +482,11 @@
       "@index": "name",
       "@type": "@id"
     },
-    "vann": "http://purl.org/vocab/vann/",
     "version": {
       "@id": "hasVersionInfo",
       "@type": "@id"
     },
     "wotsec": "https://www.w3.org/2019/wot/security#",
-    "xml": {
-      "@id": "http://www.w3.org/XML/1998/namespace",
-      "@prefix": true
-    },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }
 }

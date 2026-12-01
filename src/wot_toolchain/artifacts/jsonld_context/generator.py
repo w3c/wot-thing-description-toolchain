@@ -1,5 +1,6 @@
 """JSON-LD context generator for WoT schemas, a subclass of the LinkML context generator."""
 
+from collections.abc import Iterable, Iterator, Mapping
 from copy import copy, deepcopy
 from dataclasses import dataclass, field
 from functools import cached_property
@@ -49,16 +50,16 @@ class _Term:
         return bool(self.slot.usage_slot_name)
 
 
-def _metamodel_only_prefixes(schema: SchemaDefinition) -> frozenset[str]:
-    """Return the prefixes that only the LinkML metamodel schemas imported by the file of ``schema`` declare."""
-    if not schema.source_file:
-        return frozenset()
-    schemas = SchemaView(str(schema.source_file), merge_imports=False)
-    declared: dict[bool, set[str]] = {True: set(), False: set()}
-    for name in schemas.imports_closure():
-        imported = schemas.schema_map[name]
-        declared[str(imported.id).startswith(str(LINKML))].update(imported.prefixes)
-    return frozenset(declared[True] - declared[False])
+def _strings(value: object) -> Iterator[str]:
+    """Yield every string held in ``value``, a nesting of mappings and sequences."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, Mapping):
+        for held in value.values():
+            yield from _strings(held)
+    elif isinstance(value, Iterable):
+        for held in value:
+            yield from _strings(held)
 
 
 @dataclass
@@ -66,32 +67,27 @@ class WotContextGenerator(ContextGenerator):
     """Emits a context whose terms expand instances to the triples that the ontology describes."""
 
     options: JsonLdContextOptions = field(default_factory=JsonLdContextOptions)
-    metamodel_prefixes: frozenset[str] = frozenset()
     _terms: dict[str, _Term] = field(default_factory=dict, init=False, repr=False)
-    _class_scoped: dict[str, dict[str, _Term]] = field(default_factory=dict, init=False, repr=False)
 
     @classmethod
     def from_options(cls, schema: SchemaDefinition, options: JsonLdContextOptions) -> Self:
         """Build a generator for ``schema`` and its imports configured by ``options``."""
-        return cls(schema, mergeimports=True, options=options, metamodel_prefixes=_metamodel_only_prefixes(schema))
+        return cls(schema, mergeimports=True, options=options)
 
     def visit_schema(self, *args: object, **kwargs: object) -> None:
         super().visit_schema(*args, **kwargs)
-        # The LinkML metamodel describes schemas, not instances, so its prefix has no use in a context.
-        self.emit_prefixes -= {prefix for prefix in self.emit_prefixes if self._is_metamodel(f"{prefix}:")}
-        self.emit_prefixes -= self.metamodel_prefixes
         # Maps keyed by a property and terms scoped to a class are read only by JSON-LD 1.1 processors.
         self.context_body["@version"] = 1.1
 
     def end_schema(self, *args: object, **kwargs: object) -> str:
         self.context_body.update(self._root_terms())
-        for class_name, terms in self._class_scoped.items():
-            if self._is_left_out(self.schema.classes[class_name].class_uri):
-                continue
-            scoped = self.slot_class_maps.setdefault(camelcase(class_name), {}).setdefault("@context", {})
-            scoped.update({key: self._define([term], {}, ()) for key, term in terms.items()})
+        self.emit_prefixes &= self._used_prefixes() | {self.default_ns, *self.schema.emit_prefixes}
         self._require_no_term_named_like_a_prefix()
         return str(super().end_schema(*args, **kwargs))
+
+    def _used_prefixes(self) -> set[str]:
+        """Return the prefixes of the compact IRIs in the definitions of the context."""
+        return {text.partition(":")[0] for text in _strings([self.context_body, self.slot_class_maps])}
 
     def _require_no_term_named_like_a_prefix(self) -> None:
         """Reject a term or class whose key is a prefix name: a context key holds one of them, not both."""
@@ -199,7 +195,7 @@ class WotContextGenerator(ContextGenerator):
         ``own_only`` drops the terms that ``only_root_schema`` leaves out, which a context of own terms never states.
 
         Where a class states a key as its own attribute against a slot that the other classes share, the shared
-        slot gets the key, and the attribute goes to the context scoped to the type of its class.
+        slot gets the key and the attribute gets no term.
         """
         scope: dict[str, list[_Term]] = {}
         for name in sorted(class_names & self._terms_of_classes.keys()):
@@ -210,9 +206,7 @@ class WotContextGenerator(ContextGenerator):
                 if held[0].meaning == term.meaning:
                     held.extend([term] if term not in held else [])
                 elif self._is_attribute(term.slot) != self._is_attribute(held[0].slot):
-                    attribute = term if self._is_attribute(term.slot) else held[0]
-                    self._class_scoped.setdefault(str(attribute.slot.owner), {})[key] = attribute
-                    if attribute is not term:
+                    if self._is_attribute(held[0].slot):
                         scope[key] = [term]
                 else:
                     raise SchemaError(
@@ -292,13 +286,8 @@ class WotContextGenerator(ContextGenerator):
         return bool(super().visit_class(cls))
 
     def _build_scoped_context(self, cls: ClassDefinition) -> dict[str, object]:
-        """Return the terms that ``cls`` coerces differently, leaving out the slots that hold enum values."""
-        scoped: dict[str, object] = super()._build_scoped_context(cls)
-        for name in (*cls.attributes, *cls.slot_usage):
-            if name in self.schema.slots and self.schema.slots[name].range in self.schema.enums:
-                # A class that narrows an enum slot to some of its strings restricts the values, not their kind.
-                scoped.pop(underscore(name), None)
-        return scoped
+        """Return no terms: a context scoped to a class applies only to a node that states the class with @type."""
+        return {}
 
     def _is_metamodel(self, curie: str | None) -> bool:
         """Return whether ``curie`` names a term of the LinkML metamodel."""
@@ -349,11 +338,7 @@ class WotContextGenerator(ContextGenerator):
         stated = copy(slot)
         # LinkML defines nothing for a slot that refines another one; the refinement may change every part.
         stated.usage_slot_name = None
-        skos_was_used = self.namespaces.prefix_for(SKOS) in self.emit_prefixes
         super().visit_slot(aliased_slot_name, stated)
-        if not skos_was_used:
-            # LinkML adds this prefix for the enum value objects that `_coerce_values` drops.
-            self.emit_prefixes.discard(self.namespaces.prefix_for(SKOS))
         definition: _Definition | None = self.context_body.pop(underscore(aliased_slot_name), None)
         if isinstance(definition, dict):
             self._coerce_values(definition, slot)

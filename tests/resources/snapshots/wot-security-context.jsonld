@@ -3,12 +3,6 @@
     "@version": 1.1,
     "@vocab": "https://www.w3.org/2019/wot/security#",
     "APIKeySecurityScheme": {
-      "@context": {
-        "in": {
-          "@id": "apikeyIn",
-          "@type": "xsd:string"
-        }
-      },
       "@id": "APIKeySecurityScheme"
     },
     "AutoSecurityScheme": {
@@ -50,21 +44,14 @@
       "@id": "authorization",
       "@type": "xsd:anyURI"
     },
-    "bcp47": {
-      "@id": "https://tools.ietf.org/html/bcp47",
-      "@prefix": true
-    },
-    "dcterms": "http://purl.org/dc/terms/",
     "flow": {
       "@id": "flow",
       "@type": "xsd:string"
     },
-    "foaf": "http://xmlns.com/foaf/0.1/",
     "format": {
       "@id": "format",
       "@type": "xsd:string"
     },
-    "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "id": "@id",
     "identity": {
       "@id": "identity",
@@ -74,7 +61,6 @@
       "@id": "in",
       "@type": "xsd:string"
     },
-    "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
     "name": {
       "@id": "name",
       "@type": "xsd:string"
@@ -83,7 +69,6 @@
       "@id": "oneOf",
       "@type": "xsd:string"
     },
-    "owl": "http://www.w3.org/2002/07/owl#",
     "proxy": {
       "@id": "proxy",
       "@type": "xsd:anyURI"
@@ -92,14 +77,10 @@
       "@id": "qop",
       "@type": "xsd:string"
     },
-    "qudt": "http://qudt.org/schema/qudt/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "refresh": {
       "@id": "refresh",
       "@type": "xsd:anyURI"
     },
-    "schemaorg": "http://schema.org/",
     "scheme": {
       "@context": {
         "apikey": "wotsec:APIKeySecurityScheme",
@@ -119,19 +100,11 @@
       "@id": "scopes",
       "@type": "xsd:string"
     },
-    "skos": "http://www.w3.org/2004/02/skos/core#",
-    "td": "https://www.w3.org/2019/wot/td#",
-    "tm": "https://www.w3.org/2019/wot/tm#",
     "token": {
       "@id": "token",
       "@type": "xsd:anyURI"
     },
-    "vann": "http://purl.org/vocab/vann/",
     "wotsec": "https://www.w3.org/2019/wot/security#",
-    "xml": {
-      "@id": "http://www.w3.org/XML/1998/namespace",
-      "@prefix": true
-    },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }
 }

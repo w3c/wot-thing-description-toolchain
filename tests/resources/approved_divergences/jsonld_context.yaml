@@ -139,21 +139,22 @@ divergences:
         synchronous: {"@type": "xsd:boolean", "@id": "isSynchronous"}
         success: {"@type": "xsd:boolean", "@id": "hctl:isSuccess"}
         writeOnly: {"@type": "xsd:boolean", "@id": "jsonschema:writeOnly"}
-  - id: jsonld-count-keywords-non-negative-integer
+  - id: jsonld-count-keywords-unsigned-int
     category: semantic-correction
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [maxItems, minItems, maxLength, minLength]
     rationale: >-
       Upstream gives these terms no datatype, so a value becomes an xsd:integer literal. The generated context
-      types them as xsd:nonNegativeInteger, the range the generated ontology gives the properties.
+      types them as xsd:unsignedInt, the type the specification states for them and the range the generated
+      ontology gives the properties.
     expected_generated:
       terms:
-        maxItems: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:maxItems"}
-        minItems: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:minItems"}
-        maxLength: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:maxLength"}
-        minLength: {"@type": "xsd:nonNegativeInteger", "@id": "jsonschema:minLength"}
+        maxItems: {"@type": "xsd:unsignedInt", "@id": "jsonschema:maxItems"}
+        minItems: {"@type": "xsd:unsignedInt", "@id": "jsonschema:minItems"}
+        maxLength: {"@type": "xsd:unsignedInt", "@id": "jsonschema:maxLength"}
+        minLength: {"@type": "xsd:unsignedInt", "@id": "jsonschema:minLength"}
   - id: jsonld-type-and-scheme-vocabulary-terms
     category: semantic-correction
     review: approved
@@ -186,13 +187,14 @@ divergences:
     review: approved
     upstream_locator:
       kind: terms
-      terms: [schema, schemaorg]
+      terms: [schema]
     rationale: >-
       Upstream uses the key schema both as the prefix of schema.org and as the term of the additional output
-      schema of a form. The generated context names the prefix schemaorg, so schema has one meaning.
+      schema of a form. The schemas name the prefix schemaorg and no term of the generated context uses it, so
+      the generated context does not declare it and schema has one meaning. A Thing Description that uses
+      schema.org terms declares the prefix in its own @context.
     expected_generated:
       terms:
-        schemaorg: "http://schema.org/"
         schema: {"@type": "@id", "@id": "hctl:hasAdditionalOutputSchema"}
       absent: [properties/schema]
   - id: jsonld-version-info-property
@@ -207,24 +209,35 @@ divergences:
     expected_generated:
       terms:
         version: {"@type": "@id", "@id": "hasVersionInfo"}
+  - id: jsonld-security-node-reference
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [security]
+    rationale: >-
+      Upstream reads a value of security as an xsd:string literal at the Thing and as a node identifier in a
+      form. The generated context reads it as a node identifier everywhere, so a security name refers to its
+      definition.
+    expected_generated:
+      terms:
+        security: {"@type": "@id", "@id": "hasSecurityConfiguration"}
   - id: jsonld-definition-maps-keyed-by-identifier
     category: semantic-correction
     review: proposed
     upstream_locator:
       kind: terms
-      terms: [securityDefinitions, schemaDefinitions, security, hasInstanceConfiguration]
+      terms: [securityDefinitions, schemaDefinitions, hasInstanceConfiguration]
     rationale: >-
-      Upstream reads the keys of securityDefinitions as values of td:hasInstanceConfiguration on blank nodes, the
-      keys of schemaDefinitions as index values that leave no statement, and a value of security as an xsd:string
-      literal at the Thing and as a node identifier in a form. The generated context reads the keys of both maps
-      as the identifiers of the defined nodes and a value of security as a node identifier, so a security name
-      and its definition are the same node. No class of the schemas uses td:hasInstanceConfiguration, so the
-      generated context has no term for it.
+      Upstream reads the keys of securityDefinitions as values of td:hasInstanceConfiguration on blank nodes and
+      the keys of schemaDefinitions as index values that leave no statement. The generated context reads the keys
+      of both maps as the identifiers of the defined nodes, so a security name and its definition are the same
+      node. No class of the schemas uses td:hasInstanceConfiguration, so the generated context has no term for
+      it.
     expected_generated:
       terms:
         securityDefinitions: {"@type": "@id", "@id": "definesSecurityScheme", "@container": "@id"}
         schemaDefinitions: {"@type": "@id", "@id": "schemaDefinitions", "@container": "@id"}
-        security: {"@type": "@id", "@id": "hasSecurityConfiguration"}
       absent: [hasInstanceConfiguration]
   - id: jsonld-data-schema-properties
     category: semantic-correction
@@ -381,43 +394,31 @@ divergences:
         StringSchema: {"@id": "jsonschema:StringSchema"}
         ExpectedResponse: {"@id": "hctl:ExpectedResponse"}
         AdditionalExpectedResponse: {"@id": "hctl:AdditionalExpectedResponse"}
-  - id: jsonld-class-scoped-terms
-    category: semantic-correction
-    review: proposed
+  - id: jsonld-unused-prefixes-left-out
+    category: vocabulary-change
+    review: approved
     upstream_locator:
       kind: terms
-      terms: [in, minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf]
+      terms: [qudt, rdf, rdfs]
     rationale: >-
-      The generated context scopes a second meaning of in to the class APIKeySecurityScheme and the datatype
-      xsd:integer of the five numeric keywords to the class IntegerSchema; upstream has neither. A processor
-      applies such a context only to a node whose @type is the class. The keys scheme and type do not set @type,
-      so these terms do not apply to a Thing Description that names the scheme or the type the usual way.
+      The generated context declares a prefix only when one of its terms uses it, or when a schema lists it
+      under emit_prefixes, as tm is. Upstream declares rdf and rdfs, which no generated term uses, and lacks
+      qudt, which the generated term unit uses. A Thing Description that uses rdf or rdfs declares it in its own
+      @context.
     expected_generated:
       terms:
-        APIKeySecurityScheme/in: {"@id": "wotsec:apikeyIn", "@type": "xsd:string"}
-        IntegerSchema/minimum: {"@id": "jsonschema:minimum", "@type": "xsd:integer"}
-        IntegerSchema/maximum: {"@id": "jsonschema:maximum", "@type": "xsd:integer"}
-        IntegerSchema/exclusiveMinimum: {"@id": "jsonschema:exclusiveMinimum", "@type": "xsd:integer"}
-        IntegerSchema/exclusiveMaximum: {"@id": "jsonschema:exclusiveMaximum", "@type": "xsd:integer"}
-        IntegerSchema/multipleOf: {"@id": "jsonschema:multipleOf", "@type": "xsd:integer"}
-  - id: jsonld-prefixes
+        qudt: "http://qudt.org/schema/qudt/"
+      absent: [rdf, rdfs]
+  - id: jsonld-dublin-core-prefix
     category: vocabulary-change
     review: proposed
     upstream_locator:
       kind: terms
-      terms: [dct, dcterms, bcp47, foaf, owl, qudt, skos, vann, xml]
+      terms: [dct, dcterms]
     rationale: >-
-      The generated context declares every prefix of the schemas, so it adds seven prefixes and names the Dublin
-      Core terms prefix dcterms where upstream names it dct. A Thing Description that uses dct without
-      declaring it no longer gets it from the context.
+      The generated context names the Dublin Core terms prefix dcterms, as the schemas do, where upstream names
+      it dct. A Thing Description that uses dct without declaring it no longer gets it from the context.
     expected_generated:
       terms:
         dcterms: "http://purl.org/dc/terms/"
-        bcp47: {"@id": "https://tools.ietf.org/html/bcp47", "@prefix": true}
-        foaf: "http://xmlns.com/foaf/0.1/"
-        owl: "http://www.w3.org/2002/07/owl#"
-        qudt: "http://qudt.org/schema/qudt/"
-        skos: "http://www.w3.org/2004/02/skos/core#"
-        vann: "http://purl.org/vocab/vann/"
-        xml: {"@id": "http://www.w3.org/XML/1998/namespace", "@prefix": true}
       absent: [dct]
