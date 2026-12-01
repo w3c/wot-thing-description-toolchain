@@ -257,7 +257,7 @@ divergences:
         properties/oneOf: {"@type": "@id", "@id": "jsonschema:oneOf"}
   - id: jsonld-unit-qudt
     category: vocabulary-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [unit]
@@ -270,7 +270,7 @@ divergences:
         unit: {"@type": "@id", "@id": "qudt:unit"}
   - id: jsonld-combination-keywords-left-out
     category: structure-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [allOf, anyOf]
@@ -283,7 +283,7 @@ divergences:
       absent: [anyOf, properties/allOf]
   - id: jsonld-security-scheme-terms-left-out
     category: structure-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [cert, pop, public]
