@@ -53,7 +53,8 @@
       "@prefix": true
     },
     "const": {
-      "@id": "const"
+      "@id": "const",
+      "@language": null
     },
     "contentEncoding": {
       "@id": "contentEncoding",
@@ -65,16 +66,20 @@
     },
     "dcterms": "http://purl.org/dc/terms/",
     "default": {
-      "@id": "default"
+      "@id": "default",
+      "@language": null
     },
     "enum": {
-      "@id": "enum"
+      "@id": "enum",
+      "@language": null
     },
     "exclusiveMaximum": {
-      "@id": "exclusiveMaximum"
+      "@id": "exclusiveMaximum",
+      "@language": null
     },
     "exclusiveMinimum": {
-      "@id": "exclusiveMinimum"
+      "@id": "exclusiveMinimum",
+      "@language": null
     },
     "foaf": "http://xmlns.com/foaf/0.1/",
     "format": {
@@ -130,7 +135,8 @@
       "@type": "xsd:nonNegativeInteger"
     },
     "maximum": {
-      "@id": "maximum"
+      "@id": "maximum",
+      "@language": null
     },
     "minItems": {
       "@id": "minItems",
@@ -141,10 +147,12 @@
       "@type": "xsd:nonNegativeInteger"
     },
     "minimum": {
-      "@id": "minimum"
+      "@id": "minimum",
+      "@language": null
     },
     "multipleOf": {
-      "@id": "multipleOf"
+      "@id": "multipleOf",
+      "@language": null
     },
     "oneOf": {
       "@context": {

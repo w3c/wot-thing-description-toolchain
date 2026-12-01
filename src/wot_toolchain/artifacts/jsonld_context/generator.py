@@ -26,7 +26,8 @@ from .options import JsonLdContextOptions
 _STRING = "xsd:string"
 # Values of these datatypes are left as JSON-LD reads them: a language tag stays possible on text, and
 # a JSON number with a fraction would get the lexical form of a double, which is not a valid decimal.
-_UNCOERCED_DATATYPES = frozenset({str(RDF.PlainLiteral), str(RDF.langString), str(XSD.decimal)})
+_TEXT_DATATYPES = frozenset({str(RDF.PlainLiteral), str(RDF.langString)})
+_UNCOERCED_DATATYPES = _TEXT_DATATYPES | {str(XSD.decimal)}
 _LANGUAGE_MAP = "@language"
 _CONTAINERS = frozenset({_LANGUAGE_MAP, "@id", "@index", "@set", "@list", "@graph", "@type"})
 
@@ -357,7 +358,22 @@ class WotContextGenerator(ContextGenerator):
         if isinstance(definition, dict):
             self._coerce_values(definition, slot)
             self._contain_values(definition, slot)
+            self._limit_default_language(definition, slot)
         return definition
+
+    def _limit_default_language(self, definition: dict[str, object], slot: SlotDefinition) -> None:
+        """Keep the default language of an instance away from the values of ``slot`` unless they are text."""
+        if "@type" in definition or definition.get("@container") == _LANGUAGE_MAP or self._is_text(slot):
+            return
+        # JSON-LD gives the default language to every string of a term that states no coercion and no language.
+        definition["@language"] = None
+
+    def _is_text(self, slot: SlotDefinition) -> bool:
+        """Return whether the values of ``slot`` are text that may carry a language tag."""
+        if slot.range not in self.schema.types:
+            return False
+        datatype = self.type_schemaview().induced_type(slot.range).uri
+        return str(self.namespaces.uri_for(datatype)) in _TEXT_DATATYPES
 
     def _annotation(self, slot: SlotDefinition, key: str) -> str | None:
         """Return the annotation ``key`` of ``slot``; a slot that refines another one keeps what it does not restate."""

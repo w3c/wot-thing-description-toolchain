@@ -192,7 +192,8 @@
       "@type": "@id"
     },
     "const": {
-      "@id": "jsonschema:const"
+      "@id": "jsonschema:const",
+      "@language": null
     },
     "contentCoding": {
       "@id": "hctl:forContentCoding",
@@ -290,7 +291,8 @@
     },
     "dcterms": "http://purl.org/dc/terms/",
     "default": {
-      "@id": "jsonschema:default"
+      "@id": "jsonschema:default",
+      "@language": null
     },
     "description": {
       "@id": "description"
@@ -300,7 +302,8 @@
       "@id": "descriptionInLanguage"
     },
     "enum": {
-      "@id": "jsonschema:enum"
+      "@id": "jsonschema:enum",
+      "@language": null
     },
     "events": {
       "@container": "@index",
@@ -315,10 +318,12 @@
       "@type": "@id"
     },
     "exclusiveMaximum": {
-      "@id": "jsonschema:exclusiveMaximum"
+      "@id": "jsonschema:exclusiveMaximum",
+      "@language": null
     },
     "exclusiveMinimum": {
-      "@id": "jsonschema:exclusiveMinimum"
+      "@id": "jsonschema:exclusiveMinimum",
+      "@language": null
     },
     "flow": {
       "@id": "wotsec:flow",
@@ -445,7 +450,8 @@
       "@type": "xsd:nonNegativeInteger"
     },
     "maximum": {
-      "@id": "jsonschema:maximum"
+      "@id": "jsonschema:maximum",
+      "@language": null
     },
     "minItems": {
       "@id": "jsonschema:minItems",
@@ -456,7 +462,8 @@
       "@type": "xsd:nonNegativeInteger"
     },
     "minimum": {
-      "@id": "jsonschema:minimum"
+      "@id": "jsonschema:minimum",
+      "@language": null
     },
     "model": {
       "@id": "model",
@@ -467,7 +474,8 @@
       "@type": "xsd:dateTime"
     },
     "multipleOf": {
-      "@id": "jsonschema:multipleOf"
+      "@id": "jsonschema:multipleOf",
+      "@language": null
     },
     "name": {
       "@id": "name",
