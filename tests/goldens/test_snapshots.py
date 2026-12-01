@@ -22,7 +22,16 @@ def _normalize_json(path: Path) -> str:
 # name, generated file, function that turns it into the compared text
 ARTIFACTS = [
     ("jsonschema.json", REPO_ROOT / "resources" / "gens" / "jsonschema" / "jsonschema.json", _normalize_json),
-    ("context.jsonld", REPO_ROOT / "resources" / "gens" / "jsonldcontext" / "context.jsonld", _normalize_json),
+    *(
+        (name, REPO_ROOT / "resources" / "gens" / "jsonldcontext" / name, _normalize_json)
+        for name in (
+            "context.jsonld",
+            "td-context.jsonld",
+            "hypermedia-context.jsonld",
+            "wot-security-context.jsonld",
+            "json-schema-context.jsonld",
+        )
+    ),
     ("spec-sections.html", REPO_ROOT / "resources" / "gens" / "index.html", generated_sections_html),
 ]
 
