@@ -13,9 +13,9 @@ see_also:
 annotations:
   dcterms:publisher:
     value:
-      "@type": schema:Organization
-      schema:name: W3C Web of Things Working Group
-      schema:url: https://www.w3.org/WoT/WG/
+      "@type": schemaorg:Organization
+      schemaorg:name: W3C Web of Things Working Group
+      schemaorg:url: https://www.w3.org/WoT/WG/
 
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -27,7 +27,7 @@ prefixes:
   rdfs: http://www.w3.org/2000/01/rdf-schema#
   vann: http://purl.org/vocab/vann/
   dcterms: http://purl.org/dc/terms/
-  schema: http://schema.org/
+  schemaorg: http://schema.org/
 default_range: string
 default_prefix: tm
 imports:

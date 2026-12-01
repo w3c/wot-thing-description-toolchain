@@ -9,6 +9,7 @@ vocabularies:
     prefix: td
     diagram: td.svg
     ontology: td.ttl
+    context: td-context.jsonld
   - schema: resources/schemas/hypermedia.yaml
     prefix: hctl
     diagram: hctl.svg

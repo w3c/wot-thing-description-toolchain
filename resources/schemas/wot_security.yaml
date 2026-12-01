@@ -14,9 +14,9 @@ see_also:
 annotations:
   dcterms:publisher:
     value:
-      "@type": schema:Organization
-      schema:name: W3C Web of Things Working Group
-      schema:url: https://www.w3.org/WoT/WG/
+      "@type": schemaorg:Organization
+      schemaorg:name: W3C Web of Things Working Group
+      schemaorg:url: https://www.w3.org/WoT/WG/
 
 prefixes:
   wotsec: https://www.w3.org/2019/wot/security#

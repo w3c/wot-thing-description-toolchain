@@ -667,6 +667,7 @@
       "@id": "schemaDefinitions",
       "@type": "@id"
     },
+    "schemaorg": "http://schema.org/",
     "scheme": {
       "@context": {
         "apikey": "wotsec:APIKeySecurityScheme",
@@ -713,7 +714,6 @@
       "@id": "definesSecurityScheme",
       "@type": "@id"
     },
-    "shex": "http://www.w3.org/ns/shex#",
     "sizes": {
       "@id": "hctl:hasSizes",
       "@type": "xsd:string"

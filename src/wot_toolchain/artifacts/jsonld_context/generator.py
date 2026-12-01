@@ -15,6 +15,7 @@ from linkml_runtime.linkml_model.meta import (
     SlotDefinition,
 )
 from linkml_runtime.utils.formatutils import camelcase, underscore
+from linkml_runtime.utils.schemaview import SchemaView
 from linkml_runtime.utils.rdf_terms import type_term
 from rdflib import OWL, RDF, SKOS, XSD
 
@@ -47,23 +48,37 @@ class _Term:
         return bool(self.slot.usage_slot_name)
 
 
+def _metamodel_only_prefixes(schema: SchemaDefinition) -> frozenset[str]:
+    """Return the prefixes that only the LinkML metamodel schemas imported by the file of ``schema`` declare."""
+    if not schema.source_file:
+        return frozenset()
+    schemas = SchemaView(str(schema.source_file), merge_imports=False)
+    declared: dict[bool, set[str]] = {True: set(), False: set()}
+    for name in schemas.imports_closure():
+        imported = schemas.schema_map[name]
+        declared[str(imported.id).startswith(str(LINKML))].update(imported.prefixes)
+    return frozenset(declared[True] - declared[False])
+
+
 @dataclass
 class WotContextGenerator(ContextGenerator):
     """Emits a context whose terms expand instances to the triples that the ontology describes."""
 
     options: JsonLdContextOptions = field(default_factory=JsonLdContextOptions)
+    metamodel_prefixes: frozenset[str] = frozenset()
     _terms: dict[str, _Term] = field(default_factory=dict, init=False, repr=False)
     _class_scoped: dict[str, dict[str, _Term]] = field(default_factory=dict, init=False, repr=False)
 
     @classmethod
     def from_options(cls, schema: SchemaDefinition, options: JsonLdContextOptions) -> Self:
         """Build a generator for ``schema`` and its imports configured by ``options``."""
-        return cls(schema, mergeimports=True, options=options)
+        return cls(schema, mergeimports=True, options=options, metamodel_prefixes=_metamodel_only_prefixes(schema))
 
     def visit_schema(self, *args: object, **kwargs: object) -> None:
         super().visit_schema(*args, **kwargs)
         # The LinkML metamodel describes schemas, not instances, so its prefix has no use in a context.
         self.emit_prefixes -= {prefix for prefix in self.emit_prefixes if self._is_metamodel(f"{prefix}:")}
+        self.emit_prefixes -= self.metamodel_prefixes
         # Maps keyed by a property and terms scoped to a class are read only by JSON-LD 1.1 processors.
         self.context_body["@version"] = 1.1
 
@@ -74,7 +89,17 @@ class WotContextGenerator(ContextGenerator):
                 continue
             scoped = self.slot_class_maps.setdefault(camelcase(class_name), {}).setdefault("@context", {})
             scoped.update({key: self._define([term], {}, ()) for key, term in terms.items()})
+        self._require_no_term_named_like_a_prefix()
         return str(super().end_schema(*args, **kwargs))
+
+    def _require_no_term_named_like_a_prefix(self) -> None:
+        """Reject a term or class whose key is a prefix name: a context key holds one of them, not both."""
+        for key in (*self.context_body, *self.slot_class_maps):
+            if key in self.emit_prefixes:
+                raise SchemaError(
+                    f"term {key!r} has the name of a prefix; in a JSON-LD context it would replace the prefix. "
+                    "Rename the prefix or the term."
+                )
 
     def _root_terms(self) -> dict[str, _Definition]:
         """Return the terms that hold wherever no scoped context says otherwise."""
@@ -82,7 +107,7 @@ class WotContextGenerator(ContextGenerator):
         for terms in self._terms_of_classes.values():
             for key, term in terms.items():
                 by_key.setdefault(key, []).append(term)
-        ambiguous = self._scope(self._with_descendants(self._root_classes()))
+        ambiguous = self._scope(self._with_descendants(self._root_classes()), own_only=True)
         for term in self._terms.values():
             if self._is_map_key_property(term):
                 by_key.setdefault(term.key, []).append(term)
@@ -167,8 +192,10 @@ class WotContextGenerator(ContextGenerator):
         definition["@context"] = {**dict(definition.get("@context", {})), **nested}  # type: ignore[call-overload]
         return definition
 
-    def _scope(self, class_names: set[str]) -> dict[str, list[_Term]]:
+    def _scope(self, class_names: set[str], *, own_only: bool = False) -> dict[str, list[_Term]]:
         """Return the terms per ambiguous key that nodes of ``class_names`` need; a key gets one meaning.
+
+        ``own_only`` drops the terms that ``only_root_schema`` leaves out, which a context of own terms never states.
 
         Where a class states a key as its own attribute against a slot that the other classes share, the shared
         slot gets the key, and the attribute goes to the context scoped to the type of its class.
@@ -176,6 +203,8 @@ class WotContextGenerator(ContextGenerator):
         scope: dict[str, list[_Term]] = {}
         for name in sorted(class_names & self._terms_of_classes.keys()):
             for key, term in self._needs(name).items():
+                if own_only and self._is_left_out(term.meaning):
+                    continue
                 held = scope.setdefault(key, [term])
                 if held[0].meaning == term.meaning:
                     held.extend([term] if term not in held else [])

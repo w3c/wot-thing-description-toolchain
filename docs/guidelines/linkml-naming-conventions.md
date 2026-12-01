@@ -217,7 +217,7 @@ Rationale: `see_also` provides discoverability without affecting generated outpu
 ```yaml
 supportContact:
   slot_uri: td:supportContact
-  see_also: schema:contactPoint
+  see_also: schemaorg:contactPoint
 ```
 
 ---

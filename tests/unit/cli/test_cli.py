@@ -218,6 +218,19 @@ def test_vocabulary_context_holds_only_the_terms_of_its_schema(tmp_path):
     assert own["@vocab"] == "https://example.org/ext#"
 
 
+def test_term_named_like_a_prefix_exits_4(tmp_path, caplog):
+    schema = _BASE_SCHEMA.replace("label:", "base:")
+    assert schema != _BASE_SCHEMA
+    (tmp_path / "base.yaml").write_text(schema, encoding="utf-8")
+    vocabulary = {"schema": "base.yaml", "prefix": "base"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"jsonldcontext": None}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 4
+    assert "term 'base' has the name of a prefix; in a JSON-LD context it would replace the prefix." in caplog.text
+
+
 def _one_ontology_config(tmp_path: Path, other_range: str) -> Path:
     """Write a schema whose two classes define pb:local, and a config that generates only its ontology."""
     (tmp_path / "probe.yaml").write_text(_RANGE_CONFLICT_SCHEMA.format(other_range=other_range), encoding="utf-8")

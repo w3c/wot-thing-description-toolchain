@@ -11,5 +11,5 @@ register("wot-turtle", Serializer, "wot_toolchain.serializers.wot_turtle", "WotT
 
 def post_process_owl(graph: Graph) -> str:
     """Return ``graph`` as Turtle."""
-    graph.namespace_manager.bind("schema", SCHEMA, override=True, replace=True)
+    graph.namespace_manager.bind("schemaorg", SCHEMA, override=True, replace=True)
     return graph.serialize(format="wot-turtle")
