@@ -301,19 +301,10 @@ classes:
         Metadata describing data of type array. This subclass is indicated by the value `array` assigned to type in DataSchema instances.
     extra_slots:
       allowed: true
-    attributes:
-      minItems:
-        slot_uri: jsonschema:minItems
-        domain: ArraySchema
-        description: Defines the minimum number of items that have to be in the array.
-        range: NonNegativeInteger
-      maxItems:
-        slot_uri: jsonschema:maxItems
-        domain: ArraySchema
-        description: Defines the maximum number of items that have to be in the array.
-        range: NonNegativeInteger
     slots:
       - items
+      - minItems
+      - maxItems
     slot_usage:
       items:
         slot_uri: jsonschema:items

@@ -361,11 +361,9 @@ class WotContextGenerator(ContextGenerator):
 
     def _annotation(self, slot: SlotDefinition, key: str) -> str | None:
         """Return the annotation ``key`` of ``slot``; a slot that refines another one keeps what it does not restate."""
-        refined = self.schema.slots.get(slot.usage_slot_name) if slot.usage_slot_name else None
-        own = {name: annotation_str_value(slot, name) for name in ("jsonld_container", "jsonld_index")}
-        if refined is None or any(own.values()):
-            return own.get(key) or annotation_str_value(slot, key)
-        return annotation_str_value(refined, key)
+        if (stated := annotation_str_value(slot, key)) is not None or not slot.usage_slot_name:
+            return stated
+        return annotation_str_value(self.schema.slots.get(slot.usage_slot_name), key)
 
     def _type_coercion(self, type_name: str) -> str | None:
         """Return the datatype that values of ``type_name`` are coerced to; an IRI type gives an IRI literal."""

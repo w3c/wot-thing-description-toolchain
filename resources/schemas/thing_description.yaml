@@ -286,7 +286,6 @@ slots:
     slot_uri: td:schemaDefinitions
     domain: Thing
     annotations:
-      jsonld_context: none
       jsonld_container: "@id"
       spec_description: >-
         Set of named data schemas. To be used in a schema name-value pair inside an `AdditionalExpectedResponse` object.
