@@ -19,7 +19,7 @@
             "forms": [
                 {
                     "op": "writeproperty",
-                    "href": "http://mytemp.example.com:5683/temp",
+                    "href": "http://mytemp.example.com/temp",
                     "contentType": "application/json",
                     "htv:methodName": "POST"
                 }
