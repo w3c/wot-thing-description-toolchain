@@ -8,24 +8,24 @@ Each entry: **what the gap is**, **which artifact(s) affected**, **current worka
 
 ## JSON-LD Context Generator
 
-`context.jsonld` is the unmodified output of the LinkML generator; the toolchain has no JSON-LD context postprocessor.
+`context.jsonld` is written by the toolchain's context generator, a subclass of the LinkML generator (`src/wot_toolchain/artifacts/jsonld_context/`). The gaps below are those of the LinkML generator; the workarounds are the `jsonld_*` annotations in [WoT Custom Annotations](guidelines/wot-custom-annotations.md).
 
 ### 1. `@container: @language` not set for `langString` slots
 **Symptom:** Slots with `range: langString` or `exactly_one_of` branches with `langString` range are emitted without `@container: @language`, making multilingual values serialize incorrectly.
 **Artifact:** `context.jsonld`
-**Workaround:** none
+**Workaround:** annotation `jsonld_container: "@language"` on the slot
 **LinkML issue:** unknown
 
 ### 2. `@container: @set` not set for multivalued slots
 **Symptom:** Multivalued slots missing `@container: @set` in the context, causing JSON-LD framing to treat arrays as singletons.
 **Artifact:** `context.jsonld`
-**Workaround:** none
+**Workaround:** annotation `jsonld_container: "@set"` on the slot
 **LinkML issue:** unknown — run `/check-linkml multivalued @set container`
 
 ### 3. `@container: @index` + `@type: @id` not set for inlined dict-keyed slots
 **Symptom:** Slots that are `inlined: true`, `multivalued: true`, and not `inlined_as_list` (i.e., keyed dicts like `securityDefinitions`) are not emitted with `@container: @index` and `@type: @id`.
 **Artifact:** `context.jsonld`
-**Workaround:** none
+**Workaround:** annotation `jsonld_index` on the slot
 **LinkML issue:** unknown — run `/check-linkml inlined dict index container`
 
 ### 4. `@type` not set for default-range slots
