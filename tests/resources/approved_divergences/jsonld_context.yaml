@@ -40,7 +40,7 @@ divergences:
       terms:
         const: {"@id": "jsonschema:const", "@language": null}
         default: {"@id": "jsonschema:default", "@language": null}
-        enum: {"@id": "jsonschema:enum", "@language": null}
+        enum: {"@id": "jsonschema:enum", "@language": null, "@container": "@set"}
   - id: jsonld-title-and-description-default-language
     category: semantic-correction
     review: approved
@@ -119,7 +119,7 @@ divergences:
         pattern: {"@type": "xsd:string", "@id": "jsonschema:pattern"}
         propertyName: {"@type": "xsd:string", "@id": "jsonschema:propertyName"}
         model: {"@type": "xsd:string", "@id": "model"}
-        required: {"@type": "xsd:string", "@id": "jsonschema:required"}
+        required: {"@type": "xsd:string", "@id": "jsonschema:required", "@container": "@set"}
         links/type: {"@type": "xsd:string", "@id": "hctl:hintsAtMediaType"}
   - id: jsonld-boolean-values-typed
     category: semantic-correction
@@ -180,8 +180,8 @@ divergences:
       of security definitions, so the generated terms type them as xsd:string.
     expected_generated:
       terms:
-        allOf: {"@type": "xsd:string", "@id": "wotsec:allOf"}
-        securityDefinitions/oneOf: {"@type": "xsd:string", "@id": "wotsec:oneOf"}
+        allOf: {"@type": "xsd:string", "@id": "wotsec:allOf", "@container": "@set"}
+        securityDefinitions/oneOf: {"@type": "xsd:string", "@id": "wotsec:oneOf", "@container": "@set"}
   - id: jsonld-schemaorg-prefix
     category: vocabulary-change
     review: approved
@@ -224,7 +224,7 @@ divergences:
         security: {"@type": "@id", "@id": "hasSecurityConfiguration"}
   - id: jsonld-definition-maps-keyed-by-identifier
     category: semantic-correction
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [securityDefinitions, schemaDefinitions, hasInstanceConfiguration]
@@ -241,21 +241,22 @@ divergences:
       absent: [hasInstanceConfiguration]
   - id: jsonld-data-schema-properties
     category: semantic-correction
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [properties]
     rationale: >-
       Upstream indexes the properties of a data schema by td:name at the first level and by
-      jsonschema:propertyName below it. The generated term always indexes by jsonschema:propertyName and reads a
-      string value as a node identifier.
+      jsonschema:propertyName below it. The generated term indexes the same way and reads a string value as a
+      node identifier.
     expected_generated:
       terms:
         properties: {"@type": "@id", "@id": "hasPropertyAffordance", "@container": "@index", "@index": "name"}
-        properties/properties: {"@type": "@id", "@id": "jsonschema:properties", "@container": "@index", "@index": "propertyName"}
+        properties/properties: {"@type": "@id", "@id": "jsonschema:properties", "@container": "@index", "@index": "name"}
+        properties/properties/properties: {"@type": "@id", "@id": "jsonschema:properties", "@container": "@index", "@index": "propertyName"}
   - id: jsonld-node-references
     category: semantic-correction
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [additionalResponses, response, oneOf]
@@ -265,9 +266,9 @@ divergences:
       gives the same node under both contexts.
     expected_generated:
       terms:
-        additionalResponses: {"@type": "@id", "@id": "hctl:additionalReturns"}
+        additionalResponses: {"@type": "@id", "@id": "hctl:additionalReturns", "@container": "@set"}
         response: {"@type": "@id", "@id": "hctl:returns"}
-        properties/oneOf: {"@type": "@id", "@id": "jsonschema:oneOf"}
+        properties/oneOf: {"@type": "@id", "@id": "jsonschema:oneOf", "@container": "@set"}
   - id: jsonld-unit-qudt
     category: vocabulary-change
     review: approved
@@ -306,20 +307,9 @@ divergences:
       schemes, so the generated context has no terms for them.
     expected_generated:
       absent: [cert, pop, public]
-  - id: jsonld-license-term-left-out
-    category: structure-change
-    review: proposed
-    upstream_locator:
-      kind: terms
-      terms: [license]
-    rationale: >-
-      Upstream maps license to the Dublin Core license property. The schemas define no license property of a
-      Thing Description, so the generated context has no term for it.
-    expected_generated:
-      absent: [license]
   - id: jsonld-security-uri-variables-left-out
     category: structure-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [uriVariables]
@@ -333,7 +323,7 @@ divergences:
       absent: [securityDefinitions/uriVariables]
   - id: jsonld-single-vocabulary
     category: structure-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: ["@vocab", actions, events, items, op, forms, links]
@@ -350,22 +340,9 @@ divergences:
         items: {"@type": "@id", "@id": "jsonschema:items"}
         op: {"@id": "hctl:hasOperationType", "@type": "@vocab"}
       absent: [properties/@vocab, securityDefinitions/@vocab, forms/@vocab, links/@vocab]
-  - id: jsonld-set-containers-left-out
-    category: structure-change
-    review: proposed
-    upstream_locator:
-      kind: terms
-      terms: [forms, links, additionalResponses, required, enum, allOf, oneOf]
-    rationale: >-
-      Upstream declares these terms with a set container. A set container changes only the compacted form of a
-      document, not its statements, and the generated terms have none.
-    expected_generated:
-      terms:
-        forms: {"@type": "@id", "@id": "hasForm"}
-        links: {"@type": "@id", "@id": "hasLink"}
   - id: jsonld-class-terms
     category: structure-change
-    review: proposed
+    review: approved
     upstream_locator:
       kind: terms
       terms: [APIKeySecurityScheme, AutoSecurityScheme, BasicSecurityScheme, BearerSecurityScheme, ComboSecurityScheme, DigestSecurityScheme, NoSecurityScheme, OAuth2SecurityScheme, PSKSecurityScheme, SecurityScheme, ArraySchema, BooleanSchema, IntegerSchema, NullSchema, NumberSchema, ObjectSchema, StringSchema, ExpectedResponse, AdditionalExpectedResponse]

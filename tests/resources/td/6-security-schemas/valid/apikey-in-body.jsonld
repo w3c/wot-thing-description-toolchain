@@ -38,35 +38,41 @@
             "forms": [{"href": "https://mylamp.example.com/color"}]
         }
     },
-    "action": {
+    "actions": {
         "on": {
             "input": {
-                "auth": {
-                    "type": "object",
-                    "properties": {
-                        "key": {
-                           "type": "string"
-                        }
-                    },
-                    "required": ["key"]
-                }
+                "type": "object",
+                "properties": {
+                    "auth": {
+                        "type": "object",
+                        "properties": {
+                            "key": {
+                               "type": "string"
+                            }
+                        },
+                        "required": ["key"]
+                    }
+                },
+                "required": ["auth"]
             },
-            "required": ["auth"],
             "forms": [{"href": "https://mylamp.example.com/on"}]
         },
         "off": {
             "input": {
-                "auth": {
-                    "type": "object",
-                    "properties": {
-                        "key": {
-                           "type": "string"
-                        }
-                    },
-                    "required": ["key"]
-                }
+                "type": "object",
+                "properties": {
+                    "auth": {
+                        "type": "object",
+                        "properties": {
+                            "key": {
+                               "type": "string"
+                            }
+                        },
+                        "required": ["key"]
+                    }
+                },
+                "required": ["auth"]
             },
-            "required": ["auth"],
             "forms": [{"href": "https://mylamp.example.com/off"}]
         }
     },

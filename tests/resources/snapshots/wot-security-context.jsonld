@@ -37,6 +37,7 @@
       "@type": "xsd:string"
     },
     "allOf": {
+      "@container": "@set",
       "@id": "allOf",
       "@type": "xsd:string"
     },
@@ -66,6 +67,7 @@
       "@type": "xsd:string"
     },
     "oneOf": {
+      "@container": "@set",
       "@id": "oneOf",
       "@type": "xsd:string"
     },

@@ -15,6 +15,7 @@
       "@id": "Link"
     },
     "additionalResponses": {
+      "@container": "@set",
       "@id": "additionalReturns",
       "@type": "@id"
     },

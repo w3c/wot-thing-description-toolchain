@@ -9,7 +9,8 @@ The associated comparison test MUST fail when the generated value changes or
 when upstream is corrected and the entry becomes stale.
 
 Use `html.yaml` for corrections to upstream generated HTML, including
-assertion wording. Use `snippets.yaml` only when a complete generated TD or TM
+assertion wording, and for table rows of terms that the schema adds
+(`kind: added_table_row`). Use `snippets.yaml` only when a complete generated TD or TM
 must differ from an illustrative upstream inline example.
 Use `owl.yaml` for terms of the generated ontology and `jsonld_context.yaml`
 for terms of the generated JSON-LD context that differ from the upstream files.

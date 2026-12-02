@@ -58,21 +58,24 @@
         "on": {
             "description": "Turn the device on",
             "input": {
-                "auth": {
-                    "type": "object",
-                    "properties": {
-                        "key": {
-                            "type": "string"
-                        }
-                    },
-                    "required": [
-                        "key"
-                    ]
-                }
+                "type": "object",
+                "properties": {
+                    "auth": {
+                        "type": "object",
+                        "properties": {
+                            "key": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "key"
+                        ]
+                    }
+                },
+                "required": [
+                    "auth"
+                ]
             },
-            "required": [
-                "auth"
-            ],
             "forms": [
                 {
                     "href": "https://example.com/on",
@@ -83,21 +86,24 @@
         "off": {
             "description": "Turn the device off",
             "input": {
-                "auth": {
-                    "type": "object",
-                    "properties": {
-                        "key": {
-                            "type": "string"
-                        }
-                    },
-                    "required": [
-                        "key"
-                    ]
-                }
+                "type": "object",
+                "properties": {
+                    "auth": {
+                        "type": "object",
+                        "properties": {
+                            "key": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "key"
+                        ]
+                    }
+                },
+                "required": [
+                    "auth"
+                ]
             },
-            "required": [
-                "auth"
-            ],
             "forms": [
                 {
                     "href": "https://example.com/off",

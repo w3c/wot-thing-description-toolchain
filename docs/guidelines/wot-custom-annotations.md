@@ -310,6 +310,90 @@ Currently used on: `SecurityScheme`.
 
 ---
 
+## JSON-LD Context Annotations (`jsonld_*`)
+
+These annotations are read by the toolchain's JSON-LD context generator (`src/wot_toolchain/artifacts/jsonld_context/`), a subclass of the LinkML context generator. They have **no effect** on HTML, JSON Schema, OWL, or SHACL output.
+
+Both annotations go on a slot, or on its refinement under `slot_usage` of a class. A slot states at most one of the two; stating both is a schema error.
+
+---
+
+### `jsonld_container`
+
+**What it does:** sets `@container` of the term of the slot to the given JSON-LD keyword.
+
+**Why it exists:** without an annotation the generated context has no `@container`, also not for a multivalued slot.
+
+**What you need to do:**
+
+- Add `jsonld_container` on the slot with one of `@graph`, `@id`, `@index`, `@language`, `@list`, `@set`, `@type`. Any other value is a schema error.
+- With `@language` the term gets no `@type`, and a class that is only the range of such slots gets no term.
+
+```yaml
+titles:
+  slot_uri: td:titleInLanguage
+  annotations:
+    jsonld_container: "@language"
+```
+
+**Result in generated context:**
+
+```json
+"titles": {
+  "@id": "titleInLanguage",
+  "@container": "@language"
+}
+```
+
+Currently used on: `titles`, `descriptions` (`@language`), `securityDefinitions`, `schemaDefinitions` (`@id`).
+
+---
+
+### `jsonld_index`
+
+**What it does:** makes the slot a map whose keys become values of a property of the nodes in the map. The term gets `@container: @index`, and `@index` is the key of the term of that property.
+
+**Why it exists:** the LinkML context generator does not emit property-based index maps (JSON-LD 1.1) for slots that hold a keyed map.
+
+**What you need to do:**
+
+- Add `jsonld_index` on the slot with the `slot_uri` of the slot that holds the key of the map, written as a CURIE.
+- Slots with that `slot_uri` that hold the key of a map must exist and share one name; otherwise it is a schema error.
+
+```yaml
+properties:
+  slot_uri: td:hasPropertyAffordance
+  annotations:
+    jsonld_index: td:name
+```
+
+**Result in generated context:**
+
+```json
+"properties": {
+  "@type": "@id",
+  "@id": "hasPropertyAffordance",
+  "@container": "@index",
+  "@index": "name"
+}
+```
+
+Currently used on: `properties`, `actions`, `events`, `uriVariables` (`td:name`), and `properties` of the JSON Schema vocabulary (`jsonschema:propertyName`).
+
+---
+
+### Schema key and config keys of the context generator
+
+These are not annotations, but they also change the generated context.
+
+- **`emit_prefixes`** (key of the root schema): a prefix stays in the context when a term definition uses it, when it is the default prefix, or when the root schema lists it under `emit_prefixes`. All other prefixes are dropped; `emit_prefixes` of an imported schema does not count. `thing_description.yaml` lists `tm` to keep it.
+- **`generators.jsonldcontext.keyword_aliases`** (config `wot-toolchain.yaml`): maps a term to a JSON-LD keyword. The term is then defined as that keyword and gets no IRI of its own. The config has `id: "@id"`, which gives `"id": "@id"` in the context.
+- **`vocabularies[].context`** (config `wot-toolchain.yaml`): file name of a second context, written next to `context.jsonld`, that holds only the terms and classes in the namespace of the default prefix of that vocabulary's schema. A vocabulary without this key gets no such file. `context.jsonld` always holds the terms of all schemas.
+
+The generator options behind these config keys are `keyword_aliases` and `only_root_schema` of `JsonLdContextOptions`. `only_root_schema` is not a config key for `jsonldcontext`; the pipeline sets it for each `vocabularies[].context` file.
+
+---
+
 ## Quick Reference
 
 | Annotation | Level | Domain | Purpose |
@@ -320,3 +404,5 @@ Currently used on: `SecurityScheme`.
 | `spec_type_values` | slot | HTML | Custom "Type" column in vocab table |
 | `jsonschema_flatten_subclasses` | class | JSON Schema | Merge subclass slots into parent |
 | `jsonschema_oneof_dispatch` | class | JSON Schema | Discriminated union from subclasses |
+| `jsonld_container` | slot | JSON-LD context | `@container` keyword of the term |
+| `jsonld_index` | slot | JSON-LD context | Map keyed by a property of its nodes |

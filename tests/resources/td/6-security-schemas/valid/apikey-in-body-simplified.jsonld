@@ -29,9 +29,8 @@
             "forms": [{"href": "https://mylamp.example.com/color"}]
         }
     },
-    "action": {
+    "actions": {
         "on": {
-            "required": ["auth"],
             "forms": [{"href": "https://mylamp.example.com/on"}]
         },
         "off": {

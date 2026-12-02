@@ -2183,6 +2183,10 @@
           "format": "uri",
           "type": "string"
         },
+        "license": {
+          "description": "Provides the license under which the TD instance is made available.",
+          "type": "string"
+        },
         "links": {
           "description": "Provides Web links to arbitrary resources that relate to the specified Thing Description.",
           "items": {
@@ -2422,6 +2426,10 @@
     "id": {
       "description": "Identifier of the Thing in form of a URI RFC3986 (e.g., stable URI, temporary and mutable URI, URI with local IP address, URN, etc.).",
       "format": "uri",
+      "type": "string"
+    },
+    "license": {
+      "description": "Provides the license under which the TD instance is made available.",
       "type": "string"
     },
     "links": {
