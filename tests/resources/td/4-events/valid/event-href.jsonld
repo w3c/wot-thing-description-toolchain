@@ -11,7 +11,7 @@
     },
     "events": {
       "status": {
-        "type": "string",
+        "data": {"type": "string"},
         "title": "Status",
         "description": "Current status of the device",
         "forms": [{"href": "https://mylamp.example.com/toggle"}]

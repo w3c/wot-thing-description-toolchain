@@ -155,3 +155,6 @@ backup/
 
 # Test artifacts
 tests/src/jsonld_context_fixes.txt
+
+# Node dependencies of the scripts
+node_modules/

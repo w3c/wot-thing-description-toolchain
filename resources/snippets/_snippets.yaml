@@ -347,7 +347,6 @@ snippets:
       - properties.color.properties.auth
       - properties.color.required
       - properties.color.forms.href
-      - actions.*.required
       - actions.*.forms.href
   security-apikey-body:
     id: security-apikey-body
@@ -361,8 +360,7 @@ snippets:
       - properties.color.properties.auth
       - properties.color.required
       - properties.color.forms.href
-      - actions.*.input.auth
-      - actions.*.required
+      - actions.*.input
       - actions.*.forms.href
   security-apikey-combo:
     id: security-apikey-combo

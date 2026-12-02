@@ -18,3 +18,13 @@ uv run python scripts/validate_snippets.py
 ```
 
 `--snippets`, `--td-schema` and `--tm-schema` name other inputs.
+
+## `expand_instances.mjs`
+
+Expands the valid instances in `tests/resources/td/` and the snippets in `resources/snippets/` that `_snippets.yaml` does not exclude from validation with the generated JSON-LD context (`resources/gens/jsonldcontext/context.jsonld`) using jsonld.js, without network access. It fails when an instance does not expand, or when an instance uses a key that the context defines, in a place where the context has no term for it. Instances that name a context other than `https://www.w3.org/ns/wot-next/td` by URL are skipped and listed.
+
+```bash
+uv run wot-toolchain generate-wot-resources
+npm ci --prefix scripts
+node scripts/expand_instances.mjs
+```

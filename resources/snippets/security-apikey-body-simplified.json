@@ -42,9 +42,6 @@
     "actions": {
         "on": {
             "description": "Turn the device on",
-            "required": [
-                "auth"
-            ],
             "forms": [
                 {
                     "href": "https://example.com/on",
