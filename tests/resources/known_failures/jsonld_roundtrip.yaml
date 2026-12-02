@@ -1,0 +1,41 @@
+# Documents that do not come back unchanged when their JSON-LD expansion is compacted again.
+# Every entry is to be checked later: none has been judged a defect or accepted.
+# scripts/expand_instances.mjs fails when a listed document differs in any other way, or no longer differs.
+documents:
+  tests/resources/td/2-properties/valid/property-const-td-valid.jsonld:
+    reason: JSON-LD drops a null const, and an object const comes back under jsonschema:const.
+    differences:
+      - /properties/null/const
+      - /properties/object/const
+      - /properties/object/jsonschema:const
+  tests/resources/td/7-complex-data-schemas/valid/schema-const-any-json-value-td-valid.jsonld:
+    reason: JSON-LD drops a null const, and an object const comes back under jsonschema:const.
+    differences:
+      - /properties/p/properties/null/const
+      - /properties/p/properties/object/const
+      - /properties/p/properties/object/jsonschema:const
+  tests/resources/td/2-properties/valid/property-oneof-allof-enum-td-valid.jsonld:
+    reason: The allOf of a data schema comes back under wotsec:allOf, without the null in its enum.
+    differences:
+      - /properties/p/allOf
+      - /properties/p/wotsec:allOf
+  tests/resources/td/7-complex-data-schemas/valid/schema-oneof-allof-enum-td-valid.jsonld:
+    reason: The allOf of a data schema comes back under wotsec:allOf, without the null in its enum.
+    differences:
+      - /properties/p/properties/a/allOf
+      - /properties/p/properties/a/wotsec:allOf
+  resources/snippets/link-electric-drive.json:
+    reason: An empty properties map comes back as an empty hasPropertyAffordance array.
+    differences:
+      - /hasPropertyAffordance
+      - /properties
+  resources/snippets/tm-versioning.json:
+    reason: An empty properties map comes back as an empty hasPropertyAffordance array.
+    differences:
+      - /hasPropertyAffordance
+      - /properties
+  resources/snippets/property-serialization.json:
+    reason: An empty actions map comes back as an empty hasActionAffordance array.
+    differences:
+      - /actions
+      - /hasActionAffordance

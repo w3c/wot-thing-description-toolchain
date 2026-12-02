@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - name: Expand the valid instances with the generated JSON-LD context
+      - name: Expand and compact the valid instances with the generated JSON-LD context
         run: |
           npm ci --prefix scripts
           node scripts/expand_instances.mjs

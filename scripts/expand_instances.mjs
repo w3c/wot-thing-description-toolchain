@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Expand the valid instances and the validated snippets with the generated JSON-LD context and report the keys it misses.
+// Expand the valid instances and the validated snippets with the generated JSON-LD context, report the keys it misses,
+// and check that compacting the expansion gives the document back.
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -13,6 +14,9 @@ const SNIPPETS = join(REPO_ROOT, "resources", "snippets");
 const SNIPPET_METADATA = join(SNIPPETS, "_snippets.yaml");
 const CONTEXT = join(REPO_ROOT, "resources", "gens", "jsonldcontext", "context.jsonld");
 const CONTEXT_URL = "https://www.w3.org/ns/wot-next/td";
+const KNOWN_ROUND_TRIP_DIFFERENCES = join(REPO_ROOT, "tests", "resources", "known_failures", "jsonld_roundtrip.yaml");
+
+const KNOWN_LIST = relative(REPO_ROOT, KNOWN_ROUND_TRIP_DIFFERENCES);
 
 const EXIT_FAILED_INSTANCES = 1;
 const EXIT_UNUSABLE_INPUT = 2;
@@ -90,6 +94,50 @@ function misplacedTerms(expanded, { names, iris, vocabularies }) {
   return [...found].sort();
 }
 
+const isPlainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const isLanguageTag = (key) => /^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*$/.test(key);
+
+/**
+ * Return `value` without the differences in form that compaction is free to make:
+ * `@id` and its alias `id`, an array of one plain value and that value, the case of a language tag, the order of keys.
+ */
+function comparable(value) {
+  if (Array.isArray(value)) {
+    return value.length === 1 && !isPlainObject(value[0]) ? comparable(value[0]) : value.map(comparable);
+  }
+  if (!isPlainObject(value)) return value;
+  const entries = Object.entries(value)
+    .filter(([key]) => key !== "@context")
+    .map(([key, held]) => [key === "@id" ? "id" : isLanguageTag(key) ? key.toLowerCase() : key, comparable(held)]);
+  return Object.fromEntries(entries.sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)));
+}
+
+/** Return the JSON pointers at which `compacted` differs from `original`. */
+function differingPaths(original, compacted, path = "") {
+  if (JSON.stringify(original) === JSON.stringify(compacted)) return [];
+  if (isPlainObject(original) && isPlainObject(compacted)) {
+    const keys = [...new Set([...Object.keys(original), ...Object.keys(compacted)])].sort();
+    return keys.flatMap((key) => differingPaths(original[key], compacted[key], `${path}/${key}`));
+  }
+  if (Array.isArray(original) && Array.isArray(compacted) && original.length === compacted.length) {
+    return original.flatMap((held, index) => differingPaths(held, compacted[index], `${path}/${index}`));
+  }
+  return [path];
+}
+
+/** Return the documents that are known to differ after a round trip, each with its reason and its differing paths. */
+function knownRoundTripDifferences() {
+  const listed = parse(readFileSync(KNOWN_ROUND_TRIP_DIFFERENCES, "utf8")).documents ?? {};
+  return new Map(
+    Object.entries(listed).map(([name, { reason, differences }]) => {
+      if (typeof reason !== "string" || !Array.isArray(differences) || differences.length === 0) {
+        throw new Error(`${KNOWN_LIST}: ${name} needs a reason and at least one difference`);
+      }
+      return [name, { reason, differences: [...differences].sort() }];
+    }),
+  );
+}
+
 let context;
 try {
   context = JSON.parse(readFileSync(CONTEXT, "utf8"));
@@ -112,11 +160,14 @@ function unavailableContexts(instance) {
 
 const failures = [];
 const skipped = [];
+const toCheck = [];
 let instances;
+let knownDifferences;
 try {
   instances = [...validInstances(INSTANCES), ...validatedSnippets()];
+  knownDifferences = knownRoundTripDifferences();
 } catch (error) {
-  console.error(`ERROR: the instances and snippets could not be listed: ${error.message}`);
+  console.error(`ERROR: the documents to check could not be listed: ${error.message}`);
   process.exit(EXIT_UNUSABLE_INPUT);
 }
 for (const path of instances) {
@@ -131,6 +182,16 @@ for (const path of instances) {
     const expanded = await jsonld.expand(instance, { documentLoader, safe: true });
     const misplaced = misplacedTerms(expanded, defined);
     if (misplaced.length > 0) failures.push(`${name}: the context has no term here for ${misplaced.join(", ")}`);
+    const compacted = await jsonld.compact(expanded, instance["@context"], { documentLoader });
+    const differences = differingPaths(comparable(instance), comparable(compacted));
+    const known = knownDifferences.get(name);
+    knownDifferences.delete(name);
+    if (differences.join("\n") !== (known?.differences ?? []).join("\n")) {
+      const listed = known ? `; ${KNOWN_LIST} lists ${known.differences.join(", ")}` : "";
+      failures.push(`${name}: compacting the expansion changes ${differences.join(", ") || "nothing"}${listed}`);
+    } else if (known) {
+      toCheck.push(`${name}: ${known.reason}`);
+    }
   } catch (error) {
     failures.push(`${name}: expansion failed: ${error.message}`);
   }
@@ -140,10 +201,16 @@ if (instances.length === 0) {
   console.error(`ERROR: no valid instances found below ${INSTANCES} and no validated snippets below ${SNIPPETS}`);
   process.exit(EXIT_UNUSABLE_INPUT);
 }
+for (const name of knownDifferences.keys()) {
+  failures.push(`${name}: listed in ${KNOWN_LIST}, but not checked`);
+}
 for (const skip of skipped) console.log(`SKIPPED: ${skip}`);
+for (const entry of toCheck) console.log(`TO CHECK: ${entry}`);
 if (failures.length > 0) {
-  console.error(`ERROR: ${failures.length} of ${instances.length} document(s) do not expand cleanly:`);
+  console.error(`ERROR: ${failures.length} of ${instances.length} document(s) fail:`);
   for (const failure of failures) console.error(`  ${failure}`);
   process.exit(EXIT_FAILED_INSTANCES);
 }
-console.log(`${instances.length - skipped.length} document(s) expand; the context has a term wherever they use one of its keys.`);
+const checked = instances.length - skipped.length;
+console.log(`${checked} document(s) expand; the context has a term wherever they use one of its keys.`);
+console.log(`${checked - toCheck.length} document(s) come back unchanged from compaction; ${toCheck.length} differ as listed in ${KNOWN_LIST}.`);
