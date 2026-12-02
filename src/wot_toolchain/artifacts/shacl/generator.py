@@ -20,6 +20,12 @@ class WotShaclGenerator(ShaclGenerator):
         """Build the generator for ``schema``."""
         return cls(rdf_view(schema), mergeimports=False, closed=False, suffix="Shape")
 
+    def as_graph(self) -> Graph:
+        """Return the shapes, without one for ``linkml:Any``: "any value" constrains nothing."""
+        graph = super().as_graph()
+        graph.remove((URIRef(self.schemaview.get_uri("Any", expand=True) + self.suffix), None, None))
+        return graph
+
     def _add_class(self, func: Callable[..., None], r: str) -> None:
         """Point at the shape of class ``r``; ``sh:class`` would demand an ``rdf:type`` nested nodes do not state."""
         range_class = self.schemaview.get_class(r)

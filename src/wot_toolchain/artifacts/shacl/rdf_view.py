@@ -5,10 +5,15 @@ from copy import deepcopy
 
 from linkml_runtime.linkml_model import SchemaDefinition, SlotDefinition
 
+from ...errors import GenerationError
+from ...schema_utils import annotation_str_value
+
 
 def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
     """Return a copy of ``schema`` that states only what holds for the RDF form of an instance."""
     view = deepcopy(schema)
+    _read_language_maps_as_tagged_strings(view)
+    _drop_what_names_no_term(view)
     for slot in _slot_definitions(view):
         # "Not empty" on an optional slot; SHACL would read it as mandatory.
         if slot.minimum_cardinality == 1 and not slot.required:
@@ -20,6 +25,42 @@ def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
         element.description = None
         element.title = None
     return view
+
+
+def _read_language_maps_as_tagged_strings(schema: SchemaDefinition) -> None:
+    """Give each language map the range it has in RDF: one language-tagged string per entry."""
+    for slot in _slot_definitions(schema):
+        if annotation_str_value(slot, "jsonld_container") == "@language":
+            slot.range = "langString"
+            slot.inlined = None
+            slot.inlined_as_list = None
+
+
+def _drop_what_names_no_term(schema: SchemaDefinition) -> None:
+    """Remove the slots without ``slot_uri`` and the classes without ``class_uri``: JSON structure, not triples."""
+    unnamed_slots = {name for name, slot in schema.slots.items() if not slot.slot_uri}
+    unnamed_classes = {name for name, cls in schema.classes.items() if not cls.class_uri}
+    for name in unnamed_slots:
+        del schema.slots[name]
+    for name in unnamed_classes:
+        del schema.classes[name]
+    for cls in schema.classes.values():
+        cls.slots = [name for name in cls.slots if name not in unnamed_slots]
+        for name in unnamed_slots & cls.slot_usage.keys():
+            del cls.slot_usage[name]
+        for name in [name for name, attribute in cls.attributes.items() if not attribute.slot_uri]:
+            del cls.attributes[name]
+    for slot in _slot_definitions(schema):
+        if dangling := _ranges(slot) & unnamed_classes:
+            raise GenerationError(
+                f"slot {slot.name!r} ranges over {sorted(dangling)}, which has no class_uri and so no form in RDF."
+            )
+
+
+def _ranges(slot: SlotDefinition) -> set[str]:
+    """Return every range ``slot`` states, alternatives included."""
+    alternatives = (*slot.any_of, *slot.exactly_one_of, *slot.all_of, *slot.none_of)
+    return {expression.range for expression in (slot, *alternatives) if expression.range}
 
 
 def _slot_definitions(schema: SchemaDefinition) -> Iterator[SlotDefinition]:
