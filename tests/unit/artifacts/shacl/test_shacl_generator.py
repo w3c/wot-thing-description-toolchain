@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from linkml_runtime.utils.schemaview import SchemaView
 from rdflib import Graph, Literal
-from rdflib.namespace import RDF, SH
+from rdflib.namespace import RDF, RDFS, SH
 
 from wot_toolchain.artifacts.shacl.generator import WotShaclGenerator
 
@@ -33,3 +33,8 @@ def test_nested_nodes_are_checked_against_a_shape_not_a_declared_type(shapes: Gr
 def test_nested_nodes_may_be_blank(shapes: Graph) -> None:
     for property_shape in shapes.subjects(SH.node, None):
         assert shapes.value(property_shape, SH.nodeKind) == SH.BlankNodeOrIRI, shapes.value(property_shape, SH.path)
+
+
+def test_shapes_carry_no_prose(shapes: Graph) -> None:
+    for prose in (SH.description, SH.name, RDFS.comment, RDFS.label):
+        assert (None, prose, None) not in shapes, prose

@@ -15,6 +15,10 @@ def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
             slot.minimum_cardinality = None
         # A map key names an entry in JSON; in RDF the entry is a node of its own, usually blank.
         slot.identifier = None
+    # Prose belongs to the ontology; a shape only constrains.
+    for element in (*view.classes.values(), *_slot_definitions(view)):
+        element.description = None
+        element.title = None
     return view
 
 
