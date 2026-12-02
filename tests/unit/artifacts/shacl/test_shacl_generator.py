@@ -1,0 +1,23 @@
+"""The generated shapes describe a Thing Description as RDF."""
+
+from pathlib import Path
+
+import pytest
+from linkml_runtime.utils.schemaview import SchemaView
+from rdflib import Graph, Literal
+from rdflib.namespace import SH
+
+from wot_toolchain.artifacts.shacl.generator import WotShaclGenerator
+
+SCHEMA_PATH = Path(__file__).resolve().parents[4] / "resources" / "schemas" / "thing_description.yaml"
+
+
+@pytest.fixture(scope="module")
+def shapes() -> Graph:
+    schema_view = SchemaView(SCHEMA_PATH, merge_imports=True)
+    return WotShaclGenerator.from_schema(schema_view.schema).as_graph()
+
+
+def test_shapes_are_open(shapes: Graph) -> None:
+    assert (None, SH.closed, Literal(True)) not in shapes
+    assert (None, SH.ignoredProperties, None) not in shapes

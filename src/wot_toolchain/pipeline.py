@@ -26,20 +26,12 @@ from .artifacts.jsonschema.postprocess import post_process_jsonschema
 from .artifacts.owl.generator import WotOwlGenerator
 from .artifacts.owl.postprocess import post_process_owl
 from .artifacts.owl.preprocess import preprocess_for_gen_owl
+from .artifacts.shacl.generator import WotShaclGenerator
 from .artifacts.shacl.postprocess import post_process_shacl
 from .generators.visualization import generate_visualizations
 from .generators.respec import generate_respec_spec
 from .schema_utils import SchemaStore
 from .schema_utils import resolve_prefix_namespace
-
-
-def _for_rdf(schema: SchemaDefinition) -> SchemaDefinition:
-    """Return a copy of ``schema`` without "not empty" on optional slots, which SHACL would read as mandatory."""
-    rdf_schema = deepcopy(schema)
-    for slot in rdf_schema.slots.values():
-        if slot.minimum_cardinality == 1 and not slot.required:
-            slot.minimum_cardinality = None
-    return rdf_schema
 
 
 def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: Path, config: Config) -> None:
@@ -60,8 +52,7 @@ def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: P
 
     elif generator == 'shacl':
         logging.info("Proceeding with LinkML to SHACL conversion")
-        shacl_generator = ShaclGenerator(_for_rdf(schema_view.schema), mergeimports=False, closed=True, suffix='Shape')
-        raw_shacl = shacl_generator.serialize()
+        raw_shacl = WotShaclGenerator.from_schema(schema_view.schema).serialize()
         processed_shacl = post_process_shacl(raw_shacl, schema_view)
         (output_dir / 'shapes.shacl.ttl').write_text(processed_shacl, encoding='utf-8')
         logging.info(f"SHACL shapes saved to {output_dir / 'shapes.shacl.ttl'}")
