@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -122,3 +125,69 @@ def test_owl_divergence_holds_in_generated_ontologies(entry: dict, generated_ont
         node = _iri(graph, name)
         used = (node, None, None) in graph or (None, node, None) in graph or (None, None, node) in graph
         assert not used, f"{name} occurs in the generated ontologies"
+
+
+CONTEXT_FILE = TESTS_DIR.parent / "resources" / "gens" / "jsonldcontext" / "context.jsonld"
+CONTEXT_DOCUMENT = yaml.safe_load((DIVERGENCES_DIR / "jsonld_context.yaml").read_text(encoding="utf-8"))
+CONTEXT_CATEGORIES = {"semantic-correction", "structure-change", "vocabulary-change"}
+
+
+@pytest.fixture(scope="module")
+def generated_context() -> dict[str, Any]:
+    return json.loads(CONTEXT_FILE.read_text(encoding="utf-8"))["@context"]
+
+
+def _term_definition(context: dict[str, Any], path: str) -> Any:
+    """Return the definition of the term at ``path``, the keys that lead to it through scoped contexts."""
+    *parents, term = path.split("/")
+    for parent in parents:
+        context = context[parent]["@context"]
+    definition = context[term]
+    if isinstance(definition, dict):
+        return {key: value for key, value in definition.items() if key != "@context"}
+    return definition
+
+
+def _scoped_contexts(context: dict[str, Any]) -> Iterator[dict[str, Any]]:
+    """Yield ``context`` and every context scoped to one of its terms, at any depth."""
+    yield context
+    for definition in context.values():
+        if isinstance(definition, dict) and "@context" in definition:
+            yield from _scoped_contexts(definition["@context"])
+
+
+def _defines(context: dict[str, Any], path: str) -> bool:
+    """Tell whether the scoped context at ``path`` defines its last key, or any context does for a single key."""
+    *parents, term = path.split("/")
+    if not parents:
+        return any(term in scoped for scoped in _scoped_contexts(context))
+    for parent in parents:
+        context = context[parent].get("@context", {})
+    return term in context
+
+
+def test_context_divergence_document_is_well_formed() -> None:
+    assert set(CONTEXT_DOCUMENT) == {"schema_version", "upstream", "policy", "divergences"}
+    assert CONTEXT_DOCUMENT["schema_version"] == 1
+    assert CONTEXT_DOCUMENT["upstream"]["repository"] == "w3c/wot-thing-description"
+    assert CONTEXT_DOCUMENT["upstream"]["revision"]
+    assert CONTEXT_DOCUMENT["policy"]
+
+    identifiers = [entry["id"] for entry in CONTEXT_DOCUMENT["divergences"]]
+    assert len(identifiers) == len(set(identifiers)), "divergence IDs must be unique"
+    for entry in CONTEXT_DOCUMENT["divergences"]:
+        assert entry["category"] in CONTEXT_CATEGORIES
+        assert entry["review"] in {"approved", "proposed"}
+        assert entry["rationale"]
+        assert entry["upstream_locator"]
+        assert entry["expected_generated"]
+        assert set(entry["expected_generated"]) <= {"terms", "absent"}
+
+
+@pytest.mark.parametrize("entry", CONTEXT_DOCUMENT["divergences"], ids=lambda entry: entry["id"])
+def test_context_divergence_holds_in_generated_context(entry: dict, generated_context: dict[str, Any]) -> None:
+    expected = entry["expected_generated"]
+    for path, definition in expected.get("terms", {}).items():
+        assert _term_definition(generated_context, path) == definition, path
+    for path in expected.get("absent", []):
+        assert not _defines(generated_context, path), path

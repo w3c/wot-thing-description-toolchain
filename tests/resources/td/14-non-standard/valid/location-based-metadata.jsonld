@@ -2,7 +2,7 @@
     "@context": [
         "https://www.w3.org/ns/wot-next/td",
         {
-            "schema": "http://schema.org#"
+            "schema": "https://schema.org/"
         }
     ],
     "id": "urn:uuid:0804d572-cce8-422a-bb7c-4412fcd56f06",

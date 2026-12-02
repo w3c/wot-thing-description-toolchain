@@ -44,13 +44,16 @@ divergences:
     upstream_locator:
       kind: example
       example_id: form-serialization-sample
-    rationale: The generated example places the write form on its Property affordance rather than showing an unscoped top-level fragment.
+    rationale: >-
+      The generated example places the write form on its Property affordance rather than showing an unscoped
+      top-level fragment. Its href leaves out the CoAP port 5683 that the upstream example gives to an HTTP form.
     expected_difference_paths:
       - forms
       - properties
     expected_generated:
       json_paths:
         properties.temperature.forms.0.op: writeproperty
+        properties.temperature.forms.0.href: http://mytemp.example.com/temp
   - id: snippet-data-schema-serialization-sample
     category: complete-example
     review: approved
@@ -252,3 +255,17 @@ divergences:
     expected_generated:
       json_paths:
         saref:hasState.@type: saref:OnOffState
+  - id: snippet-td-forms-urivariables-thing-example
+    category: complete-example
+    review: approved
+    upstream_locator:
+      kind: example
+      example_id: td-forms-urivariables-thing-example
+    rationale: >-
+      The upstream example gives the readmultipleproperties form the host mylamp.example.com, while every
+      other form of the same Thing uses mything.example.com. The generated example uses one host.
+    expected_difference_paths:
+      - forms
+    expected_generated:
+      json_paths:
+        forms.1.href: https://mything.example.com/properties{?propertyNames,unitSystem}

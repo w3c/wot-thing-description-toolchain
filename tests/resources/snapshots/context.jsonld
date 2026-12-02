@@ -1,11 +1,6 @@
 {
   "@context": {
-    "@context": {
-      "@id": "@context"
-    },
-    "@type": {
-      "@id": "@type"
-    },
+    "@version": 1.1,
     "@vocab": "https://www.w3.org/2019/wot/td#",
     "APIKeySecurityScheme": {
       "@id": "wotsec:APIKeySecurityScheme"
@@ -15,9 +10,6 @@
     },
     "AdditionalExpectedResponse": {
       "@id": "hctl:AdditionalExpectedResponse"
-    },
-    "Any": {
-      "@id": "linkml:Any"
     },
     "ArraySchema": {
       "@id": "jsonschema:ArraySchema"
@@ -53,28 +45,6 @@
       "@id": "hctl:Form"
     },
     "IntegerSchema": {
-      "@context": {
-        "exclusiveMaximum": {
-          "@id": "jsonschema:exclusiveMaximum",
-          "@type": "xsd:integer"
-        },
-        "exclusiveMinimum": {
-          "@id": "jsonschema:exclusiveMinimum",
-          "@type": "xsd:integer"
-        },
-        "maximum": {
-          "@id": "jsonschema:maximum",
-          "@type": "xsd:integer"
-        },
-        "minimum": {
-          "@id": "jsonschema:minimum",
-          "@type": "xsd:integer"
-        },
-        "multipleOf": {
-          "@id": "jsonschema:multipleOf",
-          "@type": "xsd:integer"
-        }
-      },
       "@id": "jsonschema:IntegerSchema"
     },
     "InteractionAffordance": {
@@ -82,9 +52,6 @@
     },
     "Link": {
       "@id": "hctl:Link"
-    },
-    "MultiLanguage": {
-      "@id": "MultiLanguage"
     },
     "NoSecurityScheme": {
       "@id": "wotsec:NoSecurityScheme"
@@ -120,7 +87,15 @@
       "@id": "VersionInfo"
     },
     "actions": {
+      "@container": "@index",
+      "@context": {
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        }
+      },
       "@id": "hasActionAffordance",
+      "@index": "name",
       "@type": "@id"
     },
     "additionalResponses": {
@@ -128,180 +103,338 @@
       "@type": "@id"
     },
     "alg": {
-      "@id": "wotsec:alg"
+      "@id": "wotsec:alg",
+      "@type": "xsd:string"
     },
     "allOf": {
-      "@id": "wotsec:allOf"
+      "@id": "wotsec:allOf",
+      "@type": "xsd:string"
     },
     "anchor": {
       "@id": "hctl:hasAnchor",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "authorization": {
       "@id": "wotsec:authorization",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "base": {
       "@id": "baseURI",
-      "@type": "@id"
-    },
-    "bcp47": {
-      "@id": "https://tools.ietf.org/html/bcp47",
-      "@prefix": true
+      "@type": "xsd:anyURI"
     },
     "cancellation": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasCancellationSchema",
       "@type": "@id"
     },
     "const": {
       "@id": "jsonschema:const",
-      "@type": "@id"
+      "@language": null
     },
     "contentCoding": {
-      "@id": "hctl:forContentCoding"
+      "@id": "hctl:forContentCoding",
+      "@type": "xsd:string"
     },
     "contentEncoding": {
-      "@id": "jsonschema:contentEncoding"
+      "@id": "jsonschema:contentEncoding",
+      "@type": "xsd:string"
     },
     "contentMediaType": {
-      "@id": "jsonschema:contentMediaType"
+      "@id": "jsonschema:contentMediaType",
+      "@type": "xsd:string"
     },
     "contentType": {
-      "@id": "hctl:forContentType"
+      "@id": "hctl:forContentType",
+      "@type": "xsd:string"
     },
     "created": {
       "@id": "dcterms:created",
       "@type": "xsd:dateTime"
     },
     "data": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasNotificationSchema",
       "@type": "@id"
     },
     "dataResponse": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasNotificationResponseSchema",
       "@type": "@id"
     },
     "dcterms": "http://purl.org/dc/terms/",
     "default": {
       "@id": "jsonschema:default",
-      "@type": "@id"
+      "@language": null
     },
     "description": {
-      "@id": "description",
-      "@type": "rdf:PlainLiteral"
+      "@id": "description"
     },
     "descriptions": {
-      "@id": "descriptionInLanguage",
-      "@type": "@id"
+      "@container": "@language",
+      "@id": "descriptionInLanguage"
     },
     "enum": {
       "@id": "jsonschema:enum",
-      "@type": "@id"
+      "@language": null
     },
     "events": {
+      "@container": "@index",
+      "@context": {
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        }
+      },
       "@id": "hasEventAffordance",
+      "@index": "name",
       "@type": "@id"
     },
     "exclusiveMaximum": {
       "@id": "jsonschema:exclusiveMaximum",
-      "@type": "xsd:decimal"
+      "@type": "xsd:double"
     },
     "exclusiveMinimum": {
       "@id": "jsonschema:exclusiveMinimum",
-      "@type": "xsd:decimal"
+      "@type": "xsd:double"
     },
     "flow": {
-      "@id": "wotsec:flow"
-    },
-    "foaf": "http://xmlns.com/foaf/0.1/",
-    "format": {
-      "@id": "jsonschema:format"
+      "@id": "wotsec:flow",
+      "@type": "xsd:string"
     },
     "forms": {
       "@id": "hasForm",
       "@type": "@id"
     },
-    "hasInstanceConfiguration": {
-      "@id": "hasInstanceConfiguration"
-    },
-    "hasInteractionAffordance": {
-      "@id": "hasInteractionAffordance",
-      "@type": "@id"
-    },
     "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "href": {
       "@id": "hctl:hasTarget",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "hreflang": {
-      "@id": "hctl:hasHreflang"
+      "@id": "hctl:hasHreflang",
+      "@type": "xsd:string"
     },
-    "id": {
-      "@id": "id",
-      "@type": "@id"
-    },
+    "id": "@id",
     "idempotent": {
       "@id": "isIdempotent",
       "@type": "xsd:boolean"
     },
     "identity": {
-      "@id": "wotsec:identity"
-    },
-    "in": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "wotsec:in"
+      "@id": "wotsec:identity",
+      "@type": "xsd:string"
     },
     "input": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasInputSchema",
       "@type": "@id"
     },
     "instance": {
-      "@id": "instance"
+      "@id": "instance",
+      "@type": "xsd:string"
     },
     "items": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "jsonschema:items",
       "@type": "@id"
     },
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
-    "language_tag": "@id",
-    "language_value": {
-      "@id": "language_value"
-    },
-    "linkml": "https://w3id.org/linkml/",
     "links": {
+      "@context": {
+        "type": {
+          "@id": "hctl:hintsAtMediaType",
+          "@type": "xsd:string"
+        }
+      },
       "@id": "hasLink",
       "@type": "@id"
     },
     "maxItems": {
       "@id": "jsonschema:maxItems",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "maxLength": {
       "@id": "jsonschema:maxLength",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "maximum": {
       "@id": "jsonschema:maximum",
-      "@type": "xsd:decimal"
+      "@type": "xsd:double"
     },
     "minItems": {
       "@id": "jsonschema:minItems",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "minLength": {
       "@id": "jsonschema:minLength",
-      "@type": "xsd:nonNegativeInteger"
+      "@type": "xsd:unsignedInt"
     },
     "minimum": {
       "@id": "jsonschema:minimum",
-      "@type": "xsd:decimal"
+      "@type": "xsd:double"
     },
     "model": {
-      "@id": "model"
+      "@id": "model",
+      "@type": "xsd:string"
     },
     "modified": {
       "@id": "dcterms:modified",
@@ -309,71 +442,152 @@
     },
     "multipleOf": {
       "@id": "jsonschema:multipleOf",
-      "@type": "xsd:decimal"
+      "@type": "xsd:double"
     },
-    "name": "@id",
+    "name": {
+      "@id": "name",
+      "@type": "xsd:string"
+    },
     "observable": {
       "@id": "isObservable",
       "@type": "xsd:boolean"
     },
-    "oneOf": {
-      "@id": "wotsec:oneOf"
-    },
     "op": {
       "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
+        "cancelaction": "td:cancelAction",
+        "invokeaction": "td:invokeAction",
+        "observeallproperties": "td:observeAllProperties",
+        "observeproperty": "td:observeProperty",
+        "queryaction": "td:queryAction",
+        "queryallactions": "td:queryAllActions",
+        "readallproperties": "td:readAllProperties",
+        "readmultipleproperties": "td:readMultipleProperties",
+        "readproperty": "td:readProperty",
+        "subscribeallevents": "td:subscribeAllEvents",
+        "subscribeevent": "td:subscribeEvent",
+        "unobserveallproperties": "td:unobserveAllProperties",
+        "unobserveproperty": "td:unobserveProperty",
+        "unsubscribeallevents": "td:unsubscribeAllEvents",
+        "unsubscribeevent": "td:unsubscribeEvent",
+        "writeallproperties": "td:writeAllProperties",
+        "writemultipleproperties": "td:writeMultipleProperties",
+        "writeproperty": "td:writeProperty"
       },
-      "@id": "hctl:hasOperationType"
+      "@id": "hctl:hasOperationType",
+      "@type": "@vocab"
     },
     "output": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasOutputSchema",
       "@type": "@id"
     },
-    "owl": "http://www.w3.org/2002/07/owl#",
     "pattern": {
-      "@id": "jsonschema:pattern"
+      "@id": "jsonschema:pattern",
+      "@type": "xsd:string"
     },
     "profile": {
       "@id": "followsProfile",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "properties": {
+      "@container": "@index",
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasPropertyAffordance",
+      "@index": "name",
       "@type": "@id"
     },
     "propertyName": {
-      "@id": "jsonschema:propertyName"
+      "@id": "jsonschema:propertyName",
+      "@type": "xsd:string"
     },
     "proxy": {
       "@id": "wotsec:proxy",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "qop": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "wotsec:qop"
+      "@id": "wotsec:qop",
+      "@type": "xsd:string"
     },
     "qudt": "http://qudt.org/schema/qudt/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "readOnly": {
       "@id": "jsonschema:readOnly",
       "@type": "xsd:boolean"
     },
     "refresh": {
       "@id": "wotsec:refresh",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "rel": {
-      "@id": "hctl:hasRelationType"
+      "@id": "hctl:hasRelationType",
+      "@type": "xsd:string"
     },
     "required": {
-      "@id": "jsonschema:required"
+      "@id": "jsonschema:required",
+      "@type": "xsd:string"
     },
     "response": {
       "@id": "hctl:returns",
@@ -388,43 +602,131 @@
       "@type": "@id"
     },
     "schemaDefinitions": {
+      "@container": "@id",
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "schemaDefinitions",
       "@type": "@id"
     },
     "scheme": {
       "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
+        "apikey": "wotsec:APIKeySecurityScheme",
+        "auto": "wotsec:AutoSecurityScheme",
+        "basic": "wotsec:BasicSecurityScheme",
+        "bearer": "wotsec:BearerSecurityScheme",
+        "combo": "wotsec:ComboSecurityScheme",
+        "digest": "wotsec:DigestSecurityScheme",
+        "nosec": "wotsec:NoSecurityScheme",
+        "oauth2": "wotsec:OAuth2SecurityScheme",
+        "psk": "wotsec:PSKSecurityScheme"
       },
-      "@id": "wotsec:scheme"
+      "@id": "wotsec:scheme",
+      "@type": "@vocab"
     },
     "scopes": {
-      "@id": "wotsec:scopes"
+      "@id": "wotsec:scopes",
+      "@type": "xsd:string"
     },
     "security": {
       "@id": "hasSecurityConfiguration",
       "@type": "@id"
     },
     "securityDefinitions": {
+      "@container": "@id",
+      "@context": {
+        "format": {
+          "@id": "wotsec:format",
+          "@type": "xsd:string"
+        },
+        "in": {
+          "@id": "wotsec:in",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "wotsec:name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "wotsec:oneOf",
+          "@type": "xsd:string"
+        }
+      },
       "@id": "definesSecurityScheme",
       "@type": "@id"
     },
-    "security_scheme_key": "@id",
-    "shex": "http://www.w3.org/ns/shex#",
     "sizes": {
-      "@id": "hctl:hasSizes"
+      "@id": "hctl:hasSizes",
+      "@type": "xsd:string"
     },
-    "skos": "http://www.w3.org/2004/02/skos/core#",
     "subprotocol": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "hctl:forSubProtocol"
+      "@id": "hctl:forSubProtocol",
+      "@type": "xsd:string"
     },
     "subscription": {
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasSubscriptionSchema",
       "@type": "@id"
     },
@@ -434,7 +736,7 @@
     },
     "support": {
       "@id": "supportContact",
-      "@type": "@id"
+      "@type": "xsd:anyURI"
     },
     "synchronous": {
       "@id": "isSynchronous",
@@ -442,35 +744,60 @@
     },
     "td": "https://www.w3.org/2019/wot/td#",
     "title": {
-      "@id": "title",
-      "@type": "rdf:PlainLiteral"
+      "@id": "title"
     },
     "titles": {
-      "@id": "titleInLanguage",
-      "@type": "@id"
+      "@container": "@language",
+      "@id": "titleInLanguage"
     },
     "tm": "https://www.w3.org/2019/wot/tm#",
     "token": {
       "@id": "wotsec:token",
-      "@type": "@id"
-    },
-    "type": {
-      "@context": {
-        "description": "skos:prefLabel",
-        "meaning": "@id",
-        "text": "skos:notation"
-      },
-      "@id": "jsonschema:type"
+      "@type": "xsd:anyURI"
     },
     "unit": {
       "@id": "qudt:unit",
       "@type": "@id"
     },
     "uriVariables": {
+      "@container": "@index",
+      "@context": {
+        "format": {
+          "@id": "jsonschema:format",
+          "@type": "xsd:string"
+        },
+        "name": {
+          "@id": "name",
+          "@type": "xsd:string"
+        },
+        "oneOf": {
+          "@id": "jsonschema:oneOf",
+          "@type": "@id"
+        },
+        "properties": {
+          "@container": "@index",
+          "@id": "jsonschema:properties",
+          "@index": "propertyName",
+          "@type": "@id"
+        },
+        "type": {
+          "@context": {
+            "array": "jsonschema:ArraySchema",
+            "boolean": "jsonschema:BooleanSchema",
+            "integer": "jsonschema:IntegerSchema",
+            "null": "jsonschema:NullSchema",
+            "number": "jsonschema:NumberSchema",
+            "object": "jsonschema:ObjectSchema",
+            "string": "jsonschema:StringSchema"
+          },
+          "@id": "jsonschema:type",
+          "@type": "@vocab"
+        }
+      },
       "@id": "hasUriTemplateSchema",
+      "@index": "name",
       "@type": "@id"
     },
-    "vann": "http://purl.org/vocab/vann/",
     "version": {
       "@id": "hasVersionInfo",
       "@type": "@id"
@@ -479,10 +806,6 @@
     "writeOnly": {
       "@id": "jsonschema:writeOnly",
       "@type": "xsd:boolean"
-    },
-    "xml": {
-      "@id": "http://www.w3.org/XML/1998/namespace",
-      "@prefix": true
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }

@@ -314,3 +314,12 @@ divergences:
     rationale: Names the version as td-next, the name used throughout the generated specification, instead of TD 2.0.
     expected_generated:
       text: The @context name-value pair MUST contain the anyURI https://www.w3.org/ns/wot-next/td in order to identify the document as a td-next TD which would allow Consumers to use the newly introduced terms.
+  - id: html-assertion-default-language-scope
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: assertion
+      assertion_id: td-context-default-language
+    rationale: States that the default language covers the human-readable metadata only, since every other string value is language-neutral.
+    expected_generated:
+      text: "One Map contained in an @context Array SHOULD contain a name-value pair that defines the default language for the Thing Description (human-readable metadata only: title, description), where the name is the Term @language and the value is a well-formed language tag as defined by [BCP47] (e.g., en, de-AT, gsw-CH, zh-Hans, zh-Hant-HK, sl-nedis)."

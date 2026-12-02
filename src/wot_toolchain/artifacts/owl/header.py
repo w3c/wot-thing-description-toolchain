@@ -48,18 +48,18 @@ def _add_title(g: Graph, ontology: URIRef, title: str) -> None:
 
 
 def _publisher_node(g: Graph, schema: SchemaDefinition) -> BNode | None:
-    """Return a schema:Organization node for the schema's publisher annotation, or None if it declares none."""
+    """Return a schemaorg:Organization node for the schema's publisher annotation, or None if it declares none."""
     annotation = (schema.annotations or {}).get("dcterms:publisher")
     if annotation is None:
         return None
     value = annotation.value
     try:
         org_type = value["@type"]
-        name = value["schema:name"]
-        url = value["schema:url"]
+        name = value["schemaorg:name"]
+        url = value["schemaorg:url"]
     except (KeyError, TypeError) as exc:
         raise SchemaError(_malformed_publisher(schema)) from exc
-    if org_type != "schema:Organization" or not name or not url:
+    if org_type != "schemaorg:Organization" or not name or not url:
         raise SchemaError(_malformed_publisher(schema))
     node = BNode()
     g.add((node, RDF.type, SCHEMA.Organization))
@@ -71,5 +71,5 @@ def _publisher_node(g: Graph, schema: SchemaDefinition) -> BNode | None:
 def _malformed_publisher(schema: SchemaDefinition) -> str:
     return (
         f"{schema.source_file or schema.name}: annotation 'dcterms:publisher' must be a mapping with "
-        "'@type: schema:Organization' and non-empty 'schema:name' and 'schema:url'."
+        "'@type: schemaorg:Organization' and non-empty 'schemaorg:name' and 'schemaorg:url'."
     )

@@ -1,0 +1,98 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://www.w3.org/2019/wot/hypermedia#",
+    "AdditionalExpectedResponse": {
+      "@id": "AdditionalExpectedResponse"
+    },
+    "ExpectedResponse": {
+      "@id": "ExpectedResponse"
+    },
+    "Form": {
+      "@id": "Form"
+    },
+    "Link": {
+      "@id": "Link"
+    },
+    "additionalResponses": {
+      "@id": "additionalReturns",
+      "@type": "@id"
+    },
+    "anchor": {
+      "@id": "hasAnchor",
+      "@type": "xsd:anyURI"
+    },
+    "contentCoding": {
+      "@id": "forContentCoding",
+      "@type": "xsd:string"
+    },
+    "contentType": {
+      "@id": "forContentType",
+      "@type": "xsd:string"
+    },
+    "hctl": "https://www.w3.org/2019/wot/hypermedia#",
+    "href": {
+      "@id": "hasTarget",
+      "@type": "xsd:anyURI"
+    },
+    "hreflang": {
+      "@id": "hasHreflang",
+      "@type": "xsd:string"
+    },
+    "id": "@id",
+    "op": {
+      "@context": {
+        "cancelaction": "td:cancelAction",
+        "invokeaction": "td:invokeAction",
+        "observeallproperties": "td:observeAllProperties",
+        "observeproperty": "td:observeProperty",
+        "queryaction": "td:queryAction",
+        "queryallactions": "td:queryAllActions",
+        "readallproperties": "td:readAllProperties",
+        "readmultipleproperties": "td:readMultipleProperties",
+        "readproperty": "td:readProperty",
+        "subscribeallevents": "td:subscribeAllEvents",
+        "subscribeevent": "td:subscribeEvent",
+        "unobserveallproperties": "td:unobserveAllProperties",
+        "unobserveproperty": "td:unobserveProperty",
+        "unsubscribeallevents": "td:unsubscribeAllEvents",
+        "unsubscribeevent": "td:unsubscribeEvent",
+        "writeallproperties": "td:writeAllProperties",
+        "writemultipleproperties": "td:writeMultipleProperties",
+        "writeproperty": "td:writeProperty"
+      },
+      "@id": "hasOperationType",
+      "@type": "@vocab"
+    },
+    "rel": {
+      "@id": "hasRelationType",
+      "@type": "xsd:string"
+    },
+    "response": {
+      "@id": "returns",
+      "@type": "@id"
+    },
+    "schema": {
+      "@id": "hasAdditionalOutputSchema",
+      "@type": "@id"
+    },
+    "sizes": {
+      "@id": "hasSizes",
+      "@type": "xsd:string"
+    },
+    "subprotocol": {
+      "@id": "forSubProtocol",
+      "@type": "xsd:string"
+    },
+    "success": {
+      "@id": "isSuccess",
+      "@type": "xsd:boolean"
+    },
+    "td": "https://www.w3.org/2019/wot/td#",
+    "type": {
+      "@id": "hintsAtMediaType",
+      "@type": "xsd:string"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  }
+}

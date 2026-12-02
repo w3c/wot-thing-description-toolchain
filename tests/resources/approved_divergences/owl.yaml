@@ -237,3 +237,54 @@ divergences:
       the schema has no such slots and the generated ontology does not declare the terms.
     expected_generated:
       absent: [jsonschema:allOf, jsonschema:anyOf]
+  - id: owl-numeric-keywords-double
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      iris:
+        - https://www.w3.org/2019/wot/json-schema#minimum
+        - https://www.w3.org/2019/wot/json-schema#maximum
+        - https://www.w3.org/2019/wot/json-schema#exclusiveMinimum
+        - https://www.w3.org/2019/wot/json-schema#exclusiveMaximum
+        - https://www.w3.org/2019/wot/json-schema#multipleOf
+    rationale: >-
+      Upstream gives the five numeric keywords the range xsd:decimal. JSON-LD turns a JSON number with a
+      fraction into an xsd:double literal, and the value spaces of xsd:double and xsd:decimal are disjoint,
+      so the ontology, the JSON-LD context and the SHACL shapes all use xsd:double.
+    expected_generated:
+      terms:
+        jsonschema:minimum:
+          rdfs:range: [xsd:double]
+        jsonschema:maximum:
+          rdfs:range: [xsd:double]
+        jsonschema:exclusiveMinimum:
+          rdfs:range: [xsd:double]
+        jsonschema:exclusiveMaximum:
+          rdfs:range: [xsd:double]
+        jsonschema:multipleOf:
+          rdfs:range: [xsd:double]
+  - id: owl-count-keywords-unsigned-int
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      iris:
+        - https://www.w3.org/2019/wot/json-schema#maxItems
+        - https://www.w3.org/2019/wot/json-schema#minItems
+        - https://www.w3.org/2019/wot/json-schema#maxLength
+        - https://www.w3.org/2019/wot/json-schema#minLength
+    rationale: >-
+      Upstream gives the four count keywords the range xsd:nonNegativeInteger. The specification states the
+      type unsignedInt for them, so the ontology, the JSON-LD context and the SHACL shapes all use
+      xsd:unsignedInt.
+    expected_generated:
+      terms:
+        jsonschema:maxItems:
+          rdfs:range: [xsd:unsignedInt]
+        jsonschema:minItems:
+          rdfs:range: [xsd:unsignedInt]
+        jsonschema:maxLength:
+          rdfs:range: [xsd:unsignedInt]
+        jsonschema:minLength:
+          rdfs:range: [xsd:unsignedInt]

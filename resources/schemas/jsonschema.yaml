@@ -14,9 +14,9 @@ see_also:
 annotations:
   dcterms:publisher:
     value:
-      "@type": schema:Organization
-      schema:name: W3C Web of Things Working Group
-      schema:url: https://www.w3.org/WoT/WG/
+      "@type": schemaorg:Organization
+      schemaorg:name: W3C Web of Things Working Group
+      schemaorg:url: https://www.w3.org/WoT/WG/
 
 prefixes:
   dcterms: http://purl.org/dc/terms/
@@ -35,7 +35,7 @@ imports:
 types:
   NonNegativeInteger:
     description: An integer that cannot be negative
-    uri: xsd:nonNegativeInteger
+    uri: xsd:unsignedInt
     base: integer
     minimum_value: 0
 
@@ -72,31 +72,31 @@ slots:
     description: >-
       Specifies a minimum numeric value, representing an inclusive lower limit. Only applicable for associated number or integer types.
     slot_uri: jsonschema:minimum
-    range: decimal
+    range: double
   maximum:
     description: >-
       Specifies a maximum numeric value, representing an inclusive upper limit.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:maximum
-    range: decimal
+    range: double
   exclusiveMinimum:
     description: >-
       Specifies a minimum numeric value, representing an exclusive lower limit.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:exclusiveMinimum
-    range: decimal
+    range: double
   exclusiveMaximum:
     description: >-
       Specifies a maximum numeric value, representing an exclusive upper limit.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:exclusiveMaximum
-    range: decimal
+    range: double
   multipleOf:
     description: >-
       Specifies the multipleOf value number. The value must strictly greater than 0.
       Only applicable for associated number or integer types.
     slot_uri: jsonschema:multipleOf
-    range: decimal
+    range: double
     minimum_value: 0
     none_of:
       - equals_number: 0
@@ -301,19 +301,10 @@ classes:
         Metadata describing data of type array. This subclass is indicated by the value `array` assigned to type in DataSchema instances.
     extra_slots:
       allowed: true
-    attributes:
-      minItems:
-        slot_uri: jsonschema:minItems
-        domain: ArraySchema
-        description: Defines the minimum number of items that have to be in the array.
-        range: NonNegativeInteger
-      maxItems:
-        slot_uri: jsonschema:maxItems
-        domain: ArraySchema
-        description: Defines the maximum number of items that have to be in the array.
-        range: NonNegativeInteger
     slots:
       - items
+      - minItems
+      - maxItems
     slot_usage:
       items:
         slot_uri: jsonschema:items

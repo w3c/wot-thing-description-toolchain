@@ -1,0 +1,110 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://www.w3.org/2019/wot/security#",
+    "APIKeySecurityScheme": {
+      "@id": "APIKeySecurityScheme"
+    },
+    "AutoSecurityScheme": {
+      "@id": "AutoSecurityScheme"
+    },
+    "BasicSecurityScheme": {
+      "@id": "BasicSecurityScheme"
+    },
+    "BearerSecurityScheme": {
+      "@id": "BearerSecurityScheme"
+    },
+    "ComboSecurityScheme": {
+      "@id": "ComboSecurityScheme"
+    },
+    "DigestSecurityScheme": {
+      "@id": "DigestSecurityScheme"
+    },
+    "NoSecurityScheme": {
+      "@id": "NoSecurityScheme"
+    },
+    "OAuth2SecurityScheme": {
+      "@id": "OAuth2SecurityScheme"
+    },
+    "PSKSecurityScheme": {
+      "@id": "PSKSecurityScheme"
+    },
+    "SecurityScheme": {
+      "@id": "SecurityScheme"
+    },
+    "alg": {
+      "@id": "alg",
+      "@type": "xsd:string"
+    },
+    "allOf": {
+      "@id": "allOf",
+      "@type": "xsd:string"
+    },
+    "authorization": {
+      "@id": "authorization",
+      "@type": "xsd:anyURI"
+    },
+    "flow": {
+      "@id": "flow",
+      "@type": "xsd:string"
+    },
+    "format": {
+      "@id": "format",
+      "@type": "xsd:string"
+    },
+    "id": "@id",
+    "identity": {
+      "@id": "identity",
+      "@type": "xsd:string"
+    },
+    "in": {
+      "@id": "in",
+      "@type": "xsd:string"
+    },
+    "name": {
+      "@id": "name",
+      "@type": "xsd:string"
+    },
+    "oneOf": {
+      "@id": "oneOf",
+      "@type": "xsd:string"
+    },
+    "proxy": {
+      "@id": "proxy",
+      "@type": "xsd:anyURI"
+    },
+    "qop": {
+      "@id": "qop",
+      "@type": "xsd:string"
+    },
+    "refresh": {
+      "@id": "refresh",
+      "@type": "xsd:anyURI"
+    },
+    "scheme": {
+      "@context": {
+        "apikey": "wotsec:APIKeySecurityScheme",
+        "auto": "wotsec:AutoSecurityScheme",
+        "basic": "wotsec:BasicSecurityScheme",
+        "bearer": "wotsec:BearerSecurityScheme",
+        "combo": "wotsec:ComboSecurityScheme",
+        "digest": "wotsec:DigestSecurityScheme",
+        "nosec": "wotsec:NoSecurityScheme",
+        "oauth2": "wotsec:OAuth2SecurityScheme",
+        "psk": "wotsec:PSKSecurityScheme"
+      },
+      "@id": "scheme",
+      "@type": "@vocab"
+    },
+    "scopes": {
+      "@id": "scopes",
+      "@type": "xsd:string"
+    },
+    "token": {
+      "@id": "token",
+      "@type": "xsd:anyURI"
+    },
+    "wotsec": "https://www.w3.org/2019/wot/security#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  }
+}

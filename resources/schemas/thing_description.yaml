@@ -13,9 +13,9 @@ see_also:
 annotations:
   dcterms:publisher:
     value:
-      "@type": schema:Organization
-      schema:name: W3C Web of Things Working Group
-      schema:url: https://www.w3.org/WoT/WG/
+      "@type": schemaorg:Organization
+      schemaorg:name: W3C Web of Things Working Group
+      schemaorg:url: https://www.w3.org/WoT/WG/
   owl:priorVersion: https://www.w3.org/2022/wot/td/v1.1
 
 prefixes:
@@ -29,13 +29,15 @@ prefixes:
   rdfs: http://www.w3.org/2000/01/rdf-schema#
   vann: http://purl.org/vocab/vann/
   dcterms: http://purl.org/dc/terms/
-  schema: http://schema.org/
+  schemaorg: http://schema.org/
   hctl: https://www.w3.org/2019/wot/hypermedia#
   wotsec: https://www.w3.org/2019/wot/security#
   jsonschema: https://www.w3.org/2019/wot/json-schema#
   tm: https://www.w3.org/2019/wot/tm#
 default_range: string
 default_prefix: td
+emit_prefixes:
+  - tm
 imports:
   - linkml:types
   - hypermedia
@@ -122,7 +124,7 @@ slots:
     range: VersionInfo
     inlined: true
     see_also:
-      - schema:version
+      - schemaorg:version
   created:
     description: >-
       Provides information when the TD instance was created.
@@ -149,7 +151,7 @@ slots:
         Provides information about the TD maintainer as URI scheme
         (e.g., `mailto` [[RFC6068]], `tel` [[RFC3966]], `https` [[RFC9112]]).
     see_also:
-      - schema:contactPoint
+      - schemaorg:contactPoint
     range: uri
   base:
     description: >-
@@ -286,7 +288,6 @@ slots:
     slot_uri: td:schemaDefinitions
     domain: Thing
     annotations:
-      jsonld_context: none
       jsonld_container: "@id"
       spec_description: >-
         Set of named data schemas. To be used in a schema name-value pair inside an `AdditionalExpectedResponse` object.
