@@ -28,3 +28,8 @@ def test_nested_nodes_are_checked_against_a_shape_not_a_declared_type(shapes: Gr
     referenced = set(shapes.objects(None, SH.node))
     assert referenced
     assert referenced <= set(shapes.subjects(RDF.type, SH.NodeShape))
+
+
+def test_nested_nodes_may_be_blank(shapes: Graph) -> None:
+    for property_shape in shapes.subjects(SH.node, None):
+        assert shapes.value(property_shape, SH.nodeKind) == SH.BlankNodeOrIRI, shapes.value(property_shape, SH.path)
