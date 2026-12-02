@@ -5,12 +5,16 @@ from pathlib import Path
 import pytest
 from linkml_runtime.utils.schemaview import SchemaView
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import RDF, RDFS, SH
+from rdflib.collection import Collection
+from rdflib.namespace import RDF, RDFS, SH, XSD
 
 from wot_toolchain.artifacts.shacl.generator import WotShaclGenerator
 
 SCHEMA_PATH = Path(__file__).resolve().parents[4] / "resources" / "schemas" / "thing_description.yaml"
 TD = Namespace("https://www.w3.org/2019/wot/td#")
+HCTL = Namespace("https://www.w3.org/2019/wot/hypermedia#")
+WOTSEC = Namespace("https://www.w3.org/2019/wot/security#")
+QUDT = Namespace("http://qudt.org/schema/qudt/")
 
 
 @pytest.fixture(scope="module")
@@ -62,3 +66,33 @@ def test_language_maps_are_language_tagged_strings(shapes: Graph) -> None:
 
 def test_shapes_use_no_linkml_term(shapes: Graph) -> None:
     assert not [term for triple in shapes for term in triple if str(term).startswith("https://w3id.org/linkml/")]
+
+
+def test_uri_values_are_literals_as_in_the_ontology_and_the_context(shapes: Graph) -> None:
+    for path in (TD.baseURI, TD.followsProfile, HCTL.hasTarget):
+        for property_shape in shapes.subjects(SH.path, path):
+            assert shapes.value(property_shape, SH.nodeKind) == SH.Literal, path
+            assert shapes.value(property_shape, SH.datatype) == XSD.anyURI, path
+
+
+def test_uri_values_of_an_object_property_are_nodes(shapes: Graph) -> None:
+    unit_shapes = list(shapes.subjects(SH.path, QUDT.unit))
+    assert unit_shapes
+    for property_shape in unit_shapes:
+        assert shapes.value(property_shape, SH.nodeKind) == SH.IRI
+
+
+def test_one_value_or_an_array_of_them_is_any_number_of_values(shapes: Graph) -> None:
+    for path in (HCTL.hasOperationType, HCTL.hasHreflang, TD.followsProfile, WOTSEC.scopes):
+        property_shapes = list(shapes.subjects(SH.path, path))
+        assert property_shapes, path
+        for property_shape in property_shapes:
+            assert shapes.value(property_shape, SH.maxCount) is None, path
+            assert shapes.value(property_shape, SH["or"]) is None, path
+
+
+def test_operation_types_are_the_terms_the_schema_enumerates(shapes: Graph) -> None:
+    operation_shapes = list(shapes.subjects(SH.path, HCTL.hasOperationType))
+    assert operation_shapes
+    for property_shape in operation_shapes:
+        assert TD.readProperty in Collection(shapes, shapes.value(property_shape, SH["in"]))

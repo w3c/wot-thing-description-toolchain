@@ -3,10 +3,16 @@
 from collections.abc import Iterator
 from copy import deepcopy
 
-from linkml_runtime.linkml_model import SchemaDefinition, SlotDefinition
+from linkml_runtime.linkml_model import SchemaDefinition, SlotDefinition, TypeDefinition
+from linkml_runtime.linkml_model.meta import AnonymousSlotExpression
+from linkml_runtime.utils.rdf_terms import link_root
+from linkml_runtime.utils.schemaview import SchemaView
+from rdflib.namespace import OWL
 
 from ...errors import GenerationError
 from ...schema_utils import annotation_str_value
+
+_ANY_URI = TypeDefinition(name="anyURI", uri="xsd:anyURI", base="str")
 
 
 def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
@@ -14,6 +20,8 @@ def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
     view = deepcopy(schema)
     _read_language_maps_as_tagged_strings(view)
     _drop_what_names_no_term(view)
+    _read_one_value_or_an_array_as_any_number_of_values(view)
+    _read_links_as_literals_unless_the_property_relates_nodes(view)
     for slot in _slot_definitions(view):
         # "Not empty" on an optional slot; SHACL would read it as mandatory.
         if slot.minimum_cardinality == 1 and not slot.required:
@@ -55,6 +63,46 @@ def _drop_what_names_no_term(schema: SchemaDefinition) -> None:
             raise GenerationError(
                 f"slot {slot.name!r} ranges over {sorted(dangling)}, which has no class_uri and so no form in RDF."
             )
+
+
+def _read_one_value_or_an_array_as_any_number_of_values(schema: SchemaDefinition) -> None:
+    """Make each "one value or an array of them" slot multivalued: both spellings give the same triples."""
+    for slot in _slot_definitions(schema):
+        for alternatives in (slot.exactly_one_of, slot.any_of):
+            if (one := _the_one_of_one_or_many(alternatives)) is None:
+                continue
+            # The range a slot declares stands; an alternative of a slot usage may only spell its JSON form.
+            declared = schema.slots.get(slot.name, slot)
+            for name in ("range", "pattern", "none_of", "inlined", "inlined_as_list"):
+                if (value := getattr(one, name)) and not (name == "range" and (slot.range or declared.range)):
+                    setattr(slot, name, value)
+            slot.multivalued = True
+            alternatives.clear()
+
+
+def _the_one_of_one_or_many(alternatives: list[AnonymousSlotExpression]) -> AnonymousSlotExpression | None:
+    """Return the single-valued alternative if ``alternatives`` are one value of a range or many of the same."""
+    if len(alternatives) != 2 or alternatives[0].range != alternatives[1].range:
+        return None
+    one = [alternative for alternative in alternatives if not alternative.multivalued]
+    return one[0] if len(one) == 1 else None
+
+
+def _read_links_as_literals_unless_the_property_relates_nodes(schema: SchemaDefinition) -> None:
+    """Range a link-valued slot over ``xsd:anyURI`` literals, unless the slot implements ``owl:ObjectProperty``.
+
+    The same reading as the ontology, where such a slot is a datatype property, and as the JSON-LD context,
+    which coerces its values to ``xsd:anyURI`` and to ``@id`` only for an object property.
+    """
+    types = SchemaView(deepcopy(schema))
+    for slot in _slot_definitions(schema):
+        declared = schema.slots.get(slot.name, slot)
+        if any(types.expand_curie(term) == str(OWL.ObjectProperty) for term in (*slot.implements, *declared.implements)):
+            continue
+        for expression in (slot, *slot.any_of, *slot.exactly_one_of):
+            if expression.range in schema.types and link_root(types, expression.range):
+                schema.types.setdefault(_ANY_URI.name, deepcopy(_ANY_URI))
+                expression.range = _ANY_URI.name
 
 
 def _ranges(slot: SlotDefinition) -> set[str]:
