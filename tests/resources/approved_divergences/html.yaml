@@ -3,7 +3,8 @@ upstream:
   repository: w3c/wot-thing-description
   artifact: resources/upstream/html/index.html
 policy: >-
-  Entries are limited to reviewed corrections that preserve normative meaning.
+  Entries are limited to reviewed corrections that preserve normative meaning
+  and to optional terms that the schema adds to a table.
 divergences:
   - id: html-thing-title-type
     category: semantic-correction
@@ -323,3 +324,17 @@ divergences:
     rationale: States that the default language covers the human-readable metadata only, since every other string value is language-neutral.
     expected_generated:
       text: "One Map contained in an @context Array SHOULD contain a name-value pair that defines the default language for the Thing Description (human-readable metadata only: title, description), where the name is the Term @language and the value is a well-formed language tag as defined by [BCP47] (e.g., en, de-AT, gsw-CH, zh-Hans, zh-Hant-HK, sl-nedis)."
+  - id: html-thing-license-row-added
+    category: schema-addition
+    review: approved
+    upstream_locator:
+      kind: added_table_row
+      section_id: sec-core-vocabulary-definition
+      table: Vocabulary Terms in Thing Level
+      row_id: td-vocab-license--Thing
+    rationale: >-
+      The td-next JSON-LD context defines the term license as dcterms:license,
+      but the upstream Thing table and ontology do not list it. The schema
+      adds it to Thing so that every artifact carries the term.
+    expected_generated:
+      text: license Provides the license under which the TD instance is made available. optional string

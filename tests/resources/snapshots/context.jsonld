@@ -407,6 +407,10 @@
       "@type": "@id"
     },
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
+    "license": {
+      "@id": "dcterms:license",
+      "@type": "xsd:string"
+    },
     "links": {
       "@container": "@set",
       "@context": {

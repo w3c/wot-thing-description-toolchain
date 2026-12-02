@@ -110,6 +110,33 @@ def _is_approved_table_finding(finding: str, approved: set[tuple[str, int]]) -> 
     return any(f"row '{row_id}', column {column}:" in finding for row_id, column in approved)
 
 
+def _table_row_text(tables, table_name: str, row_id: str) -> str | None:
+    table = tables.get(table_name)
+    assert table is not None, f"approved divergence table '{table_name}' not found"
+    rows = {row_key(row): row for row in table_rows(table)}
+    return normalize_text(rows[row_id].text_content()) if row_id in rows else None
+
+
+def _approved_added_rows(golden_tables, generated_tables, divergences: list[dict], section_id: str) -> set[str]:
+    approved = set()
+    for divergence in divergences:
+        locator = divergence["upstream_locator"]
+        if locator["kind"] != "added_table_row" or locator["section_id"] != section_id:
+            continue
+        row_id = locator["row_id"]
+        expected = divergence["expected_generated"]["text"]
+        generated = _table_row_text(generated_tables, locator["table"], row_id)
+        golden = _table_row_text(golden_tables, locator["table"], row_id)
+        assert generated == expected, f"approved divergence '{divergence['id']}' no longer has its expected row"
+        assert golden is None, f"approved divergence '{divergence['id']}' is stale because upstream now has the row"
+        approved.add(row_id)
+    return approved
+
+
+def _is_approved_added_row_finding(finding: str, added_rows: set[str]) -> bool:
+    return any(f"row '{row_id}' is in the generated but not in the golden file" in finding for row_id in added_rows)
+
+
 @pytest.mark.parametrize("section_id", GENERATED_SECTION_IDS)
 def test_section_headings_match(golden_tree, generated_tree, spec_html_findings, section_id) -> None:
     golden_section, generated_section = _sections_or_fail(golden_tree, generated_tree, section_id)
@@ -151,6 +178,7 @@ def test_table_content_matches(
         approved_html_divergences,
         section_id,
     )
+    added_rows = _approved_added_rows(golden_tables, generated_tables, approved_html_divergences, section_id)
     findings = []
     for caption in golden_tables:
         if caption not in generated_tables:
@@ -160,7 +188,12 @@ def test_table_content_matches(
             golden_tables[caption],
             generated_tables[caption],
         )
-        findings.extend(finding for finding in table_findings if not _is_approved_table_finding(finding, approved))
+        findings.extend(
+            finding
+            for finding in table_findings
+            if not _is_approved_table_finding(finding, approved)
+            and not _is_approved_added_row_finding(finding, added_rows)
+        )
     _fail_on_findings(spec_html_findings, findings)
 
 

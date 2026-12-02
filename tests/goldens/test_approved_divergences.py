@@ -18,7 +18,7 @@ from rdflib.term import Node
 TESTS_DIR = Path(__file__).resolve().parent.parent
 DIVERGENCES_DIR = TESTS_DIR / "resources" / "approved_divergences"
 DOCUMENTS = {
-    "html.yaml": {"semantic-correction", "editorial-correction"},
+    "html.yaml": {"semantic-correction", "editorial-correction", "schema-addition"},
     "snippets.yaml": {"complete-example"},
 }
 
@@ -50,6 +50,8 @@ def test_html_divergences_have_complete_locators() -> None:
         locator = entry["upstream_locator"]
         if locator["kind"] == "table_cell":
             assert {"section_id", "table", "row_id", "column"} <= set(locator)
+        elif locator["kind"] == "added_table_row":
+            assert {"section_id", "table", "row_id"} <= set(locator)
         else:
             assert locator["kind"] == "assertion"
             assert locator.get("assertion_id")

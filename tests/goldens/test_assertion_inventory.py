@@ -31,6 +31,16 @@ def approved_assertion_divergences() -> dict[str, str]:
     }
 
 
+def approved_added_assertions() -> dict[str, str]:
+    with APPROVED_DIVERGENCES.open(encoding="utf-8") as divergence_file:
+        divergences = yaml.safe_load(divergence_file)["divergences"]
+    return {
+        entry["upstream_locator"]["row_id"]: entry["expected_generated"]["text"]
+        for entry in divergences
+        if entry["upstream_locator"]["kind"] == "added_table_row"
+    }
+
+
 def test_assertion_ids_vs_upstream() -> None:
     if not OUR_CSV.exists():
         pytest.fail(f"Assertion CSV not found at {OUR_CSV}; run `wot-toolchain generate-wot-resources` first.")
@@ -39,6 +49,12 @@ def test_assertion_ids_vs_upstream() -> None:
     upstream = assertion_rows(UPSTREAM_CSV)
     assert ours, "our assertion inventory is empty"
     assert upstream, "upstream assertion inventory is empty"
+    for assertion_id, expected_text in approved_added_assertions().items():
+        assert assertion_id not in upstream, f"approved added assertion '{assertion_id}' is stale: upstream has it"
+        assert assertion_id in ours, f"approved added assertion '{assertion_id}' is not generated"
+        assert normalize_text(ours.pop(assertion_id)["Assertion"]) == expected_text, (
+            f"approved added assertion '{assertion_id}' no longer has its expected text"
+        )
     assert len(ours) == len(upstream), f"assertion count differs: {len(ours)} ours, {len(upstream)} upstream"
 
     missing = sorted(set(upstream) - set(ours))

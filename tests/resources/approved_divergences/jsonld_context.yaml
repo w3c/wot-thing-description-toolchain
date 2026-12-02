@@ -307,17 +307,6 @@ divergences:
       schemes, so the generated context has no terms for them.
     expected_generated:
       absent: [cert, pop, public]
-  - id: jsonld-license-term-left-out
-    category: structure-change
-    review: approved
-    upstream_locator:
-      kind: terms
-      terms: [license]
-    rationale: >-
-      Upstream maps license to the Dublin Core license property. The schemas define no license property of a
-      Thing Description, so the generated context has no term for it.
-    expected_generated:
-      absent: [license]
   - id: jsonld-security-uri-variables-left-out
     category: structure-change
     review: approved

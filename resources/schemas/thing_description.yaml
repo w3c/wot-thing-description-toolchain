@@ -139,6 +139,14 @@ slots:
     implements:
       - owl:AnnotationProperty
     range: datetime
+  license:
+    description: >-
+      Provides the license under which the TD instance is made available.
+    slot_uri: dcterms:license
+    domain: Thing
+    implements:
+      - owl:AnnotationProperty
+    range: string
   support:
     description: >-
       Provides information about the TD maintainer as URI scheme (e.g., mailto [[RFC6068]], tel [[RFC3966]], https [[RFC9112]]).
@@ -382,6 +390,7 @@ classes:
       - version
       - created
       - modified
+      - license
       - support
       - base
       - properties
