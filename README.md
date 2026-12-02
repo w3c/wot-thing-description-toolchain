@@ -78,7 +78,7 @@ From these source models, the generation pipeline has two paths:
 
 ![WoT Toolchain generation flow](images/wot-toolchain.svg)
 
-Postprocessors are custom Python functions in [`src/wot_toolchain/artifacts/`](src/wot_toolchain/artifacts/). They modify a raw LinkML generator output only where the generator cannot represent a TD requirement directly or needs a documented adjustment to produce the required TD representation. [`Known LinkML Gaps`](docs/known-linkml-gaps.md) records each known limitation and workaround.
+Postprocessors are custom Python functions in [`src/wot_toolchain/artifacts/`](src/wot_toolchain/artifacts/). They modify a raw LinkML generator output only where the generator cannot represent a TD requirement directly or needs a documented adjustment to produce the required TD representation. [LinkML gaps](docs/contributing/linkml-gaps.md) records each known limitation and workaround.
 
 ## Testing
 
@@ -117,7 +117,7 @@ uv run pytest tests/ -v
 uv run ruff check .
 ```
 
-Before changing a schema or generator, read the [modeling guidelines](docs/guidelines/index.md) for naming conventions, custom annotations, postprocessor patterns, and snippet authoring. For documented LinkML limitations and workarounds, see [`Known LinkML Gaps`](docs/known-linkml-gaps.md). Files under `resources/gens/` are generated outputs and should not be edited manually. Each postprocessor should document the LinkML limitation it addresses.
+Before changing a schema or generator, read the [documentation](docs/index.md): [Examples](docs/examples/add-property.md), [Schema conventions](docs/reference/schema-conventions.md), [Annotations](docs/reference/annotations.md), [Where a fix goes](docs/contributing/architecture.md#where-a-fix-goes) and [Snippets](docs/examples/add-snippet.md). For documented LinkML limitations and workarounds, see [LinkML gaps](docs/contributing/linkml-gaps.md). Files under `resources/gens/` are generated outputs and should not be edited manually. Each postprocessor should document the LinkML limitation it addresses.
 
 ## Current Status
 

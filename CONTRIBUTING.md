@@ -110,3 +110,35 @@ Core developers should read the material on the [LinkML site](https://linkml.io/
 [issues]: https://github.com/mahda/thing-description-schema/issues/
 [pulls]: https://github.com/mahda/thing-description-schema/pulls/
 
+
+```markdown
+# Title
+
+**Author:** Mahda Noura (mahda.noura@siemens.com)
+**Date:** DD.MM.YYYY
+
+---
+```
+
+The date is the day of the last change to the content.
+
+The documents are published as a website built with [Zensical](https://zensical.org/).
+Add a new document to `nav` in `zensical.toml`; a document missing from `nav` is still
+built but does not appear in the navigation. Preview the site locally with:
+
+```bash
+uv run --group docs zensical serve
+```
+
+`uv run --group docs zensical build --strict` runs in CI and fails on links to missing
+documents or anchors.
+
+## Pull requests
+
+- Keep each pull request focused on one issue and reference it
+  (for example `fixes #123`).
+- Make sure the generator and lint pass locally and that the change
+  introduces no new test failures before requesting review.
+- Describe any change to generated artifacts or snapshots in the pull request.
+- Use the [issue tracker](https://github.com/w3c/wot-thing-description-toolchain-tmp/issues)
+  to report problems or propose changes.
