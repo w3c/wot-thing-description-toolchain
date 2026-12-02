@@ -43,6 +43,7 @@
       "@language": null
     },
     "enum": {
+      "@container": "@set",
       "@id": "enum",
       "@language": null
     },
@@ -70,6 +71,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
+          "@container": "@set",
           "@id": "oneOf",
           "@type": "@id"
         },
@@ -126,6 +128,7 @@
       "@type": "xsd:double"
     },
     "oneOf": {
+      "@container": "@set",
       "@context": {
         "format": {
           "@id": "format",
@@ -136,6 +139,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
+          "@container": "@set",
           "@id": "oneOf",
           "@type": "@id"
         },
@@ -178,6 +182,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
+          "@container": "@set",
           "@id": "oneOf",
           "@type": "@id"
         },
@@ -214,6 +219,7 @@
       "@type": "xsd:boolean"
     },
     "required": {
+      "@container": "@set",
       "@id": "required",
       "@type": "xsd:string"
     },

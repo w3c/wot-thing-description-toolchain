@@ -4,6 +4,7 @@ from collections.abc import Callable, Iterable
 from copy import deepcopy
 from dataclasses import dataclass
 from functools import cached_property
+from typing import Any
 
 from linkml_runtime.linkml_model.meta import SchemaDefinition
 
@@ -99,6 +100,7 @@ class TermScopes:
                 f"{sorted(meanings)}; no scoped context can state both."
             )
         nested = {key: self._define(scoped, meanings, (*path, step)) for key, scoped in scope.items()}
+        nested |= _own_map_key_kept(first.key, definition, nested)
         definition["@context"] = {**dict(definition.get("@context", {})), **nested}  # type: ignore[call-overload]
         return definition
 
@@ -157,3 +159,18 @@ class TermScopes:
                 f"hold the key of a map; found {sorted(found) or 'none'}."
             )
         return next(iter(found.values()))
+
+
+def _own_map_key_kept(key: str, definition: dict[str, Any], nested: dict[str, Definition]) -> dict[str, Definition]:
+    """Return the nested definition of ``key`` that keeps the map key of ``definition`` for its own map.
+
+    A processor reads the map key of a term from the scoped context of that term, so a nested definition of
+    the same key with another map key would name the entries of the outer map; it moves one context deeper.
+    """
+    inner = nested.get(key)
+    if not isinstance(inner, dict) or "@index" not in definition or "@index" not in inner:
+        return {}
+    if inner["@index"] == definition["@index"]:
+        return {}
+    deeper = {**dict(inner.get("@context", {})), key: inner}  # type: ignore[call-overload]
+    return {key: {**inner, "@index": definition["@index"], "@context": deeper}}

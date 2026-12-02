@@ -35,7 +35,7 @@ class WotContextGenerator(ContextGenerator):
     @classmethod
     def from_options(cls, schema: SchemaDefinition, options: JsonLdContextOptions) -> Self:
         """Build a generator for ``schema`` and its imports configured by ``options``."""
-        return cls(schema, mergeimports=True, options=options)
+        return cls(schema, mergeimports=True, fix_multivalue_containers=True, options=options)
 
     def visit_schema(self, *args: object, **kwargs: object) -> None:
         super().visit_schema(*args, **kwargs)
