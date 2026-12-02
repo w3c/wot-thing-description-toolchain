@@ -45,10 +45,16 @@ class TermScopes:
             for key, terms in by_key.items()
             if key not in self._ambiguous_keys or key in ambiguous
         } | {key: terms for key, terms in ambiguous.items() if key not in by_key}
-        return {
+        defined = {
             key: self._define(terms, {}, ())
             for key, terms in terms_by_key.items()
             if not self.is_left_out(terms[0].meaning)
+        }
+        named = _map_keys_named(defined)
+        return defined | {
+            term.key: self._define([term], {}, ())
+            for term in map_key_terms
+            if term.key in named and term.key not in defined
         }
 
     @cached_property
@@ -159,6 +165,16 @@ class TermScopes:
                 f"hold the key of a map; found {sorted(found) or 'none'}."
             )
         return next(iter(found.values()))
+
+
+def _map_keys_named(definitions: dict[str, Definition]) -> set[str]:
+    """Return the keys that ``definitions`` name as map keys, at any depth; a context must define each of them."""
+    named: set[str] = set()
+    for definition in definitions.values():
+        if isinstance(definition, dict):
+            named |= {str(definition["@index"])} if "@index" in definition else set()
+            named |= _map_keys_named(definition.get("@context", {}))  # type: ignore[arg-type]
+    return named
 
 
 def _own_map_key_kept(key: str, definition: dict[str, Any], nested: dict[str, Definition]) -> dict[str, Definition]:

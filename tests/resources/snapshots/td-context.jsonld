@@ -336,6 +336,10 @@
       "@index": "name",
       "@type": "@id"
     },
+    "propertyName": {
+      "@id": "jsonschema:propertyName",
+      "@type": "xsd:string"
+    },
     "safe": {
       "@id": "isSafe",
       "@type": "xsd:boolean"
