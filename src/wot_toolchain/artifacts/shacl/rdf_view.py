@@ -12,6 +12,7 @@ from rdflib.namespace import OWL
 
 from ...errors import GenerationError
 from ...schema_utils import annotation_str_value
+from ..jsonld_context.classes import holds_array
 
 _ANY_URI = TypeDefinition(name="anyURI", uri="xsd:anyURI", base="str")
 
@@ -19,11 +20,17 @@ _ANY_URI = TypeDefinition(name="anyURI", uri="xsd:anyURI", base="str")
 def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
     """Return a copy of ``schema`` that states only what holds for the RDF form of an instance."""
     view = deepcopy(schema)
+    lists = {slot.name for slot in _slot_definitions(view) if _is_list(view, slot)}
     _read_language_maps_as_tagged_strings(view)
     _read_fixed_vocabulary_terms_as_their_iris(view)
     _read_other_vocabulary_terms_as_iris(view)
     _drop_what_names_no_term(view)
     _read_one_value_or_an_array_as_any_number_of_values(view)
+    for slot in _slot_definitions(view):
+        if slot.name in lists:
+            # The context reads a JSON array as a list wherever its term is used, so a single value is a list of one.
+            slot.multivalued = True
+            slot.list_elements_ordered = True
     _read_links_as_literals_unless_the_property_relates_nodes(view)
     for slot in _slot_definitions(view):
         # "Not empty" on an optional slot; SHACL would read it as mandatory.
@@ -36,6 +43,16 @@ def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
         element.description = None
         element.title = None
     return view
+
+
+def _is_list(schema: SchemaDefinition, slot: SlotDefinition) -> bool:
+    """Return whether the JSON-LD context reads ``slot`` as a list: a JSON array, not a map and not a free JSON value."""
+    declared = schema.slots.get(slot.name, slot)
+    is_map = any(annotation_str_value(d, key) for d in (slot, declared) for key in ("jsonld_container", "jsonld_index"))
+    is_free_json = any(
+        (cls := schema.classes.get(name)) is not None and cls.class_uri == "linkml:Any" for name in _ranges(slot)
+    )
+    return not is_map and not is_free_json and holds_array(schema, slot)
 
 
 def _read_language_maps_as_tagged_strings(schema: SchemaDefinition) -> None:
