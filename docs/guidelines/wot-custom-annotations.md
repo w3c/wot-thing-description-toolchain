@@ -322,7 +322,11 @@ Both annotations go on a slot, or on its refinement under `slot_usage` of a clas
 
 **What it does:** sets `@container` of the term of the slot to the given JSON-LD keyword.
 
-**Why it exists:** without an annotation the generated context has no `@container`, also not for a multivalued slot.
+**Why it exists:** a map needs a container that says what its keys are. Without an annotation the generator sets the container on its own:
+
+- A slot that holds a JSON array gets `@container: @list`, so that the array keeps its order in RDF. This also holds for a slot that takes one value or an array of them; a single value is then a list of one.
+- A slot with range `linkml:Any` (`const`, `default`, `enum`) gets `@type: @json` and no container: the value is kept whole as one `rdf:JSON` literal.
+- Any other slot gets no `@container`.
 
 **What you need to do:**
 

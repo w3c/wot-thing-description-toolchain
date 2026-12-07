@@ -1,0 +1,78 @@
+{
+  "@context": "https://www.w3.org/ns/wot-next/td",
+  "title": "Ordered arrays",
+  "securityDefinitions": {
+    "basic_sc": {
+      "scheme": "basic"
+    },
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": [
+    "nosec_sc",
+    "basic_sc"
+  ],
+  "links": [
+    {
+      "href": "https://example.com/second"
+    },
+    {
+      "href": "https://example.com/first"
+    }
+  ],
+  "properties": {
+    "status": {
+      "type": "object",
+      "required": [
+        "mode",
+        "level"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "on",
+            "off",
+            1,
+            null
+          ]
+        },
+        "level": {
+          "const": [
+            2,
+            1,
+            2
+          ],
+          "default": {
+            "b": [
+              2,
+              1
+            ],
+            "a": null
+          }
+        }
+      },
+      "forms": [
+        {
+          "href": "https://example.com/z",
+          "op": [
+            "writeproperty",
+            "readproperty"
+          ],
+          "security": [
+            "nosec_sc",
+            "basic_sc"
+          ],
+          "scopes": [
+            "write",
+            "read"
+          ]
+        },
+        {
+          "href": "https://example.com/a",
+          "op": "readproperty"
+        }
+      ]
+    }
+  }
+}

@@ -15,7 +15,7 @@
       "@id": "Link"
     },
     "additionalResponses": {
-      "@container": "@set",
+      "@container": "@list",
       "@id": "additionalReturns",
       "@type": "@id"
     },
@@ -37,11 +37,13 @@
       "@type": "xsd:anyURI"
     },
     "hreflang": {
+      "@container": "@list",
       "@id": "hasHreflang",
       "@type": "xsd:string"
     },
     "id": "@id",
     "op": {
+      "@container": "@list",
       "@context": {
         "cancelaction": "td:cancelAction",
         "invokeaction": "td:invokeAction",

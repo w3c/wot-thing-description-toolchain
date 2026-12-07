@@ -13,7 +13,7 @@ from rdflib import OWL, RDF, XSD
 
 from ...errors import SchemaError
 from ...schema_utils import annotation_str_value
-from .classes import class_ranges, declared_slot_uri, is_map_key, value_aliases
+from .classes import class_ranges, declared_slot_uri, holds_array, is_map_key, value_aliases
 from .options import JsonLdContextOptions
 from .scopes import TermScopes
 from .terms import CONTAINERS, LANGUAGE_MAP, Definition, Term, strings
@@ -201,13 +201,14 @@ class WotContextGenerator(ContextGenerator):
                 definition["@context"] = aliases
         elif slot.range in self.schema.classes:
             if self._is_metamodel(self.schema.classes[slot.range].class_uri):
-                # Any value fits a metamodel class such as `linkml:Any`, so no coercion holds for all of them.
-                definition.pop("@type", None)
+                # Any JSON value fits a metamodel class such as `linkml:Any`; it is kept whole, as it is written.
+                definition["@type"] = "@json"
+                definition.pop("@container", None)
         elif self._is_object_property(slot) and type_term(self.type_schemaview(), slot.range).kind.is_node:
             definition["@type"] = "@id"
 
     def _contain_values(self, definition: dict[str, object], slot: SlotDefinition) -> None:
-        """Set the container that the ``jsonld_container`` or ``jsonld_index`` annotation of ``slot`` asks for."""
+        """Set the container of ``slot``: the one that an annotation asks for, or a list for a JSON array."""
         container = self._annotation(slot, "jsonld_container")
         index = self._annotation(slot, "jsonld_index")
         if index and container:
@@ -224,6 +225,15 @@ class WotContextGenerator(ContextGenerator):
             if container == LANGUAGE_MAP:
                 # The values of a language map are language-tagged strings, not nodes.
                 definition.pop("@type", None)
+        elif self._is_ordered_array(definition, slot):
+            # A set would lose the order of a JSON array. A term has one container wherever it is used,
+            # so a single value is a list of one.
+            definition["@container"] = "@list"
+
+    def _is_ordered_array(self, definition: dict[str, object], slot: SlotDefinition) -> bool:
+        """Return whether ``slot`` holds a JSON array that is neither a map nor kept whole as a JSON value."""
+        is_plain = definition.get("@type") != "@json" and definition.get("@container", "@set") == "@set"
+        return is_plain and holds_array(self.schema, slot)
 
     def _is_object_property(self, slot: SlotDefinition) -> bool:
         return any(str(self.namespaces.uri_for(iri)) == str(OWL.ObjectProperty) for iri in slot.implements)
