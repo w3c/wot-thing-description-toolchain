@@ -28,7 +28,7 @@
     },
     "const": {
       "@id": "const",
-      "@language": null
+      "@type": "@json"
     },
     "contentEncoding": {
       "@id": "contentEncoding",
@@ -40,12 +40,11 @@
     },
     "default": {
       "@id": "default",
-      "@language": null
+      "@type": "@json"
     },
     "enum": {
-      "@container": "@set",
       "@id": "enum",
-      "@language": null
+      "@type": "@json"
     },
     "exclusiveMaximum": {
       "@id": "exclusiveMaximum",
@@ -61,6 +60,7 @@
     },
     "id": "@id",
     "items": {
+      "@container": "@list",
       "@context": {
         "format": {
           "@id": "format",
@@ -71,7 +71,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "oneOf",
           "@type": "@id"
         },
@@ -128,7 +128,7 @@
       "@type": "xsd:double"
     },
     "oneOf": {
-      "@container": "@set",
+      "@container": "@list",
       "@context": {
         "format": {
           "@id": "format",
@@ -139,7 +139,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "oneOf",
           "@type": "@id"
         },
@@ -182,7 +182,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "oneOf",
           "@type": "@id"
         },
@@ -219,7 +219,7 @@
       "@type": "xsd:boolean"
     },
     "required": {
-      "@container": "@set",
+      "@container": "@list",
       "@id": "required",
       "@type": "xsd:string"
     },

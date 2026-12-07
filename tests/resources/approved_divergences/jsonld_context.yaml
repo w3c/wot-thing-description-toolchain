@@ -35,12 +35,33 @@ divergences:
       terms: [const, default, enum]
     rationale: >-
       Upstream gives these terms no datatype and no language, so a string value takes the default language of the
-      Thing Description. Such a value is data, not text for people, so the generated terms reset the language.
+      Thing Description, an array value loses its order and its repeated members, an object value becomes a node
+      and null gives no triple. Such a value is data of any JSON type, so the generated terms read it as one
+      rdf:JSON literal, which keeps the value as written. The array of enum is kept whole in the same way.
+      See https://github.com/w3c/wot-thing-description/issues/1188.
     expected_generated:
       terms:
-        const: {"@id": "jsonschema:const", "@language": null}
-        default: {"@id": "jsonschema:default", "@language": null}
-        enum: {"@id": "jsonschema:enum", "@language": null, "@container": "@set"}
+        const: {"@id": "jsonschema:const", "@type": "@json"}
+        default: {"@id": "jsonschema:default", "@type": "@json"}
+        enum: {"@id": "jsonschema:enum", "@type": "@json"}
+  - id: jsonld-arrays-ordered
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: terms
+      terms: [forms, links, security, op, scopes, hreflang, profile, items, required, allOf, oneOf, additionalResponses]
+    rationale: >-
+      Upstream reads forms, links and the arrays of data schemas and security schemes as sets and gives the other
+      arrays no container, so the RDF form of a Thing Description keeps the order of no array, while the
+      specification requires a TD Processor to preserve it. The generated context reads every JSON array as a
+      list, so the order survives in RDF and on the way back; a single value is a list of one. A map and the
+      values of @type are not arrays in this sense and stay as they are. See
+      https://github.com/w3c/wot-thing-description/issues/1188 and
+      https://github.com/w3c/wot-thing-description/issues/1981.
+    expected_generated:
+      terms:
+        forms: {"@type": "@id", "@id": "hasForm", "@container": "@list"}
+        links: {"@type": "@id", "@id": "hasLink", "@container": "@list"}
   - id: jsonld-title-and-description-default-language
     category: semantic-correction
     review: approved
@@ -68,7 +89,7 @@ divergences:
     expected_generated:
       terms:
         base: {"@type": "xsd:anyURI", "@id": "baseURI"}
-        profile: {"@type": "xsd:anyURI", "@id": "followsProfile"}
+        profile: {"@type": "xsd:anyURI", "@id": "followsProfile", "@container": "@list"}
         anchor: {"@type": "xsd:anyURI", "@id": "hctl:hasAnchor"}
         authorization: {"@type": "xsd:anyURI", "@id": "wotsec:authorization"}
         proxy: {"@type": "xsd:anyURI", "@id": "wotsec:proxy"}
@@ -88,7 +109,7 @@ divergences:
         readOnly: {"@type": "xsd:boolean", "@id": "jsonschema:readOnly"}
         contentType: {"@type": "xsd:string", "@id": "hctl:forContentType"}
         contentCoding: {"@type": "xsd:string", "@id": "hctl:forContentCoding"}
-        scopes: {"@type": "xsd:string", "@id": "wotsec:scopes"}
+        scopes: {"@type": "xsd:string", "@id": "wotsec:scopes", "@container": "@list"}
   - id: jsonld-string-values-typed
     category: semantic-correction
     review: approved
@@ -112,14 +133,14 @@ divergences:
         securityDefinitions/format: {"@type": "xsd:string", "@id": "wotsec:format"}
         contentEncoding: {"@type": "xsd:string", "@id": "jsonschema:contentEncoding"}
         contentMediaType: {"@type": "xsd:string", "@id": "jsonschema:contentMediaType"}
-        hreflang: {"@type": "xsd:string", "@id": "hctl:hasHreflang"}
+        hreflang: {"@type": "xsd:string", "@id": "hctl:hasHreflang", "@container": "@list"}
         rel: {"@type": "xsd:string", "@id": "hctl:hasRelationType"}
         sizes: {"@type": "xsd:string", "@id": "hctl:hasSizes"}
         subprotocol: {"@type": "xsd:string", "@id": "hctl:forSubProtocol"}
         pattern: {"@type": "xsd:string", "@id": "jsonschema:pattern"}
         propertyName: {"@type": "xsd:string", "@id": "jsonschema:propertyName"}
         model: {"@type": "xsd:string", "@id": "model"}
-        required: {"@type": "xsd:string", "@id": "jsonschema:required", "@container": "@set"}
+        required: {"@type": "xsd:string", "@id": "jsonschema:required", "@container": "@list"}
         links/type: {"@type": "xsd:string", "@id": "hctl:hintsAtMediaType"}
   - id: jsonld-boolean-values-typed
     category: semantic-correction
@@ -180,8 +201,8 @@ divergences:
       of security definitions, so the generated terms type them as xsd:string.
     expected_generated:
       terms:
-        allOf: {"@type": "xsd:string", "@id": "wotsec:allOf", "@container": "@set"}
-        securityDefinitions/oneOf: {"@type": "xsd:string", "@id": "wotsec:oneOf", "@container": "@set"}
+        allOf: {"@type": "xsd:string", "@id": "wotsec:allOf", "@container": "@list"}
+        securityDefinitions/oneOf: {"@type": "xsd:string", "@id": "wotsec:oneOf", "@container": "@list"}
   - id: jsonld-schemaorg-prefix
     category: vocabulary-change
     review: approved
@@ -221,7 +242,7 @@ divergences:
       definition.
     expected_generated:
       terms:
-        security: {"@type": "@id", "@id": "hasSecurityConfiguration"}
+        security: {"@type": "@id", "@id": "hasSecurityConfiguration", "@container": "@list"}
   - id: jsonld-definition-maps-keyed-by-identifier
     category: semantic-correction
     review: approved
@@ -266,9 +287,9 @@ divergences:
       gives the same node under both contexts.
     expected_generated:
       terms:
-        additionalResponses: {"@type": "@id", "@id": "hctl:additionalReturns", "@container": "@set"}
+        additionalResponses: {"@type": "@id", "@id": "hctl:additionalReturns", "@container": "@list"}
         response: {"@type": "@id", "@id": "hctl:returns"}
-        properties/oneOf: {"@type": "@id", "@id": "jsonschema:oneOf", "@container": "@set"}
+        properties/oneOf: {"@type": "@id", "@id": "jsonschema:oneOf", "@container": "@list"}
   - id: jsonld-unit-qudt
     category: vocabulary-change
     review: approved
@@ -337,8 +358,8 @@ divergences:
         "@vocab": "https://www.w3.org/2019/wot/td#"
         actions: {"@type": "@id", "@id": "hasActionAffordance", "@container": "@index", "@index": "name"}
         events: {"@type": "@id", "@id": "hasEventAffordance", "@container": "@index", "@index": "name"}
-        items: {"@type": "@id", "@id": "jsonschema:items"}
-        op: {"@id": "hctl:hasOperationType", "@type": "@vocab"}
+        items: {"@type": "@id", "@id": "jsonschema:items", "@container": "@list"}
+        op: {"@id": "hctl:hasOperationType", "@type": "@vocab", "@container": "@list"}
       absent: [properties/@vocab, securityDefinitions/@vocab, forms/@vocab, links/@vocab]
   - id: jsonld-class-terms
     category: structure-change
