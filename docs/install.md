@@ -43,4 +43,4 @@ uv add git+https://github.com/w3c/wot-thing-description-toolchain
 uv run wot-toolchain --help
 ```
 
-Next: [configure](configuration.md) the tool for your project.
+Next you will learn how to write a schema

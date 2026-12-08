@@ -10,12 +10,27 @@ repo_url = "https://github.com/w3c/wot-thing-description-toolchain-tmp"
 repo_name = "w3c/wot-thing-description-toolchain-tmp"
 edit_uri = "edit/main/docs/"
 docs_dir = "docs"
+extra_css = ["assets/extra.css"]
 site_dir = "site"
 
 # Broken links and anchors between documents fail the build.
 strict = false
 nav = [
   { "Overview" = "index.md" },
+  { "Basics of LinkML" = [
+    { "Overview" = "linkml/index.md" },
+    { "Schemas" = "linkml/schemas.md" },
+    { "Classes" = "linkml/classes.md" },
+    { "Slots" = "linkml/slots.md" },
+    { "Cardinality" = "linkml/cardinality.md" },
+    { "Types" = "linkml/types.md" },
+    { "Enums" = "linkml/enums.md" },
+    { "Inheritance" = "linkml/inheritance.md" },
+    { "Slot usage" = "linkml/slot-usage.md" },
+    { "Inlining" = "linkml/inlining.md" },
+    { "Alternatives" = "linkml/alternatives.md" },
+    { "Annotations" = "linkml/annotations.md" },
+  ] },
   { "Install" = "install.md" },
   { "Writing a schema" = "writing-a-schema.md" },
   { "Configuration" = "configuration.md" },
@@ -43,8 +58,9 @@ invalid_links = true
 invalid_link_anchors = true
 
 [project.theme]
+logo = "assets/logo.png"
+favicon = "assets/logo.png"
 features = [
-  "navigation.sections",
   "navigation.indexes",
   "navigation.top",
   "navigation.footer",

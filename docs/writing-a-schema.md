@@ -8,34 +8,34 @@ New to LinkML? Start with the [LinkML tutorial](https://linkml.io/linkml/intro/t
 
 ```yaml
 id: https://example.org/lamp
-name: lamp
+name: example
 prefixes:
   linkml: https://w3id.org/linkml/
   lamp: https://example.org/lamp#
-default_prefix: lamp            # use this as `prefix` in wot-toolchain.yaml
+default_prefix: eg            # use this as `prefix` in wot-toolchain.yaml
 default_range: string
 imports:
   - linkml:types
 
 classes:
   Lamp:
-    class_uri: lamp:Lamp        # needed to appear in the ontology
+    class_uri: eg:Lamp        # needed to appear in the ontology
     tree_root: true
     description: A lamp that can be dimmed.
     attributes:
       brightnessLevel:          # = the JSON key, so camelCase
-        slot_uri: lamp:hasBrightnessLevel
+        slot_uri: eg:hasBrightnessLevel
         description: Brightness in percent.
         range: integer
       modes:
-        slot_uri: lamp:hasMode
+        slot_uri: eg:hasMode
         description: Light modes, keyed by name.
         range: Mode
         multivalued: true
         inlined: true           # + identifier in Mode → a JSON map
 
   Mode:
-    class_uri: lamp:Mode
+    class_uri: eg:Mode
     description: A named light mode.
     attributes:
       name:
@@ -43,16 +43,16 @@ classes:
         annotations:
           spec_exclude: true
       color:
-        slot_uri: lamp:hasColor
+        slot_uri: eg:hasColor
         description: Color of the light.
         range: ColorType
 
 enums:
   ColorType:
-    enum_uri: lamp:ColorType    # needed to appear in the ontology
+    enum_uri: eg:ColorType    # needed to appear in the ontology
     permissible_values:
       warm:
-        meaning: lamp:Warm
+        meaning: eg:Warm
         description: Warm white light.
 ```
 

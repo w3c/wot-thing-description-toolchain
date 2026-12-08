@@ -13,18 +13,18 @@ It tells the toolchain which schemas to read, what to generate and where.
 my-project/
 ├─ resources/
 │  ├─ schemas/
-│  │  └─ your_schema.yaml   ← your LinkML schema(s)
-│  └─ gens/                 ← generated files land here
+│  │  └─ main.yaml        ← your LinkML schema(s)
+│  └─ gens/               ← generated files land here
 ├─ src/
-│  └─ ...                   ← your own code (not read by the tool)
-└─ wot-toolchain.yaml       ← the config, next to resources/
+│  └─ ...                 ← your own code (not read by the tool)
+└─ wot-toolchain.yaml     ← the config, next to resources/
 ```
 
 ## Required Fields
 
 There are four required fields you have to fill in the `wot-toolchain.yaml` before running the tool:
 
-### `root_schema`
+## root_schema
 
 The schema the tool opens first. It loads every schema this file imports, too.
 
@@ -41,7 +41,7 @@ Pick the schema that imports the others. If you have only one schema, use that o
 root_schema: resources/schemas/main.yaml
 ```
 
-### `output_dir`
+## output_dir
 
 The folder where generated files are written. Required.
 
@@ -57,7 +57,7 @@ resources/gens/
 └─ static/visualization/  ← diagrams
 ```
 
-### `vocabularies`
+## vocabularies
 
 The schemas that get their own diagram, ontology or spec section.
 Add one entry per schema. At least one is required.
@@ -70,7 +70,7 @@ vocabularies:
     ontology: main.ttl                   # optional
 ```
 
-### `generators`
+## generators
 
 Here you can define what outputs you want. Below a list of outputs that are supported by the tool.
 You just have to list its name, even with nothing after it:
