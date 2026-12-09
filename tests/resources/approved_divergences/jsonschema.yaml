@@ -276,3 +276,255 @@ divergences:
     rationale: "The upstream scopes array has no minItems, so it accepts [] although an array of scopes needs at least one scope."
     expected_generated:
       verdict: reject
+  - id: jsonschema-action-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-input-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-input-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-event-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/event-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-nested-dataschema-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/nested-dataschema-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-property-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/property-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-root-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/root-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-security-scheme-attype-space
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/security-scheme-attype-space-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"my lamp\" gives no rdf:type triple, the tag is lost without an error. Known cost: a term with a space that the @context defines ({\"my lamp\": \"http://example.org/Lamp\"}) is legal JSON-LD and is refused too."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-input-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-input-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-event-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/event-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-nested-dataschema-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/nested-dataschema-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-property-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/property-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-root-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/root-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-security-scheme-attype-empty-string
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/security-scheme-attype-empty-string-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \"\" gives the bare vocabulary namespace https://www.w3.org/2019/wot/td# as the type."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-input-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-input-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-event-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/event-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-nested-dataschema-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/nested-dataschema-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-property-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/property-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-root-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/root-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-security-scheme-attype-whitespace-only
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/security-scheme-attype-whitespace-only-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": \" \" gives no rdf:type triple, the tag is lost without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-action-input-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/action-input-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-event-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/event-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-nested-dataschema-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/nested-dataschema-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-property-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/property-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-root-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/root-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-security-scheme-attype-space-in-array
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 16-type-declaration/invalid/security-scheme-attype-space-in-array-td-invalid.jsonld
+    rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
+    expected_generated:
+      verdict: reject
