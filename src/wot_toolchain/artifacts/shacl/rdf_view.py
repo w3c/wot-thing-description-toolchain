@@ -52,7 +52,9 @@ def _read_fixed_vocabulary_terms_as_their_iris(schema: SchemaDefinition) -> None
     for cls in schema.classes.values():
         for name, usage in cls.slot_usage.items():
             vocabulary = _vocabulary(schema, schema.slots.get(name, usage))
-            for alternative in usage.any_of if vocabulary is not None else ():
+            if vocabulary is None:
+                continue
+            for alternative in usage.any_of:
                 if not alternative.equals_string_in:
                     continue
                 fixed = EnumDefinition(
@@ -68,7 +70,9 @@ def _read_other_vocabulary_terms_as_iris(schema: SchemaDefinition) -> None:
     """Range the alternative to a vocabulary over IRIs: the context reads every value of the slot as a term."""
     for slot in schema.slots.values():
         vocabulary = _vocabulary(schema, slot)
-        for alternative in slot.any_of if vocabulary is not None else ():
+        if vocabulary is None:
+            continue
+        for alternative in slot.any_of:
             if alternative.range != vocabulary.name:
                 alternative.range = "uriorcurie"
                 # The JSON pattern asks for a prefix; a word without one becomes a term of the default vocabulary.
