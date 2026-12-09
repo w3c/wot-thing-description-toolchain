@@ -248,6 +248,7 @@ def slot_type_text(
         all_enums = sv.all_enums()
         pretty = []
         seen = set()
+        listed_values: list[str] = []
         for alt in choices:
             alt_rng_raw = getattr(alt, "range", None)
             if not alt_rng_raw:
@@ -257,6 +258,7 @@ def slot_type_text(
                 enum_def = all_enums[alt_rng_raw]
                 is_uri = enum_def.enum_uri in ["linkml:uri", "anyURI"] or alt_rng_raw.lower() == "uri"
                 rng = "anyURI" if is_uri else "string"
+                listed_values = list(enum_def.permissible_values)
             else:
                 rng = _normalize_range_name(alt_rng_raw, range_labels)
             mv = bool(getattr(alt, "multivalued", False))
@@ -274,6 +276,9 @@ def slot_type_text(
             if p and p not in seen:
                 seen.add(p)
                 pretty.append(p)
+        if len(pretty) == 1 and listed_values and _get_type_values_annotation(slot_name, class_def, slot_def) is None:
+            # One type, some of whose values the schema lists: the list is not the whole of it.
+            return f"{pretty[0]} (e.g., {_format_value_list(listed_values)})"
         return _append_type_values(
             " or ".join(pretty),
             slot_name,

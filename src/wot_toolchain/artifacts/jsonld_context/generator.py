@@ -199,12 +199,22 @@ class WotContextGenerator(ContextGenerator):
             definition.pop("@context", None)
             if aliases:
                 definition["@context"] = aliases
+        elif aliases := self._alternative_aliases(slot):
+            # A vocabulary open to other terms: the listed values keep their aliases, any other is a term too.
+            definition.pop("@type", None)
+            definition["@type"] = "@vocab"
+            definition["@context"] = aliases
         elif slot.range in self.schema.classes:
             if self._is_metamodel(self.schema.classes[slot.range].class_uri):
                 # Any value fits a metamodel class such as `linkml:Any`, so no coercion holds for all of them.
                 definition.pop("@type", None)
         elif self._is_object_property(slot) and type_term(self.type_schemaview(), slot.range).kind.is_node:
             definition["@type"] = "@id"
+
+    def _alternative_aliases(self, slot: SlotDefinition) -> dict[str, str]:
+        """Return the value aliases of the enum among the ``any_of`` alternatives of ``slot``, if one has them."""
+        enums = (self.schema.enums[a.range] for a in slot.any_of if a.range in self.schema.enums)
+        return next((aliases for enum in enums if (aliases := value_aliases(enum))), {})
 
     def _contain_values(self, definition: dict[str, object], slot: SlotDefinition) -> None:
         """Set the container that the ``jsonld_container`` or ``jsonld_index`` annotation of ``slot`` asks for."""

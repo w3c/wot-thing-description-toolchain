@@ -1,9 +1,10 @@
 """The schema as RDF sees it: what remains of a JSON-oriented schema once a document is read as triples."""
 
+import re
 from collections.abc import Iterator
 from copy import deepcopy
 
-from linkml_runtime.linkml_model import SchemaDefinition, SlotDefinition, TypeDefinition
+from linkml_runtime.linkml_model import EnumDefinition, SchemaDefinition, SlotDefinition, TypeDefinition
 from linkml_runtime.linkml_model.meta import AnonymousSlotExpression
 from linkml_runtime.utils.rdf_terms import link_root
 from linkml_runtime.utils.schemaview import SchemaView
@@ -19,6 +20,8 @@ def rdf_view(schema: SchemaDefinition) -> SchemaDefinition:
     """Return a copy of ``schema`` that states only what holds for the RDF form of an instance."""
     view = deepcopy(schema)
     _read_language_maps_as_tagged_strings(view)
+    _read_fixed_vocabulary_terms_as_their_iris(view)
+    _read_other_vocabulary_terms_as_iris(view)
     _drop_what_names_no_term(view)
     _read_one_value_or_an_array_as_any_number_of_values(view)
     _read_links_as_literals_unless_the_property_relates_nodes(view)
@@ -42,6 +45,43 @@ def _read_language_maps_as_tagged_strings(schema: SchemaDefinition) -> None:
             slot.range = "langString"
             slot.inlined = None
             slot.inlined_as_list = None
+
+
+def _read_fixed_vocabulary_terms_as_their_iris(schema: SchemaDefinition) -> None:
+    """Fix a slot usage to the IRIs of the vocabulary terms it names: JSON spells them as strings, RDF does not."""
+    for cls in schema.classes.values():
+        for name, usage in cls.slot_usage.items():
+            vocabulary = _vocabulary(schema, schema.slots.get(name, usage))
+            for alternative in usage.any_of if vocabulary is not None else ():
+                if not alternative.equals_string_in:
+                    continue
+                fixed = EnumDefinition(
+                    name=f"{vocabulary.name}_{cls.name}",
+                    permissible_values={term: vocabulary.permissible_values[term] for term in alternative.equals_string_in},
+                )
+                schema.enums[fixed.name] = fixed
+                alternative.range = fixed.name
+                alternative.equals_string_in = []
+
+
+def _read_other_vocabulary_terms_as_iris(schema: SchemaDefinition) -> None:
+    """Range the alternative to a vocabulary over IRIs: the context reads every value of the slot as a term."""
+    for slot in schema.slots.values():
+        vocabulary = _vocabulary(schema, slot)
+        for alternative in slot.any_of if vocabulary is not None else ():
+            if alternative.range != vocabulary.name:
+                alternative.range = "uriorcurie"
+                # The JSON pattern asks for a prefix; a word without one becomes a term of the default vocabulary.
+                alternative.pattern = f"^(?!{re.escape(schema.prefixes[schema.default_prefix].prefix_reference)})"
+
+
+def _vocabulary(schema: SchemaDefinition, slot: SlotDefinition) -> EnumDefinition | None:
+    """Return the enum among the ranges of ``slot`` whose values all mean an IRI, if there is one."""
+    for name in _ranges(slot):
+        enum = schema.enums.get(name)
+        if enum is not None and all(value.meaning for value in enum.permissible_values.values()):
+            return enum
+    return None
 
 
 def _drop_what_names_no_term(schema: SchemaDefinition) -> None:
@@ -98,6 +138,9 @@ def _read_links_as_literals_unless_the_property_relates_nodes(schema: SchemaDefi
     for slot in _slot_definitions(schema):
         declared = schema.slots.get(slot.name, slot)
         if any(types.expand_curie(term) == str(OWL.ObjectProperty) for term in (*slot.implements, *declared.implements)):
+            continue
+        if _vocabulary(schema, declared) is not None:
+            # The context reads every value of such a slot as a vocabulary term, so a link stays an IRI.
             continue
         for expression in (slot, *slot.any_of, *slot.exactly_one_of):
             if expression.range in schema.types and link_root(types, expression.range):

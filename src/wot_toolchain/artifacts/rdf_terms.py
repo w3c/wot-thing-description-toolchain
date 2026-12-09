@@ -50,7 +50,8 @@ def class_valued_properties(schema_view: SchemaView) -> dict[str, list[str]]:
     enums = schema_view.all_enums()
     found: dict[str, list[str]] = {}
     for slot in schema_view.all_slots().values():
-        enum = enums.get(slot.range) if slot.range else None
+        ranges = (slot.range, *(alternative.range for alternative in slot.any_of))
+        enum = next((enums[name] for name in ranges if name in enums), None)
         if not slot.slot_uri or enum is None or not is_non_ontological_enum(enum):
             continue
         meanings = [value.meaning for value in enum.permissible_values.values()]
