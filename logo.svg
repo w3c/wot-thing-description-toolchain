@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#121a2e" />
+      <stop offset="100%" stop-color="#090d16" />
+    </radialGradient>
+
+    
+    <linearGradient id="cyanBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="100%" stop-color="#0072ff" />
+    </linearGradient>
+
+    
+    <linearGradient id="blueGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0052d4" />
+      <stop offset="100%" stop-color="#4364f7" />
+    </linearGradient>
+
+    
+    <linearGradient id="orangeGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff416c" />
+      <stop offset="50%" stop-color="#ff4b2b" />
+      <stop offset="100%" stop-color="#ffaa00" />
+    </linearGradient>
+
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff" />
+      <stop offset="100%" stop-color="#ff7b00" />
+    </linearGradient>
+
+    
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+
+  
+  <g transform="translate(256, 256)" filter="url(#shadow)">
+    
+    <path d="M -130 -105 L -65 -15 C -45 15 -75 60 -105 45 L -170 -45 C -190 -75 -160 -120 -130 -105 Z" fill="none" stroke="url(#cyanBlue)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+    
+    
+    <path d="M 130 -105 L 65 -15 C 45 15 75 60 105 45 L 170 -45 C 190 -75 160 -120 130 -105 Z" fill="none" stroke="url(#cyanBlue)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M -90 -35 L -45 25 C -25 55 -60 95 -90 75 L -135 15 C -155 -15 -120 -55 -90 -35 Z" fill="none" stroke="url(#blueGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 90 -35 L 45 25 C 25 55 60 95 90 75 L 135 15 C 155 -15 120 -55 90 -35 Z" fill="none" stroke="url(#blueGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M -60 40 L 0 -15 L 60 40" fill="none" stroke="url(#cyanBlue)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 0 -15 L 0 -100" fill="none" stroke="url(#nodeGrad)" stroke-width="16" stroke-linecap="round" />
+
+    
+    <path d="M -22 -85 L 0 -115 L 22 -85" fill="none" stroke="url(#orangeGrad)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle cx="-60" cy="40" r="15" fill="#00f0ff" stroke="#090d16" stroke-width="6" />
+    <circle cx="60" cy="40" r="15" fill="#00f0ff" stroke="#090d16" stroke-width="6" />
+    <circle cx="0" cy="-15" r="18" fill="url(#orangeGrad)" stroke="#090d16" stroke-width="6" />
+    <circle cx="0" cy="-100" r="14" fill="#00f0ff" stroke="#090d16" stroke-width="5" />
+  </g>
+</svg>

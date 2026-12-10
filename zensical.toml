@@ -1,0 +1,98 @@
+# Docs site for the toolchain, built from docs/ with Zensical (https://zensical.org).
+# Preview: uv run --group docs zensical serve
+# Build:   uv run --group docs zensical build --strict   (writes site/)
+
+[project]
+site_name = "WoT Toolchain"
+site_description = "LinkML-based generation of Web of Things artifacts"
+site_url = "https://w3c.github.io/wot-thing-description-toolchain-tmp/"
+repo_url = "https://github.com/w3c/wot-thing-description-toolchain-tmp"
+repo_name = "w3c/wot-thing-description-toolchain-tmp"
+edit_uri = "edit/main/docs/"
+docs_dir = "docs"
+extra_css = ["assets/extra.css"]
+site_dir = "site"
+
+# Broken links and anchors between documents fail the build.
+strict = false
+nav = [
+  { "Overview" = "index.md" },
+  { "Basics of LinkML" = [
+    { "Overview" = "linkml/index.md" },
+    { "Schemas" = "linkml/schemas.md" },
+    { "Classes" = "linkml/classes.md" },
+    { "Slots" = "linkml/slots.md" },
+    { "Cardinality" = "linkml/cardinality.md" },
+    { "Types" = "linkml/types.md" },
+    { "Enums" = "linkml/enums.md" },
+    { "Inheritance" = "linkml/inheritance.md" },
+    { "Slot usage" = "linkml/slot-usage.md" },
+    { "Inlining" = "linkml/inlining.md" },
+    { "Alternatives" = "linkml/alternatives.md" },
+    { "Annotations" = "linkml/annotations.md" },
+  ] },
+  { "Install" = "install.md" },
+  { "Writing a schema" = "writing-a-schema.md" },
+  { "Configuration" = "configuration.md" },
+  { "Generators" = [
+    { "Overview" = "generators/index.md" },
+    { "JSON Schema" = "generators/jsonschema.md" },
+    { "SHACL shapes" = "generators/shacl.md" },
+    { "JSON-LD context" = "generators/jsonldcontext.md" },
+    { "OWL ontologies" = "generators/owl.md" },
+    { "Merged LinkML schema" = "generators/linkml.md" },
+    { "SVG diagrams" = "generators/visualization.md" },
+    { "HTML specification" = [
+      { "Overview" = "generators/spec.md" },
+      { "Snippets" = "generators/spec-snippets.md" },
+    ] },
+  ] },
+  { "Contribute" = [
+    { "Setup and tests" = "contributing/setup.md" },
+    { "Architecture" = "contributing/architecture.md" },
+    { "LinkML gaps" = "contributing/linkml-gaps.md" },
+  ] },
+]
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+
+[project.theme]
+logo = "assets/wot-logo.png"
+favicon = "assets/wot-logo.png"
+features = [
+  "navigation.indexes",
+  "navigation.top",
+  "navigation.footer",
+  "search.highlight",
+  "content.code.copy",
+  "content.action.edit",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+tables = {}
+attr_list = {}
+admonition = {}
+toc.permalink = true
+# GitHub-style lowercase heading anchors, so #links work both on GitHub and on this site.
+toc.slugify.object = "pymdownx.slugs.slugify"
+toc.slugify.kwds.case = "lower"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}

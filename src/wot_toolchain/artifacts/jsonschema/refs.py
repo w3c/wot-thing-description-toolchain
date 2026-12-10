@@ -65,7 +65,7 @@ def resolve_refs(schema: dict[str, Any], sv: SchemaView) -> dict[str, Any]:
             if isinstance(item, dict) and "$ref" in item and "__identifier_optional" in item["$ref"]:
                 base = item["$ref"].replace("__identifier_optional", "")
                 # W3C titles/descriptions are string maps, LinkML also emits the object form, keep only the string
-                # form (KNOWN_LINKML_GAPS.md #11).
+                # form (docs/contributing/linkml-gaps.md#string-maps).
                 if _is_string_map(extract_ref_name(base)):
                     obj["additionalProperties"] = {"type": "string"}
                 else:

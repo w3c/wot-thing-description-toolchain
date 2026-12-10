@@ -54,7 +54,7 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
         include_null: bool = True,
         cls: ClassDefinition | None = None,
     ) -> JsonSchema:
-        """Fix the first items of an array to the slot's jsonschema_prefix_members (docs/known-linkml-gaps.md)."""
+        """Fix the first items of an array to the slot's jsonschema_prefix_members (docs/contributing/linkml-gaps.md#prefix-members)."""
         prop = super().get_subschema_for_slot(slot, omit_type, include_null, cls)
         if not omit_type:
             self._restore_branch_type(slot, prop)
@@ -66,13 +66,13 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
         if prefix is not None and prop.is_array:
             prop["additionalItems"] = prop["items"]
             prop["items"] = [{"const": value} for value in prefix]
-        # Upstream emits nothing for list_elements_unique (docs/known-linkml-gaps.md #13).
+        # Upstream emits nothing for list_elements_unique (docs/contributing/linkml-gaps.md#unique-items).
         if getattr(slot, "list_elements_unique", False) and prop.is_array:
             prop["uniqueItems"] = True
         return prop
 
     def aliased_slot_name(self, slot: str | SlotDefinition) -> str:
-        """Name a slot condition by the alias of the slot it constrains (docs/known-linkml-gaps.md #14)."""
+        """Name a slot condition by the alias of the slot it constrains (docs/contributing/linkml-gaps.md#slot-conditions-on-aliased-slots)."""
         name = super().aliased_slot_name(slot)
         if isinstance(slot, str) or slot.alias:
             return name
@@ -123,7 +123,7 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
         return cls
 
     def _state_oneof_dispatch(self, cls: ClassResult, sv: SchemaView) -> None:
-        """State a dispatch class as a oneOf of its direct subclasses (docs/known-linkml-gaps.md #7)."""
+        """State a dispatch class as a oneOf of its direct subclasses (docs/contributing/linkml-gaps.md#discriminated-unions)."""
         dispatch = annotation_tag_value(cls.source, ONEOF_DISPATCH)
         if not dispatch:
             return
