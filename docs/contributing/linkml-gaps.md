@@ -44,16 +44,41 @@ No way to fix the first items of an array. `jsonschema_prefix_members` turns the
 
 ## JSON-LD context
 
-The context is upstream's output, unchanged. *All open:*
+Rules live in `WotContextGenerator` (`artifacts/jsonld_context/`), a subclass of the LinkML `ContextGenerator`.
+See [JSON-LD context](../generators/jsonldcontext.md) for the resulting term rules.
 
-- no `@container` (index, id, language or set maps);
-- `name`, `language_tag`, `security_scheme_key` map to `@id`;
-- no scoped terms by location; all terms at the root;
-- enum values are not terms (no `@type: @vocab`);
-- `title`/`description` coerced to `rdf:PlainLiteral`;
-- `Any`-ranged slots coerced to `@id`.
+### Containers
 
-`jsonld_index` and `jsonld_container` record the intent but only OWL reads them.
+No `@container` for language maps, maps keyed by name or id, or arrays. `jsonld_container` sets any container;
+`jsonld_index` gives a map keyed by a property (`@container: @index` plus `@index`). A JSON array gets
+`@container: @list` by default, so its order survives in RDF. *Workaround.*
+
+### Identifiers as `@id`
+
+Map-key identifiers (`name`, `language_tag`, `security_scheme_key`) become `@id`. An identifier with a `slot_uri`
+gets a term with that IRI and a datatype; one without gets no term. `keyword_aliases` makes a key a keyword on
+purpose (`id` → `@id`). *Workaround.*
+
+### Terms by location
+
+All terms sit at the root, so a key that means different things in different classes gets one meaning.
+`TermScopes` (`scopes.py`) puts such terms in a scoped `@context` of the slot that holds each class. *Workaround.*
+
+### Enum values
+
+Enum values are not terms. A slot with an enum range, or an enum among its `any_of` alternatives, gets
+`@type: @vocab` and a scoped `@context` that maps each value to its `meaning`. *Workaround.*
+
+### Coercion
+
+`title`/`description` are coerced to `rdf:PlainLiteral`, `Any`-ranged slots to `@id`, and default-range slots
+get no `@type`. Text that may carry a language tag is left uncoerced, `Any` gets `@type: @json`, and every other
+type gets its datatype. *Workaround.*
+
+### Prefixes
+
+Every prefix of every schema is emitted. Only used prefixes, the `default_prefix` and the root schema's
+`emit_prefixes` stay. *Shaping.*
 
 ## SHACL
 

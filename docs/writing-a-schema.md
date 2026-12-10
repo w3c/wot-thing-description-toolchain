@@ -97,6 +97,9 @@ Give each identifier `spec_exclude: true`, so it's left out of the specification
 | `description` | JSON Schema, OWL, SHACL, spec | plain text |
 | `spec_description` (annotation) | HTML spec only | may use HTML and `[[RFC…]]` references |
 
+Add `spec_description` only when the spec text needs markup, and keep `description` the same text without it.
+Markup in `description` shows up as is in the JSON Schema and the ontology's `rdfs:comment`.
+
 ## Annotations
 
 The tool reads extra `annotations` that LinkML doesn't know about:
@@ -105,5 +108,5 @@ The tool reads extra `annotations` that LinkML doesn't know about:
 |---|---|---|
 | `jsonschema_*` | JSON Schema | [JSON Schema](generators/jsonschema.md) |
 | `spec_*` | HTML specification | [HTML specification](generators/spec.md) |
-| `jsonld_index`, `jsonld_container` | OWL | [OWL ontologies](generators/owl.md) |
+| `jsonld_index`, `jsonld_container` | JSON-LD context, OWL | [JSON-LD context](generators/jsonldcontext.md#annotations), [OWL ontologies](generators/owl.md) |
 | any key with a `:` (e.g. `rdfs:seeAlso`) | OWL | added to the ontology as is |

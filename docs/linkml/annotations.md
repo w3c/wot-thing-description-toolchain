@@ -35,3 +35,16 @@ lamp:Lamp
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Lamp> ;
 .
 ```
+
+## When to add one
+
+A tool keyword is a workaround, not a feature: each one exists because plain LinkML can't express a WoT requirement,
+and it should go once LinkML can. So before you add one:
+
+1. Check whether plain LinkML can say it, e.g. with `exactly_one_of`, `rules`, `minimum_value` or `multivalued`.
+2. Check [LinkML gaps](../contributing/linkml-gaps.md): a workaround may already exist.
+3. Follow [Where a fix goes](../contributing/architecture.md#where-a-fix-goes) to decide between the schema, a
+   generator and a post-step.
+
+A keyword belongs to the generator its prefix names: `spec_*` changes only the HTML specification,
+`jsonschema_*` only the JSON Schema, `jsonld_*` the JSON-LD context and the ontology.

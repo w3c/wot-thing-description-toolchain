@@ -16,8 +16,8 @@ resources/schemas/ ──► schema_utils.SchemaStore ──► merged SchemaVie
 | Generator | Built by | Post-steps |
 |---|---|---|
 | `jsonschema` | `WotJsonSchemaGenerator` (`artifacts/jsonschema/generator.py`) on the profile | `remove_excluded_defs`, `remove_unreferenced_candidate_defs` |
-| `shacl` | LinkML `ShaclGenerator` on a `_for_rdf` copy | `add_langstring_alternatives`, `remove_literal_datatype` |
-| `jsonldcontext` | LinkML `ContextGenerator` | none |
+| `shacl` | `WotShaclGenerator` (`artifacts/shacl/generator.py`) on the RDF view of the schema (`shacl/rdf_view.py`) | `add_langstring_alternatives`, `remove_literal_datatype` |
+| `jsonldcontext` | `WotContextGenerator` (`artifacts/jsonld_context/generator.py`) | none |
 | `owl` | `WotOwlGenerator` (`artifacts/owl/generator.py`), header from `owl/header.py` | Turtle via `serializers/wot_turtle.py` |
 | `linkml` | LinkML `LinkmlGenerator` | none |
 | `visualization` | `generators/visualization.py` (Graphviz) | none |

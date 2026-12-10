@@ -68,7 +68,11 @@ vocabularies:
     prefix: main                         # required, unique
     diagram: main.svg                    # optional
     ontology: main.ttl                   # optional
+    context: main-context.jsonld         # optional
 ```
+
+`context` names a second [JSON-LD context](generators/jsonldcontext.md), written next to `context.jsonld`, that holds
+only the terms of this schema. It must end in `.jsonld` and can't be `context.jsonld`.
 
 ## generators
 
@@ -109,24 +113,30 @@ vocabularies:
     prefix: td
     diagram: td.svg
     ontology: td.ttl
+    context: td-context.jsonld
   - schema: resources/schemas/hypermedia.yaml
     prefix: hctl
     diagram: hctl.svg
     ontology: hctl.ttl
+    context: hypermedia-context.jsonld
   - schema: resources/schemas/wot_security.yaml
     prefix: wotsec
     diagram: wotsec.svg
     ontology: wotsec.ttl
+    context: wot-security-context.jsonld
   - schema: resources/schemas/jsonschema.yaml
     prefix: jsonschema
     diagram: jsonschema.svg
     ontology: jsonschema.ttl
+    context: json-schema-context.jsonld
 
 generators:
   jsonschema:
     top_class: JsonThing
     schema: resources/schemas/profiles/td_jsonschema.yaml
   jsonldcontext:
+    keyword_aliases:
+      id: "@id"
   shacl:
   owl:
     metadata_profile: rdfs

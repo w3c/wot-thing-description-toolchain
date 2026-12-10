@@ -96,6 +96,14 @@ A value without such a comment shows "No correlation.".
 
 `%enum_rows` is the only marker a prose file can use. `%snippet` works only in the template.
 
+In prose and in `spec_description`:
+
+- write RFC 2119 keywords as bare words (`MUST`); ReSpec marks them up. `*MUST*` renders as nested emphasis;
+- write `[[RFC3986]]` for a normative reference and `[[?RFC3986]]` for an informative one; ReSpec adds the bibliography entry.
+
+A prose file marks an assertion as `<span class="rfc2119-assertion" id="…">`. Never change or remove an existing `id`:
+test reports and implementations refer to it.
+
 !!! warning
     Every file in the `prose` folder must be used, or the run stops. A file is used when its name is
     `<Class>.html` or `<Class>.intro.html` and the class has a table in the spec. So a renamed class can't silently
