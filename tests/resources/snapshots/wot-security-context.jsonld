@@ -37,7 +37,7 @@
       "@type": "xsd:string"
     },
     "allOf": {
-      "@container": "@set",
+      "@container": "@list",
       "@id": "allOf",
       "@type": "xsd:string"
     },
@@ -67,7 +67,7 @@
       "@type": "xsd:string"
     },
     "oneOf": {
-      "@container": "@set",
+      "@container": "@list",
       "@id": "oneOf",
       "@type": "xsd:string"
     },
@@ -99,6 +99,7 @@
       "@type": "@vocab"
     },
     "scopes": {
+      "@container": "@list",
       "@id": "scopes",
       "@type": "xsd:string"
     },

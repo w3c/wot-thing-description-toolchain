@@ -312,7 +312,7 @@ Currently used on: `SecurityScheme`.
 
 ## JSON-LD Context Annotations (`jsonld_*`)
 
-These annotations are read by the toolchain's JSON-LD context generator (`src/wot_toolchain/artifacts/jsonld_context/`), a subclass of the LinkML context generator. They have **no effect** on HTML, JSON Schema, OWL, or SHACL output.
+These annotations are read by the toolchain's JSON-LD context generator (`src/wot_toolchain/artifacts/jsonld_context/`), a subclass of the LinkML context generator. They have **no effect** on HTML, JSON Schema, or OWL output. The SHACL shapes follow the context: a term that is a list is checked member by member, and a language map is checked as language-tagged strings.
 
 Both annotations go on a slot, or on its refinement under `slot_usage` of a class. A slot states at most one of the two; stating both is a schema error.
 
@@ -322,7 +322,11 @@ Both annotations go on a slot, or on its refinement under `slot_usage` of a clas
 
 **What it does:** sets `@container` of the term of the slot to the given JSON-LD keyword.
 
-**Why it exists:** without an annotation the generated context has no `@container`, also not for a multivalued slot.
+**Why it exists:** a map needs a container that says what its keys are. Without an annotation the generator sets the container on its own:
+
+- A slot that holds a JSON array gets `@container: @list`, so that the array keeps its order in RDF. This also holds for a slot that takes one value or an array of them; a single value is then a list of one.
+- A slot with range `linkml:Any` (`const`, `default`, `enum`) gets `@type: @json` and no container: the value is kept whole as one `rdf:JSON` literal.
+- Any other slot gets no `@container`.
 
 **What you need to do:**
 
