@@ -22,7 +22,7 @@
         "value": {
           "type": "number",
           "@type": [
-            "Thing",
+            "schema:Thing",
             "saref:TemperatureSensor"
           ]
         }

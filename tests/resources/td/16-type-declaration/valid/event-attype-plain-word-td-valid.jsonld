@@ -49,7 +49,7 @@
           "href": "https://example.com/overheat"
         }
       ],
-      "@type": "Thing"
+      "@type": "schema:Thing"
     }
   }
 }

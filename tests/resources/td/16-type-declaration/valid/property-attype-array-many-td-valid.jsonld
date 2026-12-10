@@ -29,7 +29,7 @@
         }
       ],
       "@type": [
-        "Thing",
+        "schema:Thing",
         "saref:TemperatureSensor"
       ]
     }

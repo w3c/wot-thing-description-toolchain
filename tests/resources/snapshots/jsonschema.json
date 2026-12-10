@@ -2206,8 +2206,26 @@
         "forms": {
           "description": "Set of form hypermedia controls that describe how an operation can be performed. Forms are serializations of Protocol Bindings. The array cannot be empty.",
           "items": {
-            "$ref": "#/$defs/Form_element_root_ops"
+            "allOf": [
+              {
+                "$ref": "#/$defs/Form",
+                "allOf": [
+                  {
+                    "properties": {
+                      "op": {}
+                    },
+                    "required": [
+                      "op"
+                    ]
+                  }
+                ]
+              },
+              {
+                "$ref": "#/$defs/Form_element_root_ops"
+              }
+            ]
           },
+          "minItems": 1,
           "type": "array"
         },
         "id": {
@@ -2447,7 +2465,17 @@
       "items": {
         "allOf": [
           {
-            "$ref": "#/$defs/RootForm"
+            "$ref": "#/$defs/RootForm",
+            "allOf": [
+              {
+                "properties": {
+                  "op": {}
+                },
+                "required": [
+                  "op"
+                ]
+              }
+            ]
           },
           {
             "$ref": "#/$defs/Form_element_root_ops"

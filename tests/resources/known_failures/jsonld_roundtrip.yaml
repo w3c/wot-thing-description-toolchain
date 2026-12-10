@@ -1,19 +1,12 @@
 # Documents that do not come back unchanged when their JSON-LD expansion is compacted again.
-# Every entry is to be checked later: none has been judged a defect or accepted.
+# Every entry is to be checked later: none is accepted. Those with the upstream reason below wait for JSON-LD itself.
 # scripts/expand_instances.mjs fails when a listed document differs in any other way, or no longer differs.
+# JSON-LD 1.1 defect, https://github.com/w3c/json-ld-api/issues/558: compaction never selects a term that is both
+# an @list and of @type @vocab, so the ordered op comes back under hctl:hasOperationType. The RDF is unchanged.
+upstream_json_ld_558: &list_of_vocabulary_terms >-
+  JSON-LD 1.1 compaction cannot select a term that is both @list and @vocab (w3c/json-ld-api#558):
+  op comes back under hctl:hasOperationType.
 documents:
-  tests/resources/td/2-properties/valid/property-const-td-valid.jsonld:
-    reason: JSON-LD drops a null const, and an object const comes back under jsonschema:const.
-    differences:
-      - /properties/null/const
-      - /properties/object/const
-      - /properties/object/jsonschema:const
-  tests/resources/td/7-complex-data-schemas/valid/schema-const-any-json-value-td-valid.jsonld:
-    reason: JSON-LD drops a null const, and an object const comes back under jsonschema:const.
-    differences:
-      - /properties/p/properties/null/const
-      - /properties/p/properties/object/const
-      - /properties/p/properties/object/jsonschema:const
   tests/resources/td/2-properties/valid/property-oneof-allof-enum-td-valid.jsonld:
     reason: The allOf of a data schema comes back under wotsec:allOf, without the null in its enum.
     differences:
@@ -39,3 +32,324 @@ documents:
     differences:
       - /actions
       - /hasActionAffordance
+  tests/resources/td/1-simple-default/valid/contentMedia-and-contentEncoding.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/takePhoto/forms/hctl:hasOperationType
+      - /actions/takePhoto/forms/op
+      - /properties/image/forms/hctl:hasOperationType
+      - /properties/image/forms/op
+  tests/resources/td/1-simple-default/valid/contentType.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/takePhoto/forms/hctl:hasOperationType
+      - /actions/takePhoto/forms/op
+  tests/resources/td/1-simple-default/valid/defaults.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/1-simple-default/valid/form-serialization.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/brightness/forms/hctl:hasOperationType
+      - /properties/brightness/forms/op
+  tests/resources/td/1-simple-default/valid/root-all-terms-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/10-response-and-additional-response/valid/additional-response-success-true-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/10-response-and-additional-response/valid/additional-responses-empty-array-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/10-response-and-additional-response/valid/additional-responses.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/startEngine/forms/hctl:hasOperationType
+      - /actions/startEngine/forms/op
+  tests/resources/td/10-response-and-additional-response/valid/response-without-contenttype-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/10-response-and-additional-response/valid/simple-response.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/takePhoto/forms/hctl:hasOperationType
+      - /actions/takePhoto/forms/op
+  tests/resources/td/17-forms/valid/action-form-op-array-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/17-forms/valid/action-form-op-cancelaction-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/17-forms/valid/action-form-op-invokeaction-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/17-forms/valid/action-form-op-queryaction-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+  tests/resources/td/17-forms/valid/event-form-op-array-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+  tests/resources/td/17-forms/valid/event-form-op-subscribeevent-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+  tests/resources/td/17-forms/valid/event-form-op-unsubscribeevent-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+  tests/resources/td/17-forms/valid/property-form-op-array-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/17-forms/valid/property-form-op-observeproperty-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/17-forms/valid/property-form-op-readproperty-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/17-forms/valid/property-form-op-unobserveproperty-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/17-forms/valid/property-form-op-writeproperty-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/17-forms/valid/root-form-with-op-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/19-ordered-arrays/valid/arrays-keep-order-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/0/hctl:hasOperationType
+      - /properties/status/forms/0/op
+      - /properties/status/forms/1/hctl:hasOperationType
+      - /properties/status/forms/1/op
+  tests/resources/td/3-actions/valid/response.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/takePhoto/forms/hctl:hasOperationType
+      - /actions/takePhoto/forms/op
+  tests/resources/td/5-protocols/valid/CoAP-observing-resources.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/5-protocols/valid/CoAP-simple-td-defaults.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/5-protocols/valid/HTTP-readproperty.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/temperature/forms/hctl:hasOperationType
+      - /properties/temperature/forms/op
+  tests/resources/td/5-protocols/valid/HTTP-simple-td-defaults.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/5-protocols/valid/Modbus-multiple-operations.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/limitSwitch1/forms/hctl:hasOperationType
+      - /properties/limitSwitch1/forms/op
+  tests/resources/td/5-protocols/valid/Modbus-single-coil.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/limitSwitch1/forms/hctl:hasOperationType
+      - /properties/limitSwitch1/forms/op
+  tests/resources/td/5-protocols/valid/extended-forms-multiple-op.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/status/forms/0/hctl:hasOperationType
+      - /properties/status/forms/0/op
+      - /properties/status/forms/1/hctl:hasOperationType
+      - /properties/status/forms/1/op
+  tests/resources/td/5-protocols/valid/subprotocol-longpoll.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/toggle/forms/hctl:hasOperationType
+      - /actions/toggle/forms/op
+      - /events/overheating/forms/hctl:hasOperationType
+      - /events/overheating/forms/op
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  tests/resources/td/8-meta-interactions/valid/readallproperties.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-array-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-observeallproperties-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-queryallactions-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-readmultipleproperties-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-subscribeallevents-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-unobserveallproperties-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-unsubscribeallevents-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/root-form-op-writemultipleproperties-td-valid.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  tests/resources/td/8-meta-interactions/valid/top-level-uriVariables.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/0/hctl:hasOperationType
+      - /forms/0/op
+      - /forms/1/hctl:hasOperationType
+      - /forms/1/op
+  tests/resources/td/8-meta-interactions/valid/writeallproperties.jsonld:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  resources/snippets/form-additional-responses.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/startEngine/forms/hctl:hasOperationType
+      - /actions/startEngine/forms/op
+  resources/snippets/form-content-media-encoding.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/image/forms/hctl:hasOperationType
+      - /properties/image/forms/op
+  resources/snippets/form-response-empty.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/brewCoffee/forms/hctl:hasOperationType
+      - /actions/brewCoffee/forms/op
+  resources/snippets/form-response.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/takePhoto/forms/hctl:hasOperationType
+      - /actions/takePhoto/forms/op
+  resources/snippets/form-serialization.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /properties/temperature/forms/hctl:hasOperationType
+      - /properties/temperature/forms/op
+  resources/snippets/security-extension-ace.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /actions/configure/forms/hctl:hasOperationType
+      - /actions/configure/forms/op
+      - /properties/status/forms/hctl:hasOperationType
+      - /properties/status/forms/op
+  resources/snippets/td-forms-readall.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/0/hctl:hasOperationType
+      - /forms/0/op
+      - /forms/1/hctl:hasOperationType
+      - /forms/1/op
+  resources/snippets/temp-sensor-event-no-urivars.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /events/temperature/forms/0/hctl:hasOperationType
+      - /events/temperature/forms/0/op
+      - /events/temperature/forms/1/hctl:hasOperationType
+      - /events/temperature/forms/1/op
+  resources/snippets/temp-sensor-event-urivars.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /events/temperature/forms/0/hctl:hasOperationType
+      - /events/temperature/forms/0/op
+      - /events/temperature/forms/1/hctl:hasOperationType
+      - /events/temperature/forms/1/op
+  resources/snippets/thing-serialization.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/hctl:hasOperationType
+      - /forms/op
+  resources/snippets/urivar-thing-level.json:
+    reason: *list_of_vocabulary_terms
+    differences:
+      - /forms/0/hctl:hasOperationType
+      - /forms/0/op
+      - /forms/1/hctl:hasOperationType
+      - /forms/1/op

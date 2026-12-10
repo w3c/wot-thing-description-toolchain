@@ -25,11 +25,11 @@
     },
     "contentCoding": {
       "@id": "forContentCoding",
-      "@type": "xsd:string"
+      "@language": null
     },
     "contentType": {
       "@id": "forContentType",
-      "@type": "xsd:string"
+      "@language": null
     },
     "hctl": "https://www.w3.org/2019/wot/hypermedia#",
     "href": {
@@ -39,7 +39,7 @@
     "hreflang": {
       "@container": "@list",
       "@id": "hasHreflang",
-      "@type": "xsd:string"
+      "@language": null
     },
     "id": "@id",
     "op": {
@@ -69,7 +69,7 @@
     },
     "rel": {
       "@id": "hasRelationType",
-      "@type": "xsd:string"
+      "@language": null
     },
     "response": {
       "@id": "returns",
@@ -81,20 +81,19 @@
     },
     "sizes": {
       "@id": "hasSizes",
-      "@type": "xsd:string"
+      "@language": null
     },
     "subprotocol": {
       "@id": "forSubProtocol",
-      "@type": "xsd:string"
+      "@language": null
     },
     "success": {
-      "@id": "isSuccess",
-      "@type": "xsd:boolean"
+      "@id": "isSuccess"
     },
     "td": "https://www.w3.org/2019/wot/td#",
     "type": {
       "@id": "hintsAtMediaType",
-      "@type": "xsd:string"
+      "@language": null
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }

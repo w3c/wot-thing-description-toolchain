@@ -99,11 +99,11 @@ const isLanguageTag = (key) => /^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*$/.test(key);
 
 /**
  * Return `value` without the differences in form that compaction is free to make:
- * `@id` and its alias `id`, an array of one plain value and that value, the case of a language tag, the order of keys.
+ * `@id` and its alias `id`, an array of one value and that value, the case of a language tag, the order of keys.
  */
 function comparable(value) {
   if (Array.isArray(value)) {
-    return value.length === 1 && !isPlainObject(value[0]) ? comparable(value[0]) : value.map(comparable);
+    return value.length === 1 ? comparable(value[0]) : value.map(comparable);
   }
   if (!isPlainObject(value)) return value;
   const entries = Object.entries(value)

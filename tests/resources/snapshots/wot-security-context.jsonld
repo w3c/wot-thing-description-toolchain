@@ -34,12 +34,12 @@
     },
     "alg": {
       "@id": "alg",
-      "@type": "xsd:string"
+      "@language": null
     },
     "allOf": {
       "@container": "@list",
       "@id": "allOf",
-      "@type": "xsd:string"
+      "@language": null
     },
     "authorization": {
       "@id": "authorization",
@@ -47,29 +47,29 @@
     },
     "flow": {
       "@id": "flow",
-      "@type": "xsd:string"
+      "@language": null
     },
     "format": {
       "@id": "format",
-      "@type": "xsd:string"
+      "@language": null
     },
     "id": "@id",
     "identity": {
       "@id": "identity",
-      "@type": "xsd:string"
+      "@language": null
     },
     "in": {
       "@id": "in",
-      "@type": "xsd:string"
+      "@language": null
     },
     "name": {
       "@id": "name",
-      "@type": "xsd:string"
+      "@language": null
     },
     "oneOf": {
       "@container": "@list",
       "@id": "oneOf",
-      "@type": "xsd:string"
+      "@language": null
     },
     "proxy": {
       "@id": "proxy",
@@ -77,7 +77,7 @@
     },
     "qop": {
       "@id": "qop",
-      "@type": "xsd:string"
+      "@language": null
     },
     "refresh": {
       "@id": "refresh",
@@ -101,7 +101,7 @@
     "scopes": {
       "@container": "@list",
       "@id": "scopes",
-      "@type": "xsd:string"
+      "@language": null
     },
     "token": {
       "@id": "token",

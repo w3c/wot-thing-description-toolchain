@@ -14,15 +14,13 @@ from linkml_runtime.linkml_model.meta import (
 )
 from linkml_runtime.utils.schemaview import SchemaView
 
-from .annotations import ENUM_SUBSET_PARTITION
+from .annotations import ENUM_SUBSET_PARTITION, FLATTEN_SUBCLASSES, FORM_SUBSET
 from .options import JsonSchemaOptions
 from .refs import resolve_refs
 from ...errors import GenerationError
 from ...schema_utils import annotation_tag_value
 
 PREFIX_MEMBERS = "jsonschema_prefix_members"
-FLATTEN_SUBCLASSES = "jsonschema_flatten_subclasses"
-FORM_SUBSET = "jsonschema_form_subset"
 ONEOF_DISPATCH = "jsonschema_oneof_dispatch"
 
 

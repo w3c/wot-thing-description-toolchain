@@ -28,7 +28,7 @@
           "href": "https://example.com/temp"
         }
       ],
-      "@type": "Thing"
+      "@type": "schema:Thing"
     }
   },
   "actions": {

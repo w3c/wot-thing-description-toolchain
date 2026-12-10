@@ -21,7 +21,7 @@
       "properties": {
         "value": {
           "type": "number",
-          "@type": "Thing"
+          "@type": "schema:Thing"
         }
       },
       "forms": [
