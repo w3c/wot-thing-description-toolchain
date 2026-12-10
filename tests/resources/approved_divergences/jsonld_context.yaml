@@ -100,16 +100,16 @@ divergences:
     review: approved
     upstream_locator:
       kind: terms
-      terms: [readOnly, contentType, contentCoding, scopes]
+      terms: [contentType, contentCoding, scopes]
     rationale: >-
-      Upstream gives these terms no datatype. The generated context types each value with the range the
-      generated ontology gives the property, which also keeps the default language away from the strings.
+      Upstream gives these terms no datatype, so a string value takes the default language of the Thing
+      Description. The generated terms keep the default language away and coerce to no datatype: a value keeps
+      the datatype JSON writes it in, so one of another JSON type than the property admits stays visible in the RDF.
     expected_generated:
       terms:
-        readOnly: {"@type": "xsd:boolean", "@id": "jsonschema:readOnly"}
-        contentType: {"@type": "xsd:string", "@id": "hctl:forContentType"}
-        contentCoding: {"@type": "xsd:string", "@id": "hctl:forContentCoding"}
-        scopes: {"@type": "xsd:string", "@id": "wotsec:scopes", "@container": "@list"}
+        contentType: {"@language": null, "@id": "hctl:forContentType"}
+        contentCoding: {"@language": null, "@id": "hctl:forContentCoding"}
+        scopes: {"@language": null, "@id": "wotsec:scopes", "@container": "@list"}
   - id: jsonld-string-values-typed
     category: semantic-correction
     review: approved
@@ -118,48 +118,31 @@ divergences:
       terms: [alg, flow, identity, in, name, qop, format, contentEncoding, contentMediaType, hreflang, rel, sizes, subprotocol, pattern, propertyName, model, required, type]
     rationale: >-
       Upstream gives these terms no datatype, so a string value takes the default language of the Thing
-      Description. Only title and description are text for people, so the generated terms type the values as
-      xsd:string.
+      Description. Only title and description are text for people, so the generated terms keep the default
+      language away. They coerce to no datatype: a coercion to xsd:string would relabel a number or a boolean
+      as a string.
     expected_generated:
       terms:
-        alg: {"@type": "xsd:string", "@id": "wotsec:alg"}
-        flow: {"@type": "xsd:string", "@id": "wotsec:flow"}
-        identity: {"@type": "xsd:string", "@id": "wotsec:identity"}
-        securityDefinitions/in: {"@id": "wotsec:in", "@type": "xsd:string"}
-        name: {"@id": "name", "@type": "xsd:string"}
-        securityDefinitions/name: {"@type": "xsd:string", "@id": "wotsec:name"}
-        qop: {"@id": "wotsec:qop", "@type": "xsd:string"}
-        properties/format: {"@type": "xsd:string", "@id": "jsonschema:format"}
-        securityDefinitions/format: {"@type": "xsd:string", "@id": "wotsec:format"}
-        contentEncoding: {"@type": "xsd:string", "@id": "jsonschema:contentEncoding"}
-        contentMediaType: {"@type": "xsd:string", "@id": "jsonschema:contentMediaType"}
-        hreflang: {"@type": "xsd:string", "@id": "hctl:hasHreflang", "@container": "@list"}
-        rel: {"@type": "xsd:string", "@id": "hctl:hasRelationType"}
-        sizes: {"@type": "xsd:string", "@id": "hctl:hasSizes"}
-        subprotocol: {"@type": "xsd:string", "@id": "hctl:forSubProtocol"}
-        pattern: {"@type": "xsd:string", "@id": "jsonschema:pattern"}
-        propertyName: {"@type": "xsd:string", "@id": "jsonschema:propertyName"}
-        model: {"@type": "xsd:string", "@id": "model"}
-        required: {"@type": "xsd:string", "@id": "jsonschema:required", "@container": "@list"}
-        links/type: {"@type": "xsd:string", "@id": "hctl:hintsAtMediaType"}
-  - id: jsonld-boolean-values-typed
-    category: semantic-correction
-    review: approved
-    upstream_locator:
-      kind: terms
-      terms: [idempotent, observable, safe, synchronous, success, writeOnly]
-    rationale: >-
-      Upstream gives these terms no datatype. The generated context types them as xsd:boolean, the range the
-      generated ontology gives the properties, as it does for readOnly. A JSON true or false gives the same
-      literal under both contexts.
-    expected_generated:
-      terms:
-        idempotent: {"@type": "xsd:boolean", "@id": "isIdempotent"}
-        observable: {"@type": "xsd:boolean", "@id": "isObservable"}
-        safe: {"@type": "xsd:boolean", "@id": "isSafe"}
-        synchronous: {"@type": "xsd:boolean", "@id": "isSynchronous"}
-        success: {"@type": "xsd:boolean", "@id": "hctl:isSuccess"}
-        writeOnly: {"@type": "xsd:boolean", "@id": "jsonschema:writeOnly"}
+        alg: {"@language": null, "@id": "wotsec:alg"}
+        flow: {"@language": null, "@id": "wotsec:flow"}
+        identity: {"@language": null, "@id": "wotsec:identity"}
+        securityDefinitions/in: {"@id": "wotsec:in", "@language": null}
+        name: {"@id": "name", "@language": null}
+        securityDefinitions/name: {"@language": null, "@id": "wotsec:name"}
+        qop: {"@id": "wotsec:qop", "@language": null}
+        properties/format: {"@language": null, "@id": "jsonschema:format"}
+        securityDefinitions/format: {"@language": null, "@id": "wotsec:format"}
+        contentEncoding: {"@language": null, "@id": "jsonschema:contentEncoding"}
+        contentMediaType: {"@language": null, "@id": "jsonschema:contentMediaType"}
+        hreflang: {"@language": null, "@id": "hctl:hasHreflang", "@container": "@list"}
+        rel: {"@language": null, "@id": "hctl:hasRelationType"}
+        sizes: {"@language": null, "@id": "hctl:hasSizes"}
+        subprotocol: {"@language": null, "@id": "hctl:forSubProtocol"}
+        pattern: {"@language": null, "@id": "jsonschema:pattern"}
+        propertyName: {"@language": null, "@id": "jsonschema:propertyName"}
+        model: {"@language": null, "@id": "model"}
+        required: {"@language": null, "@id": "jsonschema:required", "@container": "@list"}
+        links/type: {"@language": null, "@id": "hctl:hintsAtMediaType"}
   - id: jsonld-count-keywords-unsigned-int
     category: semantic-correction
     review: approved
@@ -198,11 +181,11 @@ divergences:
       terms: [allOf, oneOf]
     rationale: >-
       Upstream gives the members of a combination no datatype, so they take the default language. They are names
-      of security definitions, so the generated terms type them as xsd:string.
+      of security definitions, so the generated terms keep the default language away.
     expected_generated:
       terms:
-        allOf: {"@type": "xsd:string", "@id": "wotsec:allOf", "@container": "@list"}
-        securityDefinitions/oneOf: {"@type": "xsd:string", "@id": "wotsec:oneOf", "@container": "@list"}
+        allOf: {"@language": null, "@id": "wotsec:allOf", "@container": "@list"}
+        securityDefinitions/oneOf: {"@language": null, "@id": "wotsec:oneOf", "@container": "@list"}
   - id: jsonld-schemaorg-prefix
     category: vocabulary-change
     review: approved
