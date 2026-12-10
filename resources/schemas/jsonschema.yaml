@@ -308,6 +308,11 @@ classes:
       - minItems
       - maxItems
     slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "array"
       items:
         slot_uri: jsonschema:items
         description: Used to define the characteristics of an array.
@@ -324,6 +329,12 @@ classes:
       DataSchema instances.
     class_uri: jsonschema:BooleanSchema
     is_a: DataSchema
+    slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "boolean"
     annotations:
       spec_description: >-
         Metadata describing data of type `boolean`. This subclass is indicated by the value `boolean` assigned to type in `DataSchema` instances.
@@ -335,6 +346,12 @@ classes:
       DataSchema instances.
     class_uri: jsonschema:NumberSchema
     is_a: DataSchema
+    slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "number"
     annotations:
       spec_description: >-
         Metadata describing data of type `number`. This subclass is indicated by the value `number` assigned to type in `DataSchema` instances.
@@ -364,6 +381,11 @@ classes:
       - exclusiveMaximum
       - multipleOf
     slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "integer"
       minimum:
         range: integer
       maximum:
@@ -389,6 +411,11 @@ classes:
       - properties
       - required
     slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "object"
       properties:
         slot_uri: jsonschema:properties
         annotations:
@@ -402,6 +429,12 @@ classes:
       DataSchema instances.
     class_uri: jsonschema:StringSchema
     is_a: DataSchema
+    slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "string"
     annotations:
       spec_description: >-
         Metadata describing data of type `string`. This Subclass is indicated by the value `string` assigned to `type` in `DataSchema` instances.
@@ -465,6 +498,12 @@ classes:
       used to indicate, that the data can also be null.
     class_uri: jsonschema:NullSchema
     is_a: DataSchema
+    slot_usage:
+      type:
+        any_of:
+          - range: string
+            equals_string_in:
+              - "null"
     annotations:
       spec_description: >-
         Metadata describing data of type `null`. This subclass is indicated by the value `null` assigned to `type` in

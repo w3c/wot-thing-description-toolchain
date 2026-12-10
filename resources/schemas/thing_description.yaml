@@ -92,6 +92,7 @@ slots:
           equals_string: "https://www.w3.org/ns/wot-next/td"
   atType:
     alias: "@type"
+    slot_uri: rdf:type
     description: JSON-LD keyword to label the object with semantic tags (or types).
     annotations:
       spec_description: JSON-LD keyword to label the object with [=semantic tags=] (or types).
@@ -471,6 +472,11 @@ classes:
         multivalued: true
         inlined: true
       forms:
+        minimum_cardinality: 1
+        range_expression:
+          slot_conditions:
+            op:
+              required: true
         annotations:
           jsonschema_form_subset:
             value: root_ops
