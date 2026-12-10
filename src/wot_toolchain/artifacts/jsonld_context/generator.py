@@ -18,11 +18,14 @@ from .options import JsonLdContextOptions
 from .scopes import TermScopes
 from .terms import CONTAINERS, LANGUAGE_MAP, Definition, Term, strings
 
-_STRING = "xsd:string"
 # Values of these datatypes are left as JSON-LD reads them: a language tag stays possible on text, and
 # a JSON number with a fraction would get the lexical form of a double, which is not a valid decimal.
 _TEXT_DATATYPES = frozenset({str(RDF.PlainLiteral), str(RDF.langString)})
-_UNCOERCED_DATATYPES = _TEXT_DATATYPES | {str(XSD.decimal)}
+# JSON states these datatypes itself; a coercion would relabel a value of any other JSON type as one of them.
+_JSON_DATATYPES = frozenset({str(XSD.string), str(XSD.boolean)})
+# Text may carry a language tag; a boolean is no string, so a default language has nothing to tag.
+_LANGUAGE_FREE_DATATYPES = _TEXT_DATATYPES | {str(XSD.boolean)}
+_UNCOERCED_DATATYPES = _TEXT_DATATYPES | _JSON_DATATYPES | {str(XSD.decimal)}
 
 
 @dataclass
@@ -162,23 +165,32 @@ class WotContextGenerator(ContextGenerator):
         definition: Definition | None = self.context_body.pop(underscore(aliased_slot_name), None)
         if isinstance(definition, dict):
             self._coerce_values(definition, slot)
+            self._keep_json_datatype(definition)
             self._contain_values(definition, slot)
             self._limit_default_language(definition, slot)
         return definition
 
+    def _keep_json_datatype(self, definition: dict[str, object]) -> None:
+        """Drop the coercion to a datatype that JSON states itself, so a value keeps the datatype it is written in."""
+        coercion = definition.get("@type")
+        if not isinstance(coercion, str) or coercion.startswith("@"):
+            return
+        if str(self.namespaces.uri_for(coercion)) in _JSON_DATATYPES:
+            del definition["@type"]
+
     def _limit_default_language(self, definition: dict[str, object], slot: SlotDefinition) -> None:
-        """Keep the default language of an instance away from the values of ``slot`` unless they are text."""
-        if "@type" in definition or definition.get("@container") == LANGUAGE_MAP or self._is_text(slot):
+        """Keep the default language of an instance away from the strings of ``slot`` unless they are text."""
+        datatype = self._datatype(slot)
+        if "@type" in definition or definition.get("@container") == LANGUAGE_MAP or datatype in _LANGUAGE_FREE_DATATYPES:
             return
         # JSON-LD gives the default language to every string of a term that states no coercion and no language.
         definition["@language"] = None
 
-    def _is_text(self, slot: SlotDefinition) -> bool:
-        """Return whether the values of ``slot`` are text that may carry a language tag."""
+    def _datatype(self, slot: SlotDefinition) -> str | None:
+        """Return the datatype of the values of ``slot``, none when its range is not a type."""
         if slot.range not in self.schema.types:
-            return False
-        datatype = self.type_schemaview().induced_type(slot.range).uri
-        return str(self.namespaces.uri_for(datatype)) in _TEXT_DATATYPES
+            return None
+        return str(self.namespaces.uri_for(self.type_schemaview().induced_type(slot.range).uri))
 
     def _annotation(self, slot: SlotDefinition, key: str) -> str | None:
         """Return the annotation ``key`` of ``slot``; a slot that refines another one keeps what it does not restate."""
@@ -195,10 +207,10 @@ class WotContextGenerator(ContextGenerator):
         """Set the coercion of ``definition`` where it depends on the slot and not only on its type."""
         if slot.range in self.schema.enums:
             aliases = value_aliases(self.schema.enums[slot.range])
-            definition["@type"] = "@vocab" if aliases else _STRING
+            definition.pop("@type", None)
             definition.pop("@context", None)
             if aliases:
-                definition["@context"] = aliases
+                definition["@type"], definition["@context"] = "@vocab", aliases
         elif aliases := self._alternative_aliases(slot):
             # A vocabulary open to other terms: the listed values keep their aliases, any other is a term too.
             definition.pop("@type", None)
@@ -257,6 +269,6 @@ class WotContextGenerator(ContextGenerator):
         self._build_element_id(definition, declared_uri)
         coercion = self._type_coercion(slot.range) if slot.range in self.schema.types else None
         if coercion:
-            # Without a datatype, a key would get the default language of the instance.
             definition["@type"] = coercion
+        self._limit_default_language(definition, slot)
         return definition

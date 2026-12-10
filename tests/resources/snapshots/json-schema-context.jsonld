@@ -32,11 +32,11 @@
     },
     "contentEncoding": {
       "@id": "contentEncoding",
-      "@type": "xsd:string"
+      "@language": null
     },
     "contentMediaType": {
       "@id": "contentMediaType",
-      "@type": "xsd:string"
+      "@language": null
     },
     "default": {
       "@id": "default",
@@ -56,7 +56,7 @@
     },
     "format": {
       "@id": "format",
-      "@type": "xsd:string"
+      "@language": null
     },
     "id": "@id",
     "items": {
@@ -64,11 +64,11 @@
       "@context": {
         "format": {
           "@id": "format",
-          "@type": "xsd:string"
+          "@language": null
         },
         "name": {
           "@id": "td:name",
-          "@type": "xsd:string"
+          "@language": null
         },
         "oneOf": {
           "@container": "@list",
@@ -132,11 +132,11 @@
       "@context": {
         "format": {
           "@id": "format",
-          "@type": "xsd:string"
+          "@language": null
         },
         "name": {
           "@id": "td:name",
-          "@type": "xsd:string"
+          "@language": null
         },
         "oneOf": {
           "@container": "@list",
@@ -168,18 +168,18 @@
     },
     "pattern": {
       "@id": "pattern",
-      "@type": "xsd:string"
+      "@language": null
     },
     "properties": {
       "@container": "@index",
       "@context": {
         "format": {
           "@id": "format",
-          "@type": "xsd:string"
+          "@language": null
         },
         "name": {
           "@id": "td:name",
-          "@type": "xsd:string"
+          "@language": null
         },
         "oneOf": {
           "@container": "@list",
@@ -212,16 +212,15 @@
     },
     "propertyName": {
       "@id": "propertyName",
-      "@type": "xsd:string"
+      "@language": null
     },
     "readOnly": {
-      "@id": "readOnly",
-      "@type": "xsd:boolean"
+      "@id": "readOnly"
     },
     "required": {
       "@container": "@list",
       "@id": "required",
-      "@type": "xsd:string"
+      "@language": null
     },
     "td": "https://www.w3.org/2019/wot/td#",
     "type": {
@@ -238,8 +237,7 @@
       "@type": "@vocab"
     },
     "writeOnly": {
-      "@id": "writeOnly",
-      "@type": "xsd:boolean"
+      "@id": "writeOnly"
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }
