@@ -88,7 +88,14 @@ slots:
     description: Identification of the security mechanism being configured.
     required: true
     slot_uri: wotsec:scheme
-    range: SecuritySchemeList
+    implements:
+      - owl:ObjectProperty
+    any_of:
+      - range: SecuritySchemeList
+      # A scheme of a TD Context Extension, written as a prefixed term. Known limits: nothing checks that the
+      # @context defines the prefix, and an extension term without a prefix is refused by the JSON Schema.
+      - range: string
+        pattern: ".+:.*"
   alg:
     description: Encoding, encryption, or digest algorithm (e.g., ES256, ES512-256).
     slot_uri: wotsec:alg
@@ -232,11 +239,13 @@ classes:
         range: string
         exactly_one_of:
           - range: string
+            pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
           - range: string
             multivalued: true
             minimum_cardinality: 1
+            pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
   NoSecurityScheme:
@@ -251,9 +260,10 @@ classes:
       allowed: true
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - nosec
+        any_of:
+          - range: string
+            equals_string_in:
+              - nosec
   AutoSecurityScheme:
     description: >-
       An automatic authentication security configuration identified by the term auto. This scheme indicates that the security
@@ -271,9 +281,10 @@ classes:
       allowed: true
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - auto
+        any_of:
+          - range: string
+            equals_string_in:
+              - auto
   ComboSecurityScheme:
     description: >-
       A combination of other security schemes. Exactly one of either oneOf or allOf vocabulary terms MUST be included.
@@ -293,9 +304,10 @@ classes:
       - security_allOf
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - combo
+        any_of:
+          - range: string
+            equals_string_in:
+              - combo
   BasicSecurityScheme:
     description: >-
       Basic Authentication security configuration using an unencrypted username and password.
@@ -311,9 +323,10 @@ classes:
       - in
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - basic
+        any_of:
+          - range: string
+            equals_string_in:
+              - basic
       in:
         none_of:
           - equals_string: uri
@@ -346,9 +359,10 @@ classes:
       - qop
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - digest
+        any_of:
+          - range: string
+            equals_string_in:
+              - digest
       in:
         none_of:
           - equals_string: uri
@@ -390,9 +404,10 @@ classes:
       - "@name"
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - apikey
+        any_of:
+          - range: string
+            equals_string_in:
+              - apikey
     attributes:
       apikeyIn:
         alias: in
@@ -439,9 +454,10 @@ classes:
           spec_default: true
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - bearer
+        any_of:
+          - range: string
+            equals_string_in:
+              - bearer
       in:
         none_of:
           - equals_string: uri
@@ -476,9 +492,10 @@ classes:
       - identity
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - psk
+        any_of:
+          - range: string
+            equals_string_in:
+              - psk
   OAuth2SecurityScheme:
     description: >-
       OAuth 2.0 authentication security configuration for systems conformant with RFC6749 and RFC8252.
@@ -498,9 +515,10 @@ classes:
       - flow
     slot_usage:
       scheme:
-        range: string
-        equals_string_in:
-          - oauth2
+        any_of:
+          - range: string
+            equals_string_in:
+              - oauth2
       scopes:
         exactly_one_of:
           - range: string

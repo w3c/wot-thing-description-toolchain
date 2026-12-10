@@ -80,7 +80,7 @@ The hooks of `WotJsonSchemaGenerator` (`src/wot_toolchain/artifacts/jsonschema/g
 ### 15. "Not empty when present" becomes "mandatory" in SHACL
 **Symptom:** `enum` is optional but must not be empty when present. Slot-level `minimum_cardinality: 1` emits the right `minItems: 1` in JSON Schema, but LinkML also emits `sh:minCount 1` (SHACL), which makes the slot mandatory. The OWL ontologies carry no cardinality restrictions. An empty array has no triples in RDF, so the bound can not be violated there.
 **Artifact:** `shapes.shacl.ttl`
-**Workaround:** `pipeline.py` → `_for_rdf()` gives the SHACL generator a schema copy without `minimum_cardinality: 1` on slots that are not required. The spec table reads "mandatory" from `required` only (`specgen/tables.py`).
+**Workaround:** `artifacts/shacl/rdf_view.py` → `rdf_view()` gives the SHACL generator a schema copy without `minimum_cardinality: 1` on slots that are not required. The spec table reads "mandatory" from `required` only (`specgen/tables.py`).
 **LinkML issue:** unknown
 
 ### 16. Keywords next to an inlined enum `$ref` were dropped

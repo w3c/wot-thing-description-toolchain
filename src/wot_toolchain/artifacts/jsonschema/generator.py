@@ -17,6 +17,7 @@ from linkml_runtime.utils.schemaview import SchemaView
 from .annotations import ENUM_SUBSET_PARTITION
 from .options import JsonSchemaOptions
 from .refs import resolve_refs
+from ...errors import GenerationError
 from ...schema_utils import annotation_tag_value
 
 PREFIX_MEMBERS = "jsonschema_prefix_members"
@@ -178,22 +179,47 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
         array: dict[str, Any] = next((branch for branch in branches if branch.get("type") == "array"), {})
         return {key: value for key, value in array.items() if key not in ("type", "items")}
 
-    @staticmethod
-    def _unknown_branch(cls: ClassResult, discriminator: str) -> JsonSchema:
-        """Return the dispatch class itself, for a discriminator value with a prefix."""
-        # A prefixed value, so that the catch-all does not overlap the known subclasses.
-        unknown = JsonSchema(cls.schema_)
-        unknown["description"] = f"Additional {cls.source.name} not covered by known subclasses"
-        unknown["properties"] = unknown.get("properties", {}) | {discriminator: {"type": "string", "pattern": ".+:.*"}}
+    @classmethod
+    def _unknown_branch(cls, dispatch: ClassResult, discriminator: str) -> JsonSchema:
+        """Return the dispatch class itself, for a discriminator value that no known subclass claims."""
+        unknown = JsonSchema(dispatch.schema_)
+        properties = unknown.get("properties", {})
+        unknown["description"] = f"Additional {dispatch.source.name} not covered by known subclasses"
+        unknown["properties"] = properties | {discriminator: cls._unlisted_value(dispatch, discriminator)}
         unknown["required"] = [name for name in unknown.get("required", []) if name != discriminator] + [discriminator]
         return unknown
+
+    @staticmethod
+    def _unlisted_value(dispatch: ClassResult, discriminator: str) -> dict[str, Any]:
+        """Return the alternative of the discriminator that lists no values: the listed ones name the subclasses."""
+        alternatives = dispatch.schema_.get("properties", {}).get(discriminator, {}).get("anyOf", [])
+        unlisted = [alternative for alternative in alternatives if "enum" not in alternative]
+        if len(unlisted) != 1:
+            raise GenerationError(
+                f"class {dispatch.source.name!r} dispatches on {discriminator!r} and includes unknown values, so "
+                f"{discriminator!r} must state exactly one alternative without listed values; found {len(unlisted)}."
+            )
+        return unlisted[0]
 
     def before_generate_class_slots(
         self, slot: Iterable[SlotDefinition], cls: ClassDefinition, sv: SchemaView
     ) -> Iterable[SlotDefinition]:
         """Leave out identifier slots: they are map keys, not JSON members."""
-        members = [candidate for candidate in slot if not candidate.identifier]
+        members = [self._without_decided_alternatives(candidate) for candidate in slot if not candidate.identifier]
         return members + self._flattened_subclass_members(cls, members, sv)
+
+    @staticmethod
+    def _without_decided_alternatives(slot: SlotDefinition) -> SlotDefinition:
+        """Return ``slot`` stating its only alternative itself: one alternative is no choice."""
+        if len(slot.any_of) != 1:
+            return slot
+        decided = copy.deepcopy(slot)
+        (only,) = decided.any_of
+        decided.any_of = []
+        for name, value in vars(only).items():
+            if value:
+                setattr(decided, name, value)
+        return decided
 
     def before_generate_classes(self, cls: Iterable[ClassDefinition], sv: SchemaView) -> Iterable[ClassDefinition]:
         """Leave out the direct subclasses of a flattened class: that class states their members."""

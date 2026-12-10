@@ -98,11 +98,13 @@ slots:
     range: string
     exactly_one_of:
       - range: string
+        pattern: '^\S+$'
         none_of:
           - equals_string: "tm:ThingModel"
       - range: string
         multivalued: true
         minimum_cardinality: 1
+        pattern: '^\S+$'
         none_of:
           - equals_string: "tm:ThingModel"
   id:
@@ -410,11 +412,13 @@ classes:
         range: string
         exactly_one_of:
           - range: string
+            pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
           - range: string
             multivalued: true
             minimum_cardinality: 1
+            pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
       security:
@@ -503,11 +507,13 @@ classes:
         range: string
         exactly_one_of:
           - range: string
+            pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
           - range: string
             multivalued: true
             minimum_cardinality: 1
+            pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
       forms:
