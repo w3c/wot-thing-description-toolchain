@@ -76,6 +76,19 @@ def is_map_key(schema: SchemaDefinition, identifier: SlotDefinition) -> bool:
     )
 
 
+def holds_array(schema: SchemaDefinition, slot: SlotDefinition) -> bool:
+    """Return whether ``slot`` holds a JSON array: on its own, as one of its alternatives, or as a class refines it."""
+    name = slot.usage_slot_name or slot.name
+    stated = [slot, *filter(None, [schema.slots.get(name)])]
+    for cls in schema.classes.values():
+        stated.extend(filter(None, [cls.slot_usage.get(name), cls.attributes.get(name)]))
+    return any(
+        expression.multivalued
+        for statement in stated
+        for expression in (statement, *statement.any_of, *statement.exactly_one_of)
+    )
+
+
 def value_aliases(enum: EnumDefinition) -> dict[str, str]:
     """Return the term per value of ``enum`` that names its ``meaning``, or nothing unless every value has one."""
     values = enum.permissible_values.values()

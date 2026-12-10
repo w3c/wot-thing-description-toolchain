@@ -47,7 +47,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -85,7 +85,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -123,7 +123,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -170,7 +170,7 @@
       "@type": "@id"
     },
     "forms": {
-      "@container": "@set",
+      "@container": "@list",
       "@id": "hasForm",
       "@type": "@id"
     },
@@ -191,7 +191,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -224,7 +224,7 @@
     },
     "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
     "links": {
-      "@container": "@set",
+      "@container": "@list",
       "@context": {
         "type": {
           "@id": "hctl:hintsAtMediaType",
@@ -257,7 +257,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -285,6 +285,7 @@
       "@type": "@id"
     },
     "profile": {
+      "@container": "@list",
       "@id": "followsProfile",
       "@type": "xsd:anyURI"
     },
@@ -300,7 +301,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -356,7 +357,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -384,6 +385,7 @@
       "@type": "@id"
     },
     "security": {
+      "@container": "@list",
       "@id": "hasSecurityConfiguration",
       "@type": "@id"
     },
@@ -403,7 +405,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "wotsec:oneOf",
           "@type": "xsd:string"
         }
@@ -422,7 +424,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
@@ -478,7 +480,7 @@
           "@type": "xsd:string"
         },
         "oneOf": {
-          "@container": "@set",
+          "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
