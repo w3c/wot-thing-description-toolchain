@@ -34,7 +34,7 @@
     "toggle": {
       "input": {
         "type": "boolean",
-        "@type": "Thing"
+        "@type": "schema:Thing"
       },
       "forms": [
         {
