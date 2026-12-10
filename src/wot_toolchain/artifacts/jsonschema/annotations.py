@@ -7,6 +7,8 @@ from linkml_runtime.utils.schemaview import SchemaView
 from ...schema_utils import annotation_tag_value
 
 ENUM_SUBSET_PARTITION = "jsonschema_enum_subset_partition"
+FORM_SUBSET = "jsonschema_form_subset"
+FLATTEN_SUBCLASSES = "jsonschema_flatten_subclasses"
 
 
 @dataclass
