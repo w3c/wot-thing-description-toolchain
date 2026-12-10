@@ -42,7 +42,6 @@ classes:
     slot_usage:
       forms:
         range: RootForm
-        minimum_cardinality: 1
       schemaDefinitions:
         minimum_cardinality: 1
       atContext:

@@ -11,7 +11,7 @@
     "nosec_sc": {
       "scheme": "nosec",
       "@type": [
-        "Thing",
+        "schema:Thing",
         "saref:TemperatureSensor"
       ]
     }
