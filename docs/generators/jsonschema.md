@@ -15,10 +15,10 @@ generators:
 
 ## Settings
 
-| Setting | Required | What it does |
-|---|---|---|
-| `top_class` | yes | The class the whole document is an instance of. Its members become the top-level `properties`. |
-| `schema` | no | A different LinkML schema to generate from, instead of `root_schema`. See [Validation profile](#validation-profile). |
+| Setting | Required | Default | What it does |
+|---|---|---|---|
+| `top_class` | yes | | The class the whole document is an instance of. Its members become the top-level `properties`. |
+| `schema` | no | `root_schema` | A different LinkML schema to generate from. See [Validation profile](#validation-profile). |
 
 ## Output
 
@@ -32,9 +32,11 @@ The schema is built from the root schema with all its imports merged. Compared t
 |---|---|---|
 | Undeclared members | allowed (`additionalProperties` is not set to `false`) | rejected |
 | `null` for optional members | rejected | allowed |
-| `identifier` slots | map keys, not members | members |
+| `identifier` slots | never members: map keys where the class is inlined as a map | members |
 | Enums | values written in place at each use | separate `$defs` |
 | Unused helper definitions | removed | kept |
+| `description` and `title` of each `$defs` entry | removed | kept |
+| `metamodel_version` | removed | kept |
 | `title` | the schema's `title`, else its `name` | the schema's `name` |
 
 The tool also works around a few LinkML gaps, such as `list_elements_unique` and exclusive minimums.
@@ -52,6 +54,12 @@ Some JSON shapes can't be written in plain LinkML. These `annotations` ask the g
 | `jsonschema_form_subset` | a slot (`slot_usage`) | the items of the slot limited to one of those variants |
 | `jsonschema_prefix_members` | a slot | fixed first items of an array, e.g. a required first `@context` entry |
 
+### Flatten subclasses
+
+With `jsonschema_flatten_subclasses: true`, the class gets the members of all its direct subclasses as optional
+members, and the subclasses get no `$defs` entry of their own. A class that has the flattened class as a mixin
+gets the same members.
+
 ### Dispatch on a discriminator
 
 `SecurityScheme` in the TD has one subclass per `scheme` value:
@@ -64,6 +72,10 @@ SecurityScheme:
         discriminator: scheme   # the slot whose value picks the subclass
         include_unknown: true   # also accept values with a prefix, like "ace:ACESecurityScheme"
 ```
+
+The class's JSON Schema becomes a `oneOf` with one `$ref` per direct subclass, in name order. With
+`include_unknown: true`, one more branch accepts the class's own members with a discriminator value that contains
+a `:`.
 
 ### Variants by enum subset
 
@@ -109,6 +121,14 @@ generators:
 The TD profile adds a `JsonThing` class (`is_a: Thing`) that narrows the `@context` array.
 The other generators still read `root_schema`.
 
+## Errors
+
+| Condition | What happens |
+|---|---|
+| `jsonschema:` with no settings, or no `top_class` | The run stops before any generator runs (exit code 3). |
+| The `schema` file doesn't exist | The run stops before any generator runs (exit code 3). |
+| The schema can't be turned into a JSON Schema | The run stops with `jsonschema generation failed: …` (exit code 5). |
+
 ## Example
 
 The schema from [Writing a schema](../writing-a-schema.md) with `top_class: Lamp` gives:
@@ -143,9 +163,10 @@ The schema from [Writing a schema](../writing-a-schema.md) with `top_class: Lamp
       "type": "object"
     }
   },
-  "title": "lamp",
+  "title": "example",
   "type": "object"
 }
 ```
 
 `Lamp` is the top level, so it has no entry in `$defs`. `name` is the map key of `modes`, so `Mode` has no `name` member.
+The schema has no `title`, so the JSON Schema's `title` is the schema's `name`, `example`.

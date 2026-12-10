@@ -29,23 +29,29 @@ Use it when you need the whole schema as one file:
 
 Imports, including `linkml:types`, are copied in, so the file has no `imports`.
 
+## Errors
+
+| Condition | What happens |
+|---|---|
+| The schema can't be serialized | The run stops with `linkml generation failed: …` (exit code 5). |
+
 ## Example
 
 The schema from [Writing a schema](../writing-a-schema.md) gives a file of about 300 lines; most of it is the
 built-in types from `linkml:types`. It starts with:
 
 ```yaml
-name: lamp
+name: example
 id: https://example.org/lamp
 prefixes:
   linkml:
     prefix_prefix: linkml
     prefix_reference: https://w3id.org/linkml/
-  lamp:
-    prefix_prefix: lamp
+  eg:
+    prefix_prefix: eg
     prefix_reference: https://example.org/lamp#
   ...
-default_prefix: lamp
+default_prefix: eg
 default_range: string
 types:
   string:

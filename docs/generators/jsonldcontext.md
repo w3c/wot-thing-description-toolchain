@@ -33,6 +33,12 @@ One context for the root schema and all its imports:
     such as maps keyed by name or by language.
     See [LinkML gaps](../contributing/linkml-gaps.md#json-ld-context) for what is missing.
 
+## Errors
+
+| Condition | What happens |
+|---|---|
+| The schema can't be turned into a context | The run stops with `jsonldcontext generation failed: …` (exit code 5). |
+
 ## Example
 
 The schema from [Writing a schema](../writing-a-schema.md) gives:
@@ -41,7 +47,7 @@ The schema from [Writing a schema](../writing-a-schema.md) gives:
 {
    "@context": {
       "xsd": "http://www.w3.org/2001/XMLSchema#",
-      "lamp": "https://example.org/lamp#",
+      "eg": "https://example.org/lamp#",
       "linkml": "https://w3id.org/linkml/",
       "schema": "http://schema.org/",
       "shex": "http://www.w3.org/ns/shex#",

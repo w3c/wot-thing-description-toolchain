@@ -11,7 +11,7 @@ id: https://example.org/lamp
 name: example
 prefixes:
   linkml: https://w3id.org/linkml/
-  lamp: https://example.org/lamp#
+  eg: https://example.org/lamp#
 default_prefix: eg            # use this as `prefix` in wot-toolchain.yaml
 default_range: string
 imports:

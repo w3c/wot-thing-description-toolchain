@@ -26,7 +26,7 @@ One file with a shape for each class of the root schema and its imports:
 
 | Schema | Shape |
 |---|---|
-| class `Lamp` | node shape `LampShape` with `sh:targetClass` the class IRI |
+| class `Lamp` | node shape `LampShape` (the class IRI plus `Shape`) with `sh:targetClass` the class IRI |
 | slot with `slot_uri` | `sh:property` with that IRI as `sh:path` |
 | `required: true` | `sh:minCount 1` |
 | not `multivalued` | `sh:maxCount 1` |
@@ -34,7 +34,8 @@ One file with a shape for each class of the root schema and its imports:
 | range a class | `sh:class` |
 | range an enum with `meaning`s | `sh:in` with the meanings |
 
-Every shape is **closed**: a node may only have the properties its shape lists (and `rdf:type`).
+Shapes are **closed**: a node may only have the properties its shape lists (and `rdf:type`).
+The shapes of `abstract` and `mixin` classes are the exception: they are open (`sh:closed false`).
 
 Compared to plain LinkML (`gen-shacl`), the tool:
 
@@ -44,29 +45,35 @@ Compared to plain LinkML (`gen-shacl`), the tool:
 
 See [LinkML gaps](../contributing/linkml-gaps.md#shacl) for details.
 
+## Errors
+
+| Condition | What happens |
+|---|---|
+| The schema can't be turned into SHACL | The run stops with `shacl generation failed: …` (exit code 5). |
+
 ## Example
 
 The schema from [Writing a schema](../writing-a-schema.md) gives (prefixes left out):
 
 ```turtle
-lamp:LampShape a sh:NodeShape ;
+eg:LampShape a sh:NodeShape ;
     rdfs:comment "A lamp that can be dimmed." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class lamp:Mode ;
+    sh:property [ sh:class eg:Mode ;
             sh:description "Light modes, keyed by name." ;
             sh:nodeKind sh:IRI ;
             sh:order 1 ;
-            sh:path lamp:hasMode ],
+            sh:path eg:hasMode ],
         [ sh:datatype xsd:integer ;
             sh:description "Brightness in percent." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
-            sh:path lamp:hasBrightnessLevel ] ;
-    sh:targetClass lamp:Lamp .
+            sh:path eg:hasBrightnessLevel ] ;
+    sh:targetClass eg:Lamp .
 
-lamp:ModeShape a sh:NodeShape ;
+eg:ModeShape a sh:NodeShape ;
     rdfs:comment "A named light mode." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -74,11 +81,11 @@ lamp:ModeShape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
-            sh:path lamp:name ],
+            sh:path eg:name ],
         [ sh:description "Color of the light." ;
-            sh:in ( lamp:Warm ) ;
+            sh:in ( eg:Warm ) ;
             sh:maxCount 1 ;
             sh:order 1 ;
-            sh:path lamp:hasColor ] ;
-    sh:targetClass lamp:Mode .
+            sh:path eg:hasColor ] ;
+    sh:targetClass eg:Mode .
 ```
