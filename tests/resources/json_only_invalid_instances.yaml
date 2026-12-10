@@ -1,0 +1,589 @@
+# Invalid samples whose error exists only in the JSON spelling: SHACL does not apply to them.
+# Each entry lists the repairs that turn the sample into a valid document with the same RDF graph;
+# tests/conformance/test_shacl_instances.py proves it. `at` is a JSON Pointer, `to` the new value, no `to` removes the key.
+documents:
+  tests/resources/td/1-simple-default/invalid/context-map-number-value-td-invalid.jsonld:
+  - at: /@context/1/ex
+    to: '5'
+  tests/resources/td/1-simple-default/invalid/root-base-number-td-invalid.jsonld:
+  - at: /base
+    to: '5'
+  tests/resources/td/1-simple-default/invalid/root-forms-object-td-invalid.jsonld:
+  - at: /forms
+    to:
+    - href: https://example.com/all
+      op: readallproperties
+  tests/resources/td/1-simple-default/invalid/root-id-number-td-invalid.jsonld:
+  - at: /id
+  tests/resources/td/1-simple-default/invalid/root-links-object-td-invalid.jsonld:
+  - at: /links
+    to:
+    - href: https://example.com/target
+  tests/resources/td/1-simple-default/invalid/root-support-number-td-invalid.jsonld:
+  - at: /support
+    to: '5'
+  tests/resources/td/10-response-and-additional-response/invalid/additional-response-not-object-td-invalid.jsonld:
+  - at: /actions/toggle/forms/0/additionalResponses/0
+    to:
+      '@id': application/json
+  tests/resources/td/10-response-and-additional-response/invalid/additional-responses-object-td-invalid.jsonld:
+  - at: /actions/toggle/forms/0/additionalResponses
+    to:
+    - contentType: application/json
+  tests/resources/td/10-response-and-additional-response/invalid/response-array-td-invalid.jsonld:
+  - at: /actions/toggle/forms/0/response
+    to:
+      contentType: image/jpeg
+  tests/resources/td/10-response-and-additional-response/invalid/response-not-object-td-invalid.jsonld:
+  - at: /actions/toggle/forms/0/response
+    to:
+      '@id': image/jpeg
+  tests/resources/td/16-type-declaration/invalid/action-attype-empty-array-td-invalid.jsonld:
+  - at: /actions/toggle/@type
+    to: []
+  - at: /actions/toggle/@type
+    to: []
+  - at: /actions/toggle/@type
+    to: []
+  - at: /actions/toggle/@type
+  tests/resources/td/16-type-declaration/invalid/action-attype-empty-string-td-invalid.jsonld:
+  - at: /actions/toggle/@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/action-attype-null-td-invalid.jsonld:
+  - at: /actions/toggle/@type
+  tests/resources/td/16-type-declaration/invalid/action-attype-object-td-invalid.jsonld:
+  - at: /actions/toggle/@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/action-attype-space-td-invalid.jsonld:
+  - at: /actions/toggle/@type
+    to:
+    - my lamp
+  - at: /actions/toggle/@type/0
+    to:
+    - my lamp
+  - at: /actions/toggle/@type/0
+    to: my lamp
+  - at: /actions/toggle/@type
+  tests/resources/td/16-type-declaration/invalid/action-attype-whitespace-only-td-invalid.jsonld:
+  - at: /actions/toggle/@type
+    to:
+    - ' '
+  - at: /actions/toggle/@type/0
+    to:
+    - ' '
+  - at: /actions/toggle/@type/0
+    to: ' '
+  - at: /actions/toggle/@type
+  tests/resources/td/16-type-declaration/invalid/action-input-attype-empty-array-td-invalid.jsonld:
+  - at: /actions/toggle/input/@type
+    to: []
+  - at: /actions/toggle/input/@type
+    to: []
+  - at: /actions/toggle/input/@type
+    to: []
+  - at: /actions/toggle/input/@type
+  tests/resources/td/16-type-declaration/invalid/action-input-attype-empty-string-td-invalid.jsonld:
+  - at: /actions/toggle/input/@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/action-input-attype-null-td-invalid.jsonld:
+  - at: /actions/toggle/input/@type
+  tests/resources/td/16-type-declaration/invalid/action-input-attype-object-td-invalid.jsonld:
+  - at: /actions/toggle/input/@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/action-input-attype-space-td-invalid.jsonld:
+  - at: /actions/toggle/input/@type
+    to:
+    - my lamp
+  - at: /actions/toggle/input/@type/0
+    to:
+    - my lamp
+  - at: /actions/toggle/input/@type/0
+    to: my lamp
+  - at: /actions/toggle/input/@type
+  tests/resources/td/16-type-declaration/invalid/action-input-attype-whitespace-only-td-invalid.jsonld:
+  - at: /actions/toggle/input/@type
+    to:
+    - ' '
+  - at: /actions/toggle/input/@type/0
+    to:
+    - ' '
+  - at: /actions/toggle/input/@type/0
+    to: ' '
+  - at: /actions/toggle/input/@type
+  tests/resources/td/16-type-declaration/invalid/event-attype-empty-array-td-invalid.jsonld:
+  - at: /events/overheat/@type
+    to: []
+  - at: /events/overheat/@type
+    to: []
+  - at: /events/overheat/@type
+    to: []
+  - at: /events/overheat/@type
+  tests/resources/td/16-type-declaration/invalid/event-attype-empty-string-td-invalid.jsonld:
+  - at: /events/overheat/@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/event-attype-null-td-invalid.jsonld:
+  - at: /events/overheat/@type
+  tests/resources/td/16-type-declaration/invalid/event-attype-object-td-invalid.jsonld:
+  - at: /events/overheat/@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/event-attype-space-td-invalid.jsonld:
+  - at: /events/overheat/@type
+    to:
+    - my lamp
+  - at: /events/overheat/@type/0
+    to:
+    - my lamp
+  - at: /events/overheat/@type/0
+    to: my lamp
+  - at: /events/overheat/@type
+  tests/resources/td/16-type-declaration/invalid/event-attype-whitespace-only-td-invalid.jsonld:
+  - at: /events/overheat/@type
+    to:
+    - ' '
+  - at: /events/overheat/@type/0
+    to:
+    - ' '
+  - at: /events/overheat/@type/0
+    to: ' '
+  - at: /events/overheat/@type
+  tests/resources/td/16-type-declaration/invalid/nested-dataschema-attype-empty-array-td-invalid.jsonld:
+  - at: /properties/temp/properties/value/@type
+    to: []
+  - at: /properties/temp/properties/value/@type
+    to: []
+  - at: /properties/temp/properties/value/@type
+    to: []
+  - at: /properties/temp/properties/value/@type
+  tests/resources/td/16-type-declaration/invalid/nested-dataschema-attype-empty-string-td-invalid.jsonld:
+  - at: /properties/temp/properties/value/@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/nested-dataschema-attype-null-td-invalid.jsonld:
+  - at: /properties/temp/properties/value/@type
+  tests/resources/td/16-type-declaration/invalid/nested-dataschema-attype-object-td-invalid.jsonld:
+  - at: /properties/temp/properties/value/@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/nested-dataschema-attype-space-td-invalid.jsonld:
+  - at: /properties/temp/properties/value/@type
+    to:
+    - my lamp
+  - at: /properties/temp/properties/value/@type/0
+    to:
+    - my lamp
+  - at: /properties/temp/properties/value/@type/0
+    to: my lamp
+  - at: /properties/temp/properties/value/@type
+  tests/resources/td/16-type-declaration/invalid/nested-dataschema-attype-whitespace-only-td-invalid.jsonld:
+  - at: /properties/temp/properties/value/@type
+    to:
+    - ' '
+  - at: /properties/temp/properties/value/@type/0
+    to:
+    - ' '
+  - at: /properties/temp/properties/value/@type/0
+    to: ' '
+  - at: /properties/temp/properties/value/@type
+  tests/resources/td/16-type-declaration/invalid/property-attype-empty-array-td-invalid.jsonld:
+  - at: /properties/temp/@type
+    to: []
+  - at: /properties/temp/@type
+    to: []
+  - at: /properties/temp/@type
+    to: []
+  - at: /properties/temp/@type
+  tests/resources/td/16-type-declaration/invalid/property-attype-empty-string-td-invalid.jsonld:
+  - at: /properties/temp/@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/property-attype-null-td-invalid.jsonld:
+  - at: /properties/temp/@type
+  tests/resources/td/16-type-declaration/invalid/property-attype-object-td-invalid.jsonld:
+  - at: /properties/temp/@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/property-attype-space-td-invalid.jsonld:
+  - at: /properties/temp/@type
+    to:
+    - my lamp
+  - at: /properties/temp/@type/0
+    to:
+    - my lamp
+  - at: /properties/temp/@type/0
+    to: my lamp
+  - at: /properties/temp/@type
+  tests/resources/td/16-type-declaration/invalid/property-attype-whitespace-only-td-invalid.jsonld:
+  - at: /properties/temp/@type
+    to:
+    - ' '
+  - at: /properties/temp/@type/0
+    to:
+    - ' '
+  - at: /properties/temp/@type/0
+    to: ' '
+  - at: /properties/temp/@type
+  tests/resources/td/16-type-declaration/invalid/root-attype-array-nested-td-invalid.jsonld:
+  - at: /@type/0
+    to: Thing
+  tests/resources/td/16-type-declaration/invalid/root-attype-empty-array-td-invalid.jsonld:
+  - at: /@type
+    to: []
+  - at: /@type
+    to: []
+  - at: /@type
+    to: []
+  - at: /@type
+  tests/resources/td/16-type-declaration/invalid/root-attype-empty-string-td-invalid.jsonld:
+  - at: /@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/root-attype-null-td-invalid.jsonld:
+  - at: /@type
+  tests/resources/td/16-type-declaration/invalid/root-attype-object-td-invalid.jsonld:
+  - at: /@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/root-attype-space-in-array-td-invalid.jsonld:
+  - at: /@type/1
+    to:
+    - my lamp
+  - at: /@type/1
+    to: my lamp
+  - at: /@type/1
+    to:
+    - my lamp
+  - at: /@type/1
+  tests/resources/td/16-type-declaration/invalid/root-attype-space-td-invalid.jsonld:
+  - at: /@type
+    to:
+    - my lamp
+  - at: /@type/0
+    to:
+    - my lamp
+  - at: /@type/0
+    to: my lamp
+  - at: /@type
+  tests/resources/td/16-type-declaration/invalid/root-attype-whitespace-only-td-invalid.jsonld:
+  - at: /@type
+    to:
+    - ' '
+  - at: /@type/0
+    to:
+    - ' '
+  - at: /@type/0
+    to: ' '
+  - at: /@type
+  tests/resources/td/16-type-declaration/invalid/security-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/nosec_sc/@type
+    to: []
+  - at: /securityDefinitions/nosec_sc/@type
+    to: []
+  - at: /securityDefinitions/nosec_sc/@type
+    to: []
+  - at: /securityDefinitions/nosec_sc/@type
+  tests/resources/td/16-type-declaration/invalid/security-scheme-attype-empty-string-td-invalid.jsonld:
+  - at: /securityDefinitions/nosec_sc/@type
+    to: https://www.w3.org/2019/wot/td#
+  tests/resources/td/16-type-declaration/invalid/security-scheme-attype-null-td-invalid.jsonld:
+  - at: /securityDefinitions/nosec_sc/@type
+  tests/resources/td/16-type-declaration/invalid/security-scheme-attype-object-td-invalid.jsonld:
+  - at: /securityDefinitions/nosec_sc/@type
+    to: saref:Sensor
+  tests/resources/td/16-type-declaration/invalid/security-scheme-attype-space-td-invalid.jsonld:
+  - at: /securityDefinitions/nosec_sc/@type
+    to:
+    - my lamp
+  - at: /securityDefinitions/nosec_sc/@type/0
+    to:
+    - my lamp
+  - at: /securityDefinitions/nosec_sc/@type/0
+    to: my lamp
+  - at: /securityDefinitions/nosec_sc/@type
+  tests/resources/td/16-type-declaration/invalid/security-scheme-attype-whitespace-only-td-invalid.jsonld:
+  - at: /securityDefinitions/nosec_sc/@type
+    to:
+    - ' '
+  - at: /securityDefinitions/nosec_sc/@type/0
+    to:
+    - ' '
+  - at: /securityDefinitions/nosec_sc/@type/0
+    to: ' '
+  - at: /securityDefinitions/nosec_sc/@type
+  tests/resources/td/17-forms/invalid/form-href-number-td-invalid.jsonld:
+  - at: /properties/status/forms/0/href
+    to: '1'
+  tests/resources/td/17-forms/invalid/root-form-additionalresponses-string-td-invalid.jsonld:
+  - at: /forms/0/additionalResponses
+    to:
+    - '@id': none
+  tests/resources/td/17-forms/invalid/root-form-href-number-td-invalid.jsonld:
+  - at: /forms/0/href
+    to: '1'
+  tests/resources/td/18-links/invalid/link-anchor-number-td-invalid.jsonld:
+  - at: /links/0/anchor
+    to: '5'
+  tests/resources/td/18-links/invalid/link-href-number-td-invalid.jsonld:
+  - at: /links/0/href
+    to: '5'
+  tests/resources/td/2-properties/invalid/property-exclusivemaximum-string-td-invalid.jsonld:
+  - at: /properties/p/exclusiveMaximum
+    to: 1
+  tests/resources/td/2-properties/invalid/property-exclusiveminimum-string-td-invalid.jsonld:
+  - at: /properties/p/exclusiveMinimum
+    to: 1
+  tests/resources/td/2-properties/invalid/property-forms-object-td-invalid.jsonld:
+  - at: /properties/p/forms
+    to:
+    - href: https://example.com/p
+  tests/resources/td/2-properties/invalid/property-items-string-td-invalid.jsonld:
+  - at: /properties/p/items
+    to:
+      '@id': string
+  tests/resources/td/2-properties/invalid/property-maximum-string-td-invalid.jsonld:
+  - at: /properties/p/maximum
+    to: 1
+  tests/resources/td/2-properties/invalid/property-maxitems-string-td-invalid.jsonld:
+  - at: /properties/p/maxItems
+    to: 1
+  tests/resources/td/2-properties/invalid/property-maxlength-string-td-invalid.jsonld:
+  - at: /properties/p/maxLength
+    to: 1
+  tests/resources/td/2-properties/invalid/property-minimum-string-td-invalid.jsonld:
+  - at: /properties/p/minimum
+    to: 1
+  tests/resources/td/2-properties/invalid/property-minitems-string-td-invalid.jsonld:
+  - at: /properties/p/minItems
+    to: 1
+  tests/resources/td/2-properties/invalid/property-minlength-string-td-invalid.jsonld:
+  - at: /properties/p/minLength
+    to: 1
+  tests/resources/td/2-properties/invalid/property-multipleof-string-td-invalid.jsonld:
+  - at: /properties/p/multipleOf
+    to: 1
+  tests/resources/td/2-properties/invalid/property-oneof-object-td-invalid.jsonld:
+  - at: /properties/p/oneOf
+    to:
+    - type: string
+  tests/resources/td/2-properties/invalid/property-required-string-td-invalid.jsonld:
+  - at: /properties/p/required
+    to:
+    - a
+  tests/resources/td/3-actions/invalid/action-forms-object-td-invalid.jsonld:
+  - at: /actions/probe/forms
+    to:
+    - href: https://example.com/probe
+  tests/resources/td/3-actions/invalid/action-input-string-td-invalid.jsonld:
+  - at: /actions/toggle/input
+    to:
+      '@id': string
+  tests/resources/td/3-actions/invalid/action-output-string-td-invalid.jsonld:
+  - at: /actions/toggle/output
+    to:
+      '@id': string
+  tests/resources/td/4-events/invalid/event-cancellation-string-td-invalid.jsonld:
+  - at: /events/overheating/cancellation
+    to:
+      '@id': string
+  tests/resources/td/4-events/invalid/event-data-string-td-invalid.jsonld:
+  - at: /events/overheating/data
+    to:
+      '@id': string
+  tests/resources/td/4-events/invalid/event-dataresponse-string-td-invalid.jsonld:
+  - at: /events/overheating/dataResponse
+    to:
+      '@id': string
+  tests/resources/td/4-events/invalid/event-forms-object-td-invalid.jsonld:
+  - at: /events/probe/forms
+    to:
+    - href: https://example.com/probe
+  tests/resources/td/4-events/invalid/event-subscription-string-td-invalid.jsonld:
+  - at: /events/overheating/subscription
+    to:
+      '@id': string
+  tests/resources/td/6-security-schemas/invalid/apikey-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/apikey-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/auto-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/auto-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/basic-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/basic-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/bearer-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/bearer-scheme-authorization-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/scheme
+    to:
+    - bearer
+  - at: /securityDefinitions/x_sc/scheme
+    to: bearer
+  - at: /securityDefinitions/x_sc/authorization
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/bearer-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/combo-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/combo-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/digest-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/digest-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/extension-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/extension-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/ext_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/nosec-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/oauth2-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/oauth2-scheme-authorization-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/scheme
+    to:
+    - oauth2
+  - at: /securityDefinitions/x_sc/scheme
+    to: oauth2
+  - at: /securityDefinitions/x_sc/authorization
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/oauth2-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/oauth2-scheme-refresh-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/scheme
+    to:
+    - oauth2
+  - at: /securityDefinitions/x_sc/scheme
+    to: oauth2
+  - at: /securityDefinitions/x_sc/refresh
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/oauth2-scheme-token-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/scheme
+    to:
+    - oauth2
+  - at: /securityDefinitions/x_sc/scheme
+    to: oauth2
+  - at: /securityDefinitions/x_sc/token
+    to: '1'
+  tests/resources/td/6-security-schemas/invalid/psk-scheme-attype-empty-array-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+    to: []
+  - at: /securityDefinitions/x_sc/@type
+  tests/resources/td/6-security-schemas/invalid/psk-scheme-proxy-number-td-invalid.jsonld:
+  - at: /securityDefinitions/x_sc/proxy
+    to: '1'
+  tests/resources/td/7-complex-data-schemas/invalid/root-schemadefinitions-empty-td-invalid.jsonld:
+  - at: /schemaDefinitions
+  tests/resources/td/7-complex-data-schemas/invalid/schema-exclusivemaximum-string-td-invalid.jsonld:
+  - at: /properties/p/properties/a/exclusiveMaximum
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-exclusiveminimum-string-td-invalid.jsonld:
+  - at: /properties/p/properties/a/exclusiveMinimum
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-items-string-td-invalid.jsonld:
+  - at: /properties/p/properties/a/items
+    to:
+      '@id': string
+  tests/resources/td/7-complex-data-schemas/invalid/schema-maximum-string-td-invalid.jsonld:
+  - at: /properties/p/items/maximum
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-maxitems-string-td-invalid.jsonld:
+  - at: /properties/p/properties/a/maxItems
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-maxlength-string-td-invalid.jsonld:
+  - at: /properties/p/items/maxLength
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-minimum-string-td-invalid.jsonld:
+  - at: /actions/a/input/minimum
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-minitems-string-td-invalid.jsonld:
+  - at: /properties/p/properties/a/minItems
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-minlength-string-td-invalid.jsonld:
+  - at: /actions/a/input/minLength
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-multipleof-string-td-invalid.jsonld:
+  - at: /properties/p/properties/a/multipleOf
+    to: 1
+  tests/resources/td/7-complex-data-schemas/invalid/schema-not-an-object-td-invalid.jsonld:
+  - at: /properties/p/properties/a
+    to:
+      '@id': string
+  tests/resources/td/7-complex-data-schemas/invalid/schema-oneof-object-td-invalid.jsonld:
+  - at: /actions/a/input/oneOf
+    to:
+    - type: string
+  tests/resources/td/7-complex-data-schemas/invalid/schema-required-string-td-invalid.jsonld:
+  - at: /actions/a/input/required
+    to:
+    - a
+  tests/resources/td/9-versioning/invalid/root-profile-array-number-item-td-invalid.jsonld:
+  - at: /profile/0
+    to: '5'
+# Invalid samples whose error sits in the text of an rdf:JSON literal, where no SHACL constraint reaches.
+# The repairs give a valid document whose RDF graph differs only in the text of such literals.
+inside_json_literals:
+  tests/resources/td/7-complex-data-schemas/invalid/property-enum-duplicates-td-invalid.jsonld:
+  - at: /properties/status/enum
+    to:
+    - 'on'
+  tests/resources/td/7-complex-data-schemas/invalid/schema-enum-duplicates-td-invalid.jsonld:
+  - at: /actions/a/input/enum
+    to:
+    - 'on'

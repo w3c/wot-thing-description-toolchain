@@ -35,7 +35,7 @@
       "input": {
         "type": "boolean",
         "@type": [
-          "Thing",
+          "schema:Thing",
           "saref:TemperatureSensor"
         ]
       },

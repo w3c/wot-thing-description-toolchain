@@ -10,7 +10,7 @@
   "securityDefinitions": {
     "nosec_sc": {
       "scheme": "nosec",
-      "@type": "Thing"
+      "@type": "schema:Thing"
     }
   },
   "security": [
