@@ -59,14 +59,20 @@ class WotShaclGenerator(ShaclGenerator):
         add_schema_metadata(graph, self.schema, BNode())
         return graph
 
+    def _schema_as_written(self) -> SchemaView:
+        if self.declared is None:
+            raise ValueError("the generator has no schema as written: build it with from_schema")
+        return self.declared
+
     def _hold_a_number_to_the_whole_values_its_class_narrows_it_to(self, graph: Graph) -> None:
         """Reject a value with a fraction where a class narrows a slot to integers.
 
         The context gives the literal the datatype of the slot, whichever class uses it, so its datatype cannot tell.
         """
+        written = self._schema_as_written()
         for _, slot, constraint in self._property_constraints(graph):
-            declared = self.declared.induced_slot(slot.name, slot.owner).range
-            if declared == slot.range or not _is_integer(self.declared, declared):
+            declared = written.induced_slot(slot.name, slot.owner).range
+            if declared == slot.range or not _is_integer(written, declared):
                 continue
             check = BNode()
             graph.add((constraint, SH.sparql, check))
@@ -201,9 +207,7 @@ class WotShaclGenerator(ShaclGenerator):
 
     def _name_the_nodes_a_slot_refers_to(self, graph: Graph) -> None:
         """Require an IRI of each node a slot refers to by the identifier of its class, not nests."""
-        declared = self.declared
-        if declared is None:
-            raise ValueError("the generator has no schema as written: build it with from_schema")
+        declared = self._schema_as_written()
         for shape, slot, constraint in self._property_constraints(graph):
             owner = next(name for name in self.schemaview.all_classes() if self._shape_of(name) == shape)
             written = declared.induced_slot(slot.name, owner)
