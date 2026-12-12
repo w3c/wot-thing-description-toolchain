@@ -25,10 +25,6 @@ vocabularies:
     diagram: jsonschema.svg
     ontology: jsonschema.ttl
     context: json-schema-context.jsonld
-  - schema: resources/schemas/thing_model.yaml
-    prefix: tm
-    diagram: tm.svg
-    ontology: tm.ttl
 
 generators:
   jsonschema:
