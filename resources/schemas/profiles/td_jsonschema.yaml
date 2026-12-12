@@ -1,12 +1,9 @@
 id: https://www.w3.org/2019/wot/td-jsonschema
 name: td_jsonschema
-title: Thing Description
 description: >-
   JSON validation profile of the Thing Description schema. It imports the Thing Description schema and narrows
   the parts that JSON Schema can check but the vocabulary does not define, such as the shape of the @context
   Array. Only the JSON Schema is generated from it.
-version: "td-next"
-license: http://purl.org/NET/rdflicense/cc-by4.0
 
 prefixes:
   linkml: https://w3id.org/linkml/

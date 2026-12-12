@@ -75,7 +75,8 @@ divergences:
       terms:
         title: {"@id": "title"}
         description: {"@id": "description"}
-      absent: [properties/title, properties/description]
+        properties/title: {"@id": "title"}
+        properties/description: {"@id": "description"}
   - id: jsonld-uri-values-any-uri
     category: semantic-correction
     review: approved
@@ -184,7 +185,7 @@ divergences:
       of security definitions, so the generated terms keep the default language away.
     expected_generated:
       terms:
-        allOf: {"@language": null, "@id": "wotsec:allOf", "@container": "@list"}
+        securityDefinitions/allOf: {"@language": null, "@id": "wotsec:allOf", "@container": "@list"}
         securityDefinitions/oneOf: {"@language": null, "@id": "wotsec:oneOf", "@container": "@list"}
   - id: jsonld-schemaorg-prefix
     category: vocabulary-change

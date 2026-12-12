@@ -1,5 +1,6 @@
 """JSON-LD context generator for WoT schemas, a subclass of the LinkML context generator."""
 
+import json
 from copy import copy
 from dataclasses import dataclass, field
 from functools import cached_property
@@ -14,6 +15,7 @@ from rdflib import OWL, RDF, XSD
 from ...errors import SchemaError
 from ...schema_utils import annotation_str_value
 from .classes import class_ranges, declared_slot_uri, holds_array, is_map_key, value_aliases
+from ..metadata import schema_metadata
 from .options import JsonLdContextOptions
 from .scopes import TermScopes
 from .terms import CONTAINERS, LANGUAGE_MAP, Definition, Term, strings
@@ -49,7 +51,8 @@ class WotContextGenerator(ContextGenerator):
         self.context_body.update(self._root_terms())
         self.emit_prefixes &= self._used_prefixes() | {self.default_ns, *self.schema.emit_prefixes}
         self._require_no_term_named_like_a_prefix()
-        return str(super().end_schema(*args, **kwargs))
+        document = json.loads(str(super().end_schema(*args, **kwargs)))
+        return json.dumps(schema_metadata(self.schema) | document, indent=3)
 
     def _used_prefixes(self) -> set[str]:
         """Return the prefixes of the compact IRIs in the definitions of the context."""

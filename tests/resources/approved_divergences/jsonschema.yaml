@@ -528,3 +528,48 @@ divergences:
     rationale: "The upstream type_declaration is any string. A @type value must become an IRI, and an IRI holds no whitespace. Example: \"@type\": [\"Thing\", \"my lamp\"] keeps td:Thing and loses \"my lamp\" without an error."
     expected_generated:
       verdict: reject
+  - id: jsonschema-schema-integer-minimum-fraction
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 7-complex-data-schemas/invalid/schema-integer-minimum-fraction-td-invalid.jsonld
+    rationale: "The upstream dataSchema types minimum as number for every data schema. The TD specification types minimum of an IntegerSchema as integer, so 1.5 is not a value of it."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-schema-integer-maximum-fraction
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 7-complex-data-schemas/invalid/schema-integer-maximum-fraction-td-invalid.jsonld
+    rationale: "The upstream dataSchema types maximum as number for every data schema. The TD specification types maximum of an IntegerSchema as integer, so 1.5 is not a value of it."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-schema-integer-exclusiveminimum-fraction
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 7-complex-data-schemas/invalid/schema-integer-exclusiveminimum-fraction-td-invalid.jsonld
+    rationale: "The upstream dataSchema types exclusiveMinimum as number for every data schema. The TD specification types exclusiveMinimum of an IntegerSchema as integer, so 1.5 is not a value of it."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-schema-integer-exclusivemaximum-fraction
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 7-complex-data-schemas/invalid/schema-integer-exclusivemaximum-fraction-td-invalid.jsonld
+    rationale: "The upstream dataSchema types exclusiveMaximum as number for every data schema. The TD specification types exclusiveMaximum of an IntegerSchema as integer, so 1.5 is not a value of it."
+    expected_generated:
+      verdict: reject
+  - id: jsonschema-schema-integer-multipleof-fraction
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: instance
+      instance: 7-complex-data-schemas/invalid/schema-integer-multipleof-fraction-td-invalid.jsonld
+    rationale: "The upstream dataSchema types multipleOf as number for every data schema. The TD specification types multipleOf of an IntegerSchema as integer, so 1.5 is not a value of it."
+    expected_generated:
+      verdict: reject

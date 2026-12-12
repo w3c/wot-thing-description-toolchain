@@ -6,11 +6,13 @@ description: >-
 version: "td-next"
 license: http://purl.org/NET/rdflicense/cc-by4.0
 created_by: mailto:mahda.noura@siemens.com
+contributors:
+  - https://vcharpenay.link/#me
 created_on: "2023-12-05T00:00:00Z"
-last_updated_on: "2026-10-16T00:00:00Z"
+last_updated_on: "2026-12-10T00:00:00Z"
 see_also:
-  - https://www.w3.org/TR/wot-thing-description11/
-  - https://www.w3.org/TR/wot-thing-description11/#sec-data-schema-vocabulary-definition
+  - https://www.w3.org/TR/wot-thing-description-2.0/
+  - https://www.w3.org/TR/wot-thing-description-2.0/#sec-data-schema-vocabulary-definition
 annotations:
   dcterms:publisher:
     value:
@@ -25,8 +27,6 @@ prefixes:
   xsd: http://www.w3.org/2001/XMLSchema#
   owl: http://www.w3.org/2002/07/owl#
   qudt: http://qudt.org/schema/qudt/
-  skos: http://www.w3.org/2004/02/skos/core#
-  td: https://www.w3.org/2019/wot/td#
 default_prefix: jsonschema
 imports:
   - linkml:types
@@ -204,14 +204,12 @@ slots:
     slot_uri: jsonschema:maxItems
     domain: ArraySchema
     range: NonNegativeInteger
-    minimum_value: 0
   minItems:
     description: >-
       Defines the minimum number of items that have to be in the array.
     slot_uri: jsonschema:minItems
     domain: ArraySchema
     range: NonNegativeInteger
-    minimum_value: 0
   required:
     description: >-
       Defines which members of the object type are mandatory, i.e. which members are mandatory in the payload that is to be sent (e.g., input of invokeaction, writeproperty) and what members will be definitely delivered in the payload that is being received (e.g., output of invokeaction, readproperty)
@@ -274,10 +272,7 @@ classes:
             pattern: '^\S+$'
             none_of:
               - equals_string: "tm:ThingModel"
-      type:
-        range: DataSchemaType
       format:
-        range: string
         description: >-
           Allows validation based on a format pattern such as "date-time", "email", "uri", etc.
         annotations:
@@ -289,9 +284,6 @@ classes:
       writeOnly:
         annotations:
           spec_default: true
-      # It is not possible to have here range:DataSchema, because probably creates a circular ref
-#      oneOf:
-#        range: DataSchema
   ArraySchema:
     description: >-
       Metadata describing data of type array. This subclass is indicated by the value array assigned to type in
@@ -314,7 +306,6 @@ classes:
             equals_string_in:
               - "array"
       items:
-        slot_uri: jsonschema:items
         description: Used to define the characteristics of an array.
         range: DataSchema
         exactly_one_of:

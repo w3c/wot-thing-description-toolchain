@@ -53,7 +53,6 @@
       "@id": "format",
       "@language": null
     },
-    "id": "@id",
     "identity": {
       "@id": "identity",
       "@language": null
@@ -109,5 +108,25 @@
     },
     "wotsec": "https://www.w3.org/2019/wot/security#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
-  }
+  },
+  "dcterms:contributor": [
+    "mailto:michael.mccool@intel.com",
+    "https://vcharpenay.link/#me"
+  ],
+  "dcterms:created": "2023-12-05T00:00:00+00:00",
+  "dcterms:creator": "mailto:mahda.noura@siemens.com",
+  "dcterms:license": "http://purl.org/NET/rdflicense/cc-by4.0",
+  "dcterms:modified": "2026-12-10T00:00:00+00:00",
+  "dcterms:publisher": {
+    "@type": "schemaorg:Organization",
+    "schemaorg:name": "W3C Web of Things Working Group",
+    "schemaorg:url": "https://www.w3.org/WoT/WG/"
+  },
+  "description": "Vocabulary for the security schemes of the W3C Web of Things.",
+  "rdfs:seeAlso": [
+    "https://www.w3.org/TR/wot-thing-description-2.0/",
+    "https://www.w3.org/TR/wot-thing-description-2.0/#sec-security-vocabulary-definition"
+  ],
+  "title": "WoT Security",
+  "version": "td-next"
 }

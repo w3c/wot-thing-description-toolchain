@@ -1,0 +1,30 @@
+{
+  "@context": "https://www.w3.org/ns/wot-next/td",
+  "title": "t",
+  "securityDefinitions": {
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": "nosec_sc",
+  "properties": {
+    "p": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 10,
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 11,
+          "multipleOf": 2.0
+        }
+      },
+      "forms": [
+        {
+          "href": "https://example.com/p"
+        }
+      ]
+    }
+  }
+}

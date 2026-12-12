@@ -16,6 +16,19 @@
     },
     "additionalResponses": {
       "@container": "@list",
+      "@context": {
+        "contentType": {
+          "@id": "forContentType",
+          "@language": null
+        },
+        "schema": {
+          "@id": "hasAdditionalOutputSchema",
+          "@type": "@id"
+        },
+        "success": {
+          "@id": "isSuccess"
+        }
+      },
       "@id": "additionalReturns",
       "@type": "@id"
     },
@@ -41,7 +54,6 @@
       "@id": "hasHreflang",
       "@language": null
     },
-    "id": "@id",
     "op": {
       "@container": "@list",
       "@context": {
@@ -72,6 +84,12 @@
       "@language": null
     },
     "response": {
+      "@context": {
+        "contentType": {
+          "@id": "forContentType",
+          "@language": null
+        }
+      },
       "@id": "returns",
       "@type": "@id"
     },
@@ -96,5 +114,24 @@
       "@language": null
     },
     "xsd": "http://www.w3.org/2001/XMLSchema#"
-  }
+  },
+  "dcterms:contributor": [
+    "https://vcharpenay.link/#me"
+  ],
+  "dcterms:created": "2023-12-05T00:00:00+00:00",
+  "dcterms:creator": "mailto:mahda.noura@siemens.com",
+  "dcterms:license": "http://purl.org/NET/rdflicense/cc-by4.0",
+  "dcterms:modified": "2026-12-10T00:00:00+00:00",
+  "dcterms:publisher": {
+    "@type": "schemaorg:Organization",
+    "schemaorg:name": "W3C Web of Things Working Group",
+    "schemaorg:url": "https://www.w3.org/WoT/WG/"
+  },
+  "description": "Vocabulary for hypermedia controls, in particular links and forms, in the W3C Web of Things.",
+  "rdfs:seeAlso": [
+    "https://www.w3.org/TR/wot-thing-description-2.0/",
+    "https://www.w3.org/TR/wot-thing-description-2.0/#sec-hypermedia-vocabulary-definition"
+  ],
+  "title": "Hypermedia Controls",
+  "version": "td-next"
 }

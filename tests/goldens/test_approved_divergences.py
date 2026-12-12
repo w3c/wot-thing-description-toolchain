@@ -139,15 +139,21 @@ def generated_context() -> dict[str, Any]:
     return json.loads(CONTEXT_FILE.read_text(encoding="utf-8"))["@context"]
 
 
-def _term_definition(context: dict[str, Any], path: str) -> Any:
-    """Return the definition of the term at ``path``, the keys that lead to it through scoped contexts."""
+def _without_scoped_context(definition: Any) -> Any:
+    return {key: value for key, value in definition.items() if key != "@context"} if isinstance(definition, dict) else definition
+
+
+def _term_definitions(context: dict[str, Any], path: str) -> list[Any]:
+    """Return each distinct definition of the term at ``path``: for a single key the root does not define, in every context."""
     *parents, term = path.split("/")
     for parent in parents:
         context = context[parent]["@context"]
-    definition = context[term]
-    if isinstance(definition, dict):
-        return {key: value for key, value in definition.items() if key != "@context"}
-    return definition
+    contexts = [context] if parents or term in context else _scoped_contexts(context)
+    definitions: list[Any] = []
+    for scoped in contexts:
+        if term in scoped and (definition := _without_scoped_context(scoped[term])) not in definitions:
+            definitions.append(definition)
+    return definitions
 
 
 def _scoped_contexts(context: dict[str, Any]) -> Iterator[dict[str, Any]]:
@@ -190,6 +196,6 @@ def test_context_divergence_document_is_well_formed() -> None:
 def test_context_divergence_holds_in_generated_context(entry: dict, generated_context: dict[str, Any]) -> None:
     expected = entry["expected_generated"]
     for path, definition in expected.get("terms", {}).items():
-        assert _term_definition(generated_context, path) == definition, path
+        assert _term_definitions(generated_context, path) == [definition], path
     for path in expected.get("absent", []):
         assert not _defines(generated_context, path), path

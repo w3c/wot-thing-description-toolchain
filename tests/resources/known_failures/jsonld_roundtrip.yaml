@@ -7,16 +7,6 @@ upstream_json_ld_558: &list_of_vocabulary_terms >-
   JSON-LD 1.1 compaction cannot select a term that is both @list and @vocab (w3c/json-ld-api#558):
   op comes back under hctl:hasOperationType.
 documents:
-  tests/resources/td/2-properties/valid/property-oneof-allof-enum-td-valid.jsonld:
-    reason: The allOf of a data schema comes back under wotsec:allOf, without the null in its enum.
-    differences:
-      - /properties/p/allOf
-      - /properties/p/wotsec:allOf
-  tests/resources/td/7-complex-data-schemas/valid/schema-oneof-allof-enum-td-valid.jsonld:
-    reason: The allOf of a data schema comes back under wotsec:allOf, without the null in its enum.
-    differences:
-      - /properties/p/properties/a/allOf
-      - /properties/p/properties/a/wotsec:allOf
   resources/snippets/link-electric-drive.json:
     reason: An empty properties map comes back as an empty hasPropertyAffordance array.
     differences:

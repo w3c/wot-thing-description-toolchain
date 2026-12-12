@@ -161,7 +161,7 @@ def _build_dot_from_schema_view(sv: SchemaView, *, local_classes: set[str], rang
     all_classes = sv.all_classes()
     kept_external_bases = _referenced_external_classes(sv, local_classes)
     children_index = _build_children_index(all_classes)
-    hidden = _descendants_of(kept_external_bases, children_index)
+    hidden = _descendants_of(kept_external_bases, children_index) - local_classes
     any_classes = _linkml_any_classes(sv)
     association_classes = all_classes.keys() - any_classes
 
@@ -238,7 +238,11 @@ def generate_visualizations(
     visualization_dir: Path,
     range_labels: Mapping[str, str],
 ) -> None:
-    """Draw the classes of each schema; ``schema_view``, the merged root schema, defines the slots they use."""
+    """Draw the classes of each schema.
+
+    ``schema_view``, the merged root schema, defines the slots they use; a schema the root schema does not import
+    is drawn from its own imports.
+    """
     if not _require_dot():
         raise GenerationError("Graphviz 'dot' executable not found; the diagrams cannot be drawn.")
 
@@ -246,6 +250,8 @@ def generate_visualizations(
 
     for path, target_svg in diagrams:
         local_classes = set(store.view(path, merge_imports=False).schema.classes)
-        dot_source = _build_dot_from_schema_view(schema_view, local_classes=local_classes, range_labels=range_labels)
+        imported = local_classes <= schema_view.all_classes().keys()
+        view = schema_view if imported else store.view(path, merge_imports=True)
+        dot_source = _build_dot_from_schema_view(view, local_classes=local_classes, range_labels=range_labels)
         _dot_to_svg(dot_source, visualization_dir / target_svg)
         logging.info(f"Generated {target_svg}")

@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from linkml_runtime.linkml_model.meta import SchemaDefinition
+
 
 @dataclass(frozen=True, slots=True)
 class JsonSchemaOptions:
@@ -13,3 +15,5 @@ class JsonSchemaOptions:
     open: bool = True
     # Published schema rejects null for optional properties; True also accepts null there.
     include_null: bool = False
+    # Schema that the generated one is a profile of: it states the metadata the profile leaves out.
+    profiled: SchemaDefinition | None = None

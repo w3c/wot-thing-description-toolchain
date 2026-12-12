@@ -1,4 +1,4 @@
-"""Root and scoped term definitions for JSON keys that mean different things in different classes."""
+"""Root and scoped term definitions: a JSON key gets its term only inside the classes that have it."""
 
 from collections.abc import Callable, Iterable
 from copy import deepcopy
@@ -28,23 +28,13 @@ class TermScopes:
     is_left_out: Callable[[str], bool]
 
     def root_terms(self, root_classes: list[str], map_key_terms: Iterable[Term]) -> dict[str, Definition]:
-        """Return the terms that hold wherever no scoped context says otherwise.
+        """Return the terms of the node that a document starts with, and those of the keys of maps.
 
         ``root_classes`` are the classes of the node that a document starts with; ``map_key_terms`` are the
         terms of no class that name the keys of a map.
         """
-        by_key: dict[str, list[Term]] = {}
-        for terms in self._terms_of_classes.values():
-            for key, term in terms.items():
-                by_key.setdefault(key, []).append(term)
-        ambiguous = self._scope(with_descendants(self.schema, root_classes), own_only=True)
-        for term in map_key_terms:
-            by_key.setdefault(term.key, []).append(term)
-        terms_by_key = {
-            key: ambiguous.get(key, terms)
-            for key, terms in by_key.items()
-            if key not in self._ambiguous_keys or key in ambiguous
-        } | {key: terms for key, terms in ambiguous.items() if key not in by_key}
+        own = {term.key: [term] for term in map_key_terms if term.key not in self._scoped_keys}
+        terms_by_key = own | self._scope(with_descendants(self.schema, root_classes), own_only=True)
         defined = {
             key: self._define(terms, {}, ())
             for key, terms in terms_by_key.items()
@@ -74,18 +64,14 @@ class TermScopes:
         return result
 
     @cached_property
-    def _ambiguous_keys(self) -> frozenset[str]:
-        """The JSON keys that mean one thing in one class and another thing in another class."""
-        meanings: dict[str, set[str]] = {}
-        for terms in self._terms_of_classes.values():
-            for key, term in terms.items():
-                meanings.setdefault(key, set()).add(term.meaning)
-        return frozenset(key for key, found in meanings.items() if len(found) > 1)
+    def _scoped_keys(self) -> frozenset[str]:
+        """The JSON keys of the classes whose instances are nodes: each gets its term only where a class has it."""
+        return frozenset(key for terms in self._terms_of_classes.values() for key in terms)
 
     def _define(self, terms: list[Term], enclosing: dict[str, str], path: tuple[tuple[str, str], ...]) -> Definition:
         """Return the definition of the key that ``terms`` share, with a scoped context for the nodes it holds.
 
-        ``enclosing`` gives the meaning of each ambiguous key in the scoped context that this definition goes
+        ``enclosing`` gives the meaning of each key in the scoped context that this definition goes
         into; a context that says nothing new is left out, because a scoped context also holds for nested nodes.
         """
         first = next((term for term in terms if not term.refines), terms[0])
@@ -111,7 +97,7 @@ class TermScopes:
         return definition
 
     def _scope(self, class_names: set[str], *, own_only: bool = False) -> dict[str, list[Term]]:
-        """Return the terms per ambiguous key that nodes of ``class_names`` need; a key gets one meaning.
+        """Return the terms per key that nodes of ``class_names`` need; a key gets one meaning.
 
         ``own_only`` drops the terms that the context leaves out, which a context of own terms never states.
 
@@ -137,13 +123,13 @@ class TermScopes:
         return scope
 
     def _needs(self, class_name: str) -> dict[str, Term]:
-        """Return the ambiguous keys of ``class_name``, and those that name the keys of the maps it holds."""
+        """Return the keys of ``class_name``, and those that name the keys of the maps it holds."""
         terms = self._terms_of_classes[class_name]
-        needs = {key: term for key, term in terms.items() if key in self._ambiguous_keys}
+        needs = dict(terms)
         for term in terms.values():
             if isinstance(term.definition, dict) and "@index" in term.definition:
                 map_key = self._map_key_term(term, str(term.definition["@index"]))
-                if map_key.key in self._ambiguous_keys:
+                if map_key.key in self._scoped_keys:
                     if needs.setdefault(map_key.key, map_key).meaning != map_key.meaning:
                         raise SchemaError(
                             f"class {class_name!r}: the map {term.key!r} is keyed by {map_key.key!r} "

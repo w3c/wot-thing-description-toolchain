@@ -8,7 +8,7 @@ import pytest
 from linkml_runtime.utils.schemaview import SchemaView
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
-from rdflib.namespace import RDF, RDFS, SH, XSD
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, XSD
 from rdflib.term import Node
 
 from wot_toolchain.artifacts.jsonld_context.generator import WotContextGenerator
@@ -80,8 +80,9 @@ def test_nested_nodes_may_be_blank_unless_they_are_named(shapes: Graph) -> None:
 
 
 def test_shapes_carry_no_prose(shapes: Graph) -> None:
+    (header,) = shapes.subjects(RDF.type, OWL.Ontology)
     for prose in (SH.description, SH.name, RDFS.comment, RDFS.label):
-        assert (None, prose, None) not in shapes, prose
+        assert set(shapes.subjects(prose, None)) <= {header}, prose
 
 
 def test_every_path_is_a_property_the_schema_names(shapes: Graph, schema_view: SchemaView) -> None:
@@ -352,3 +353,22 @@ def test_a_literal_has_the_datatype_the_context_gives_it(shapes: Graph, schema_v
     for property_shape, path in shapes.subject_objects(SH.path):
         for datatype in shapes.objects(property_shape, SH.datatype):
             assert datatype in coerced.get(_steps(shapes, path)[0], {datatype}), f"{path} is never {datatype}"
+
+
+def test_shapes_state_the_version_of_the_schema(shapes: Graph, schema_view: SchemaView) -> None:
+    (header,) = shapes.subjects(RDF.type, OWL.Ontology)
+    assert shapes.value(header, OWL.versionInfo) == Literal(schema_view.schema.version)
+
+
+def test_shapes_state_the_metadata_of_the_schema(shapes: Graph, schema_view: SchemaView) -> None:
+    schema = schema_view.schema
+    (header,) = shapes.subjects(RDF.type, OWL.Ontology)
+    assert shapes.value(header, RDFS.label) == Literal(schema.title, lang="en")
+    assert shapes.value(header, DCTERMS.license) == URIRef(schema.license)
+    assert shapes.value(header, DCTERMS.creator) == URIRef(schema.created_by)
+    assert schema.contributors
+    assert set(shapes.objects(header, DCTERMS.contributor)) == {URIRef(contributor) for contributor in schema.contributors}
+    assert shapes.value(header, DCTERMS.created) == Literal(schema.created_on, datatype=XSD.dateTime)
+    assert shapes.value(header, DCTERMS.modified) == Literal(schema.last_updated_on, datatype=XSD.dateTime)
+    assert set(shapes.objects(header, RDFS.seeAlso)) == {URIRef(reference) for reference in schema.see_also}
+    assert shapes.value(shapes.value(header, DCTERMS.publisher), RDF.type) == URIRef("http://schema.org/Organization")

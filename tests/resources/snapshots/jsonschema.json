@@ -575,6 +575,18 @@
     },
     "DataSchema": {
       "additionalProperties": true,
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "integer"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "properties": {
         "@type": {
           "description": "JSON-LD keyword to label the object with semantic tags (or types).",
@@ -771,6 +783,45 @@
         "writeOnly": {
           "description": "Boolean value that is a hint to indicate whether a property interaction / value is write only (=true) or not (=false). Also see Interaction Semantics for further information on the usage patterns and implications.",
           "type": "boolean"
+        }
+      },
+      "then": {
+        "properties": {
+          "exclusiveMaximum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "exclusiveMinimum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "maximum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minimum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "multipleOf": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          }
         }
       },
       "type": "object"
@@ -1347,7 +1398,7 @@
           "type": "string"
         },
         "href": {
-          "description": "Target URI of a submission target of a Form. See the note on URI/IRI.",
+          "description": "Target URI of a link.",
           "format": "uri",
           "type": "string"
         },
@@ -1654,6 +1705,18 @@
     },
     "PropertyAffordance": {
       "additionalProperties": true,
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "integer"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "properties": {
         "@type": {
           "description": "JSON-LD keyword to label the object with semantic tags (or types).",
@@ -1874,6 +1937,45 @@
       "required": [
         "forms"
       ],
+      "then": {
+        "properties": {
+          "exclusiveMaximum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "exclusiveMinimum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "maximum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minimum": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "multipleOf": {
+            "allOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        }
+      },
       "type": "object"
     },
     "RootForm": {
@@ -2361,7 +2463,22 @@
   "$id": "https://www.w3.org/2019/wot/td-jsonschema",
   "$schema": "https://json-schema.org/draft/2019-09/schema",
   "additionalProperties": true,
-  "description": "A Thing as a JSON document, with the @context Array narrowed to URIs and string-valued Maps.",
+  "dcterms:contributor": [
+    "https://vcharpenay.link/#me",
+    "http://maxime-lefrancois.info/me#",
+    "http://purl.org/net/mpoveda"
+  ],
+  "dcterms:created": "2023-12-05T00:00:00+00:00",
+  "dcterms:creator": "mailto:mahda.noura@siemens.com",
+  "dcterms:license": "http://purl.org/NET/rdflicense/cc-by4.0",
+  "dcterms:modified": "2026-12-10T00:00:00+00:00",
+  "dcterms:publisher": {
+    "@type": "schemaorg:Organization",
+    "schemaorg:name": "W3C Web of Things Working Group",
+    "schemaorg:url": "https://www.w3.org/WoT/WG/"
+  },
+  "description": "JSON validation profile of the Thing Description schema. It imports the Thing Description schema and narrows the parts that JSON Schema can check but the vocabulary does not define, such as the shape of the @context Array. Only the JSON Schema is generated from it.",
+  "owl:priorVersion": "https://www.w3.org/2022/wot/td/v1.1",
   "properties": {
     "@context": {
       "description": "JSON-LD keyword to define short-hand names called terms that are used throughout a TD document.",
@@ -2590,6 +2707,9 @@
       "description": "Provides version information."
     }
   },
+  "rdfs:seeAlso": [
+    "https://www.w3.org/TR/wot-thing-description-2.0/"
+  ],
   "required": [
     "@context",
     "title",
