@@ -6,8 +6,10 @@ from typing import Any, Self
 
 from linkml.generators.jsonschemagen import ClassResult, JsonSchema, JsonSchemaGenerator, SchemaResult, SlotResult
 from linkml_runtime.linkml_model.meta import (
+    AnonymousClassExpression,
     AnonymousSlotExpression,
     ClassDefinition,
+    ClassRule,
     EnumDefinition,
     SchemaDefinition,
     SlotDefinition,
@@ -17,6 +19,7 @@ from linkml_runtime.utils.schemaview import SchemaView
 from .annotations import ENUM_SUBSET_PARTITION, FLATTEN_SUBCLASSES, FORM_SUBSET
 from .options import JsonSchemaOptions
 from .refs import resolve_refs
+from ..metadata import schema_metadata
 from ...errors import GenerationError
 from ...schema_utils import annotation_tag_value
 
@@ -27,10 +30,12 @@ ONEOF_DISPATCH = "jsonschema_oneof_dispatch"
 class WotJsonSchemaGenerator(JsonSchemaGenerator):
     """JSON Schema generator configured as the WoT toolchain publishes it."""
 
+    profiled: SchemaDefinition | None = None
+
     @classmethod
     def from_options(cls, schema: SchemaDefinition | str, options: JsonSchemaOptions) -> Self:
         """Build a generator for ``schema`` configured by ``options``."""
-        return cls(
+        generator = cls(
             schema,
             # Reason not recorded.
             mergeimports=True,
@@ -40,6 +45,8 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
             not_closed=options.open,
             include_null=options.include_null,
         )
+        generator.profiled = options.profiled
+        return generator
 
     def __post_init__(self) -> None:
         """Make the generator's own schema view report no type designator for any class."""
@@ -101,10 +108,15 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
             target["type"] = typ
 
     def after_generate_schema(self, schema: SchemaResult, sv: SchemaView) -> SchemaResult:
-        """Drop the LinkML metamodel version, the version of a schema that has none, and each def's own metadata."""
+        """State the metadata of the schema in place of the LinkML metamodel version, and drop each def's own metadata.
+
+        A profile states only the metadata that differs from the schema it narrows; that schema states the rest.
+        """
         schema.schema_.pop("metamodel_version", None)
         if schema.schema_.get("version") is None:
             schema.schema_.pop("version", None)
+        stated = schema_metadata(self.profiled) if self.profiled else {}
+        schema.schema_.update(stated | schema_metadata(sv.schema))
         # Here rather than per class: upstream titles every def when it is added, after the class hook has run.
         for definition in schema.schema_.get("$defs", {}).values():
             definition.pop("description", None)
@@ -220,8 +232,59 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
         return decided
 
     def before_generate_classes(self, cls: Iterable[ClassDefinition], sv: SchemaView) -> Iterable[ClassDefinition]:
-        """Leave out the direct subclasses of a flattened class: that class states their members."""
-        return [candidate for candidate in cls if not self._flattens_subclasses(candidate.is_a, sv)]
+        """Leave out the direct subclasses of a flattened class: that class states their members and what each narrows."""
+        classes = list(cls)
+        for parent in classes:
+            if self._flattens_subclasses(parent.name, sv):
+                self._state_what_each_subclass_narrows(parent, sv)
+        return [candidate for candidate in classes if not self._flattens_subclasses(candidate.is_a, sv)]
+
+    def _state_what_each_subclass_narrows(self, parent: ClassDefinition, sv: SchemaView) -> None:
+        """Give a flattened class one rule per subclass that narrows a member: it holds where a value indicates the subclass.
+
+        The flattened class states each member once, as the first subclass with it does.
+        """
+        own = sv.class_slots(parent.name)
+        taken = {member.name: member for member in self._flattened_subclass_members(parent, sv.class_induced_slots(parent.name), sv)}
+        for subclass in [candidate for candidate in sv.all_classes().values() if candidate.is_a == parent.name]:
+            usages = {name: self._without_decided_alternatives(usage) for name, usage in subclass.slot_usage.items()}
+            narrowed = {
+                name: usage
+                for name, usage in usages.items()
+                if name in taken and self._stated(sv.induced_slot(name, subclass.name)) != self._stated(taken[name])
+            }
+            indicated = {name: usage for name, usage in usages.items() if name in own}
+            if not narrowed:
+                continue
+            if not indicated:
+                raise GenerationError(
+                    f"class {subclass.name!r} narrows {sorted(narrowed)} of the flattened class {parent.name!r}, "
+                    f"but narrows no slot of {parent.name!r} itself: no value indicates the subclass."
+                )
+            rule = ClassRule(
+                preconditions=AnonymousClassExpression(slot_conditions=indicated),
+                postconditions=AnonymousClassExpression(
+                    slot_conditions={name: self._as_one_alternative(usage) for name, usage in narrowed.items()}
+                ),
+                open_world=True,
+            )
+            if rule not in parent.rules:
+                parent.rules.append(rule)
+
+    @staticmethod
+    def _as_one_alternative(usage: SlotDefinition) -> SlotDefinition:
+        """Return a condition on the slot of ``usage`` that holds all ``usage`` states.
+
+        A rule states the range of a slot only inside ``all_of``, ``any_of`` or ``exactly_one_of``.
+        """
+        stated = {
+            name: value for name, value in vars(usage).items() if value and name in vars(AnonymousSlotExpression())
+        }
+        return SlotDefinition(usage.name, all_of=[AnonymousSlotExpression(**stated)])
+
+    def _stated(self, slot: SlotDefinition) -> dict[str, Any]:
+        """Return what the JSON Schema says of the value of ``slot``, its description left out."""
+        return {key: value for key, value in self.get_subschema_for_slot(slot).items() if key != "description"}
 
     @staticmethod
     def _flattens_subclasses(class_name: str | None, sv: SchemaView) -> bool:

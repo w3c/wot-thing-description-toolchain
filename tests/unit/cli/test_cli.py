@@ -218,6 +218,82 @@ def test_vocabulary_context_holds_only_the_terms_of_its_schema(tmp_path):
     assert own["@vocab"] == "https://example.org/ext#"
 
 
+_PARTS_SCHEMA = _BASE_SCHEMA + """      parts:
+        slot_uri: base:hasPart
+        range: Part
+        multivalued: true
+        inlined_as_list: true
+  Part:
+    class_uri: base:Part
+    attributes:
+      mass:
+        slot_uri: base:mass
+        range: integer
+"""
+
+
+def test_key_gets_its_term_only_inside_the_classes_that_have_it(tmp_path):
+    (tmp_path / "base.yaml").write_text(_PARTS_SCHEMA, encoding="utf-8")
+    vocabulary = {"schema": "base.yaml", "prefix": "base"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary], "generators": {"jsonldcontext": None}}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0
+    context = json.loads((tmp_path / "out" / "jsonldcontext" / "context.jsonld").read_text(encoding="utf-8"))["@context"]
+    assert {"label", "parts"} <= context.keys()
+    assert "mass" not in context
+    assert "mass" in context["parts"]["@context"]
+
+
+def test_ontology_is_generated_for_a_vocabulary_the_root_schema_does_not_import(tmp_path):
+    (tmp_path / "base.yaml").write_text(_BASE_SCHEMA, encoding="utf-8")
+    (tmp_path / "ext.yaml").write_text(_EXTENSION_SCHEMA.replace("  Gadget:\n", "  Gadget:\n    class_uri: ext:Gadget\n"), encoding="utf-8")
+    vocabulary = {"schema": "ext.yaml", "prefix": "ext", "ontology": "ext.ttl"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"owl": yaml.safe_load(REPO_CONFIG.read_text(encoding="utf-8"))["generators"]["owl"]}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0
+    ontology = rdflib.Graph().parse(tmp_path / "out" / "owl" / "ext.ttl")
+    assert (rdflib.URIRef("https://example.org/ext#Gadget"), rdflib.RDF.type, rdflib.OWL.Class) in ontology
+
+
+def test_diagram_is_drawn_for_a_vocabulary_the_root_schema_does_not_import(tmp_path):
+    (tmp_path / "base.yaml").write_text(_BASE_SCHEMA, encoding="utf-8")
+    (tmp_path / "ext.yaml").write_text(_EXTENSION_SCHEMA, encoding="utf-8")
+    vocabulary = {"schema": "ext.yaml", "prefix": "ext", "diagram": "ext.svg"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"visualization": None}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0
+    assert "Gadget" in (tmp_path / "out" / "static" / "visualization" / "ext.svg").read_text(encoding="utf-8")
+
+
+def _generated_files(tmp_path: Path, name: str, vocabularies: list[dict[str, str]]) -> dict[str, bytes]:
+    """Generate every artifact of ``vocabularies`` into the directory ``name`` and return the bytes of each file."""
+    generators = yaml.safe_load(REPO_CONFIG.read_text(encoding="utf-8"))["generators"]
+    data = {"root_schema": "base.yaml", "output_dir": name, "vocabularies": vocabularies}
+    data["generators"] = {"jsonschema": {"top_class": "Thing"}, "jsonldcontext": None, "shacl": None, "owl": generators["owl"]}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0, result.output
+    out = tmp_path / name
+    return {path.relative_to(out).as_posix(): path.read_bytes() for path in sorted(out.rglob("*")) if path.is_file()}
+
+
+def test_extension_vocabulary_leaves_the_existing_artifacts_unchanged(tmp_path):
+    (tmp_path / "base.yaml").write_text(_PARTS_SCHEMA, encoding="utf-8")
+    (tmp_path / "ext.yaml").write_text(_EXTENSION_SCHEMA.replace("  Gadget:\n", "  Gadget:\n    class_uri: ext:Gadget\n"), encoding="utf-8")
+    base = {"schema": "base.yaml", "prefix": "base", "ontology": "base.ttl", "context": "base-context.jsonld"}
+    extension = {"schema": "ext.yaml", "prefix": "ext", "ontology": "ext.ttl", "context": "ext-context.jsonld"}
+    alone = _generated_files(tmp_path, "alone", [base])
+    extended = _generated_files(tmp_path, "extended", [base, extension])
+    assert alone
+    assert {name: extended.get(name) for name in alone} == alone
+    assert extended.keys() - alone.keys() == {"owl/ext.ttl", "jsonldcontext/ext-context.jsonld"}
+
+
 def test_term_named_like_a_prefix_exits_4(tmp_path, caplog):
     schema = _BASE_SCHEMA.replace("label:", "base:")
     assert schema != _BASE_SCHEMA

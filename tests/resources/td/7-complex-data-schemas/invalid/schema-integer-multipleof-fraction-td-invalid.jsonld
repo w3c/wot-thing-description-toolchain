@@ -9,23 +9,13 @@
   "security": "nosec_sc",
   "properties": {
     "p": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "integer",
+          "multipleOf": 1.5
         }
-      ],
-      "allOf": [
-        {
-          "enum": [
-            "on",
-            "off",
-            null
-          ]
-        }
-      ],
+      },
       "forms": [
         {
           "href": "https://example.com/p"

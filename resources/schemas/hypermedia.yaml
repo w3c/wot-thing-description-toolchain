@@ -6,11 +6,13 @@ description: >-
 version: "td-next"
 license: http://purl.org/NET/rdflicense/cc-by4.0
 created_by: mailto:mahda.noura@siemens.com
+contributors:
+  - https://vcharpenay.link/#me
 created_on: "2023-12-05T00:00:00Z"
-last_updated_on: "2026-10-16T00:00:00Z"
+last_updated_on: "2026-12-10T00:00:00Z"
 see_also:
-  - https://www.w3.org/TR/wot-thing-description11/
-  - https://www.w3.org/TR/wot-thing-description11/#sec-hypermedia-vocabulary-definition
+  - https://www.w3.org/TR/wot-thing-description-2.0/
+  - https://www.w3.org/TR/wot-thing-description-2.0/#sec-hypermedia-vocabulary-definition
 annotations:
   dcterms:publisher:
     value:
@@ -19,11 +21,9 @@ annotations:
       schemaorg:url: https://www.w3.org/WoT/WG/
 
 prefixes:
-  bcp47: https://tools.ietf.org/html/bcp47
   dcterms: http://purl.org/dc/terms/
   hctl: https://www.w3.org/2019/wot/hypermedia#
   linkml: https://w3id.org/linkml/
-  xsd: http://www.w3.org/2001/XMLSchema#
   td: https://www.w3.org/2019/wot/td#
   tm: https://www.w3.org/2019/wot/tm#
 default_prefix: hctl
@@ -358,7 +358,7 @@ classes:
       allowed: true
     attributes:
       href:
-        description: Target URI of a submission target of a Form. See the note on URI/IRI.
+        description: Target URI of a link.
         slot_uri: hctl:hasTarget
         range: uri
         required: true
@@ -415,7 +415,6 @@ classes:
     slot_usage:
       href:
         required: true
-        range: uri
         annotations:
           spec_description: >-
             [Target URI](#dfn-target-uri) of a link.
@@ -490,8 +489,6 @@ classes:
         annotations:
           spec_description: >-
             [Target URI](#dfn-target-uri) of a submission target of a [Form](#form). See the [note on URI/IRI](#note-uri-iri).
-      contentCoding:
-        range: string
       subprotocol:
         range: string
         annotations:
@@ -502,7 +499,6 @@ classes:
                 - longpoll
                 - websub
                 - sse
-      contentType: {}
       security:
         exactly_one_of:
           - range: SecurityScheme

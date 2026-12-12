@@ -34,14 +34,16 @@ from .schema_utils import SchemaStore
 from .schema_utils import resolve_prefix_namespace
 
 
-def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: Path, config: Config) -> None:
+def _run_linkml_generator(
+    schema_view: SchemaView, generator: str, output_dir: Path, config: Config, profiled: SchemaDefinition | None = None
+) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     top_class = config.top_class
 
     if generator == 'jsonschema':
         logging.info("Proceeding with LinkML to JSON Schema conversion")
         json_schema_generator = WotJsonSchemaGenerator.from_options(
-            schema_view.schema, JsonSchemaOptions(top_class=top_class)
+            schema_view.schema, JsonSchemaOptions(top_class=top_class, profiled=profiled)
         )
         raw_schema = json.loads(json_schema_generator.serialize())
         processed_schema = post_process_jsonschema(raw_schema, schema_view, top_class)
@@ -73,21 +75,17 @@ def _run_linkml_generator(schema_view: SchemaView, generator: str, output_dir: P
         logging.warning(f"Unknown generator: {generator}")
 
 
-def _ontologies_by_namespace(config: Config, schema_view: SchemaView) -> dict[str, URIRef]:
+def _ontologies_by_namespace(config: Config, store: SchemaStore) -> dict[str, URIRef]:
     """Return the ontology IRI of each vocabulary that has an ontology, by the namespace of its prefix."""
-    schema_ids = {schema.default_prefix: schema.id for schema in schema_view.schema_map.values()}
-    return {
-        resolve_prefix_namespace(schema_view, vocabulary.prefix): URIRef(schema_ids[vocabulary.prefix])
-        for vocabulary in config.vocabularies
-        if vocabulary.ontology is not None
-    }
+    views = [(vocabulary, store.view(vocabulary.schema, merge_imports=False)) for vocabulary in config.vocabularies if vocabulary.ontology is not None]
+    return {resolve_prefix_namespace(view, vocabulary.prefix): URIRef(view.schema.id) for vocabulary, view in views}
 
 
 def _generate_ontologies(config: Config, schema_view: SchemaView, store: SchemaStore) -> None:
     """Write one OWL ontology per vocabulary that names an ontology file."""
     output_dir = config.output_dir / "owl"
     output_dir.mkdir(parents=True, exist_ok=True)
-    ontologies = _ontologies_by_namespace(config, schema_view)
+    ontologies = _ontologies_by_namespace(config, store)
     for vocabulary in config.vocabularies:
         if vocabulary.ontology is None:
             continue
@@ -136,10 +134,10 @@ def run_pipeline(config: Config) -> None:
             continue
         logging.info(f"Proceeding with WoT resource generation for {generator}")
         with _generation_errors(generator):
-            view = schema_view
+            view, profiled = schema_view, None
             if generator == "jsonschema" and config.jsonschema_profile is not None:
-                view = store.view(config.jsonschema_profile, merge_imports=True)
-            _run_linkml_generator(view, generator, config.output_dir / generator, config)
+                view, profiled = store.view(config.jsonschema_profile, merge_imports=True), schema_view.schema
+            _run_linkml_generator(view, generator, config.output_dir / generator, config, profiled)
             if generator == 'jsonldcontext':
                 _generate_vocabulary_contexts(config, config.output_dir / generator, store)
 

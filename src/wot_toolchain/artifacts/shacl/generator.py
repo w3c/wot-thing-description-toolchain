@@ -9,15 +9,17 @@ from linkml_runtime.linkml_model.meta import AnonymousClassExpression, Anonymous
 from linkml_runtime.utils.schemaview import SchemaView
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.collection import Collection
-from rdflib.namespace import RDF, SH
+from rdflib.namespace import OWL, RDF, SH, XSD
 from rdflib.term import Node
 
 from .rdf_view import rdf_view, with_flattened_subclasses
 from ..jsonschema.annotations import ENUM_SUBSET_PARTITION, FORM_SUBSET
+from ..owl.header import add_schema_metadata
 from ...schema_utils import annotation_str_value, annotation_tag_value
 
 JSON_ARRAY = r"^\s*\["
 NON_EMPTY_JSON_ARRAY = r"^\s*\[\s*[^\]\s]"
+WHOLE_VALUES = "SELECT $this ?value WHERE { $this $PATH ?value . FILTER (floor(?value) != ?value) }"
 SLOT_CONDITION_CONNECTIVES = {"exactly_one_of": SH.xone, "any_of": SH["or"], "all_of": SH["and"]}
 
 
@@ -38,7 +40,9 @@ class WotShaclGenerator(ShaclGenerator):
     def as_graph(self) -> Graph:
         """Return the shapes, without one for ``linkml:Any``: "any value" constrains nothing."""
         graph = super().as_graph()
-        graph.remove((URIRef(self.schemaview.get_uri("Any", expand=True) + self.suffix), None, None))
+        for unconstrained in self.schemaview.all_classes().values():
+            if unconstrained.class_uri == "linkml:Any":
+                graph.remove((URIRef(self.schemaview.get_uri(unconstrained, expand=True) + self.suffix), None, None))
         self._target_document_roots_that_state_no_type(graph)
         self._check_each_node_against_the_class_its_value_names(graph)
         self._count_the_values_of_an_optional_property_only_when_stated(graph)
@@ -50,7 +54,30 @@ class WotShaclGenerator(ShaclGenerator):
         self._hold_the_values_to_the_conditions_a_slot_puts_on_its_range(graph)
         self._hold_the_nodes_of_a_map_to_their_key(graph)
         self._name_the_nodes_a_slot_refers_to(graph)
+        self._hold_a_number_to_the_whole_values_its_class_narrows_it_to(graph)
+        # The header has no name: the schema names no shapes graph.
+        add_schema_metadata(graph, self.schema, BNode())
         return graph
+
+    def _schema_as_written(self) -> SchemaView:
+        if self.declared is None:
+            raise ValueError("the generator has no schema as written: build it with from_schema")
+        return self.declared
+
+    def _hold_a_number_to_the_whole_values_its_class_narrows_it_to(self, graph: Graph) -> None:
+        """Reject a value with a fraction where a class narrows a slot to integers.
+
+        The context gives the literal the datatype of the slot, whichever class uses it, so its datatype cannot tell.
+        """
+        written = self._schema_as_written()
+        for _, slot, constraint in self._property_constraints(graph):
+            declared = written.induced_slot(slot.name, slot.owner).range
+            if declared == slot.range or not _is_integer(written, declared):
+                continue
+            check = BNode()
+            graph.add((constraint, SH.sparql, check))
+            graph.add((check, SH.message, Literal(f"The value of {slot.name} is a whole number in {slot.owner}.")))
+            graph.add((check, SH.select, Literal(WHOLE_VALUES)))
 
     def _check_each_node_against_the_class_its_value_names(self, graph: Graph) -> None:
         """Check each node with a property whose value names a class against the shape of that class.
@@ -180,9 +207,7 @@ class WotShaclGenerator(ShaclGenerator):
 
     def _name_the_nodes_a_slot_refers_to(self, graph: Graph) -> None:
         """Require an IRI of each node a slot refers to by the identifier of its class, not nests."""
-        declared = self.declared
-        if declared is None:
-            raise ValueError("the generator has no schema as written: build it with from_schema")
+        declared = self._schema_as_written()
         for shape, slot, constraint in self._property_constraints(graph):
             owner = next(name for name in self.schemaview.all_classes() if self._shape_of(name) == shape)
             written = declared.induced_slot(slot.name, owner)
@@ -346,3 +371,8 @@ def _shape_list(graph: Graph, shapes: Sequence[Node]) -> BNode:
     head = BNode()
     Collection(graph, head, list(shapes))
     return head
+
+
+def _is_integer(view: SchemaView, range_name: str | None) -> bool:
+    """Return whether ``range_name`` is a type whose values are ``xsd:integer`` numbers."""
+    return range_name in view.all_types() and URIRef(view.expand_curie(view.induced_type(range_name).uri)) == XSD.integer

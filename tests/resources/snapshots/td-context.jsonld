@@ -23,9 +23,777 @@
     "actions": {
       "@container": "@index",
       "@context": {
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "idempotent": {
+          "@id": "isIdempotent"
+        },
+        "input": {
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasInputSchema",
+          "@type": "@id"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "output": {
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasOutputSchema",
+          "@type": "@id"
+        },
+        "safe": {
+          "@id": "isSafe"
+        },
+        "synchronous": {
+          "@id": "isSynchronous"
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
         }
       },
       "@id": "hasActionAffordance",
@@ -38,24 +806,194 @@
     },
     "cancellation": {
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -69,6 +1007,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasCancellationSchema",
@@ -76,24 +1027,194 @@
     },
     "data": {
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -107,6 +1228,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasNotificationSchema",
@@ -114,24 +1248,194 @@
     },
     "dataResponse": {
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -145,6 +1449,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasNotificationResponseSchema",
@@ -160,9 +1477,1210 @@
     "events": {
       "@container": "@index",
       "@context": {
+        "cancellation": {
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasCancellationSchema",
+          "@type": "@id"
+        },
+        "data": {
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasNotificationSchema",
+          "@type": "@id"
+        },
+        "dataResponse": {
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasNotificationResponseSchema",
+          "@type": "@id"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "subscription": {
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasSubscriptionSchema",
+          "@type": "@id"
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@context": {
+            "const": {
+              "@id": "jsonschema:const",
+              "@type": "@json"
+            },
+            "contentEncoding": {
+              "@id": "jsonschema:contentEncoding",
+              "@language": null
+            },
+            "contentMediaType": {
+              "@id": "jsonschema:contentMediaType",
+              "@language": null
+            },
+            "default": {
+              "@id": "jsonschema:default",
+              "@type": "@json"
+            },
+            "description": {
+              "@id": "description"
+            },
+            "descriptions": {
+              "@container": "@language",
+              "@id": "descriptionInLanguage"
+            },
+            "enum": {
+              "@id": "jsonschema:enum",
+              "@type": "@json"
+            },
+            "exclusiveMaximum": {
+              "@id": "jsonschema:exclusiveMaximum",
+              "@type": "xsd:double"
+            },
+            "exclusiveMinimum": {
+              "@id": "jsonschema:exclusiveMinimum",
+              "@type": "xsd:double"
+            },
+            "format": {
+              "@id": "jsonschema:format",
+              "@language": null
+            },
+            "forms": {
+              "@container": "@list",
+              "@context": {
+                "additionalResponses": {
+                  "@container": "@list",
+                  "@context": {
+                    "contentType": {
+                      "@id": "hctl:forContentType",
+                      "@language": null
+                    },
+                    "schema": {
+                      "@id": "hctl:hasAdditionalOutputSchema",
+                      "@type": "@id"
+                    },
+                    "success": {
+                      "@id": "hctl:isSuccess"
+                    }
+                  },
+                  "@id": "hctl:additionalReturns",
+                  "@type": "@id"
+                },
+                "contentCoding": {
+                  "@id": "hctl:forContentCoding",
+                  "@language": null
+                },
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "href": {
+                  "@id": "hctl:hasTarget",
+                  "@type": "xsd:anyURI"
+                },
+                "op": {
+                  "@container": "@list",
+                  "@context": {
+                    "cancelaction": "td:cancelAction",
+                    "invokeaction": "td:invokeAction",
+                    "observeallproperties": "td:observeAllProperties",
+                    "observeproperty": "td:observeProperty",
+                    "queryaction": "td:queryAction",
+                    "queryallactions": "td:queryAllActions",
+                    "readallproperties": "td:readAllProperties",
+                    "readmultipleproperties": "td:readMultipleProperties",
+                    "readproperty": "td:readProperty",
+                    "subscribeallevents": "td:subscribeAllEvents",
+                    "subscribeevent": "td:subscribeEvent",
+                    "unobserveallproperties": "td:unobserveAllProperties",
+                    "unobserveproperty": "td:unobserveProperty",
+                    "unsubscribeallevents": "td:unsubscribeAllEvents",
+                    "unsubscribeevent": "td:unsubscribeEvent",
+                    "writeallproperties": "td:writeAllProperties",
+                    "writemultipleproperties": "td:writeMultipleProperties",
+                    "writeproperty": "td:writeProperty"
+                  },
+                  "@id": "hctl:hasOperationType",
+                  "@type": "@vocab"
+                },
+                "response": {
+                  "@id": "hctl:returns",
+                  "@type": "@id"
+                },
+                "scopes": {
+                  "@container": "@list",
+                  "@id": "wotsec:scopes",
+                  "@language": null
+                },
+                "security": {
+                  "@container": "@list",
+                  "@id": "hasSecurityConfiguration",
+                  "@type": "@id"
+                },
+                "subprotocol": {
+                  "@id": "hctl:forSubProtocol",
+                  "@language": null
+                }
+              },
+              "@id": "hasForm",
+              "@type": "@id"
+            },
+            "items": {
+              "@container": "@list",
+              "@id": "jsonschema:items",
+              "@type": "@id"
+            },
+            "maxItems": {
+              "@id": "jsonschema:maxItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "maxLength": {
+              "@id": "jsonschema:maxLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "maximum": {
+              "@id": "jsonschema:maximum",
+              "@type": "xsd:double"
+            },
+            "minItems": {
+              "@id": "jsonschema:minItems",
+              "@type": "xsd:unsignedInt"
+            },
+            "minLength": {
+              "@id": "jsonschema:minLength",
+              "@type": "xsd:unsignedInt"
+            },
+            "minimum": {
+              "@id": "jsonschema:minimum",
+              "@type": "xsd:double"
+            },
+            "multipleOf": {
+              "@id": "jsonschema:multipleOf",
+              "@type": "xsd:double"
+            },
+            "name": {
+              "@id": "name",
+              "@language": null
+            },
+            "observable": {
+              "@id": "isObservable"
+            },
+            "oneOf": {
+              "@container": "@list",
+              "@id": "jsonschema:oneOf",
+              "@type": "@id"
+            },
+            "pattern": {
+              "@id": "jsonschema:pattern",
+              "@language": null
+            },
+            "properties": {
+              "@container": "@index",
+              "@id": "jsonschema:properties",
+              "@index": "propertyName",
+              "@type": "@id"
+            },
+            "readOnly": {
+              "@id": "jsonschema:readOnly"
+            },
+            "required": {
+              "@container": "@list",
+              "@id": "jsonschema:required",
+              "@language": null
+            },
+            "title": {
+              "@id": "title"
+            },
+            "titles": {
+              "@container": "@language",
+              "@id": "titleInLanguage"
+            },
+            "type": {
+              "@context": {
+                "array": "jsonschema:ArraySchema",
+                "boolean": "jsonschema:BooleanSchema",
+                "integer": "jsonschema:IntegerSchema",
+                "null": "jsonschema:NullSchema",
+                "number": "jsonschema:NumberSchema",
+                "object": "jsonschema:ObjectSchema",
+                "string": "jsonschema:StringSchema"
+              },
+              "@id": "jsonschema:type",
+              "@type": "@vocab"
+            },
+            "unit": {
+              "@id": "qudt:unit",
+              "@type": "@id"
+            },
+            "uriVariables": {
+              "@container": "@index",
+              "@id": "hasUriTemplateSchema",
+              "@index": "name",
+              "@type": "@id"
+            },
+            "writeOnly": {
+              "@id": "jsonschema:writeOnly"
+            }
+          },
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
         }
       },
       "@id": "hasEventAffordance",
@@ -171,6 +2689,81 @@
     },
     "forms": {
       "@container": "@list",
+      "@context": {
+        "additionalResponses": {
+          "@container": "@list",
+          "@context": {
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "schema": {
+              "@id": "hctl:hasAdditionalOutputSchema",
+              "@type": "@id"
+            },
+            "success": {
+              "@id": "hctl:isSuccess"
+            }
+          },
+          "@id": "hctl:additionalReturns",
+          "@type": "@id"
+        },
+        "contentCoding": {
+          "@id": "hctl:forContentCoding",
+          "@language": null
+        },
+        "contentType": {
+          "@id": "hctl:forContentType",
+          "@language": null
+        },
+        "href": {
+          "@id": "hctl:hasTarget",
+          "@type": "xsd:anyURI"
+        },
+        "op": {
+          "@container": "@list",
+          "@context": {
+            "cancelaction": "td:cancelAction",
+            "invokeaction": "td:invokeAction",
+            "observeallproperties": "td:observeAllProperties",
+            "observeproperty": "td:observeProperty",
+            "queryaction": "td:queryAction",
+            "queryallactions": "td:queryAllActions",
+            "readallproperties": "td:readAllProperties",
+            "readmultipleproperties": "td:readMultipleProperties",
+            "readproperty": "td:readProperty",
+            "subscribeallevents": "td:subscribeAllEvents",
+            "subscribeevent": "td:subscribeEvent",
+            "unobserveallproperties": "td:unobserveAllProperties",
+            "unobserveproperty": "td:unobserveProperty",
+            "unsubscribeallevents": "td:unsubscribeAllEvents",
+            "unsubscribeevent": "td:unsubscribeEvent",
+            "writeallproperties": "td:writeAllProperties",
+            "writemultipleproperties": "td:writeMultipleProperties",
+            "writeproperty": "td:writeProperty"
+          },
+          "@id": "hctl:hasOperationType",
+          "@type": "@vocab"
+        },
+        "response": {
+          "@id": "hctl:returns",
+          "@type": "@id"
+        },
+        "scopes": {
+          "@container": "@list",
+          "@id": "wotsec:scopes",
+          "@language": null
+        },
+        "security": {
+          "@container": "@list",
+          "@id": "hasSecurityConfiguration",
+          "@type": "@id"
+        },
+        "subprotocol": {
+          "@id": "hctl:forSubProtocol",
+          "@language": null
+        }
+      },
       "@id": "hasForm",
       "@type": "@id"
     },
@@ -181,24 +2774,194 @@
     },
     "input": {
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -212,6 +2975,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasInputSchema",
@@ -225,6 +3001,27 @@
     "links": {
       "@container": "@list",
       "@context": {
+        "anchor": {
+          "@id": "hctl:hasAnchor",
+          "@type": "xsd:anyURI"
+        },
+        "href": {
+          "@id": "hctl:hasTarget",
+          "@type": "xsd:anyURI"
+        },
+        "hreflang": {
+          "@container": "@list",
+          "@id": "hctl:hasHreflang",
+          "@language": null
+        },
+        "rel": {
+          "@id": "hctl:hasRelationType",
+          "@language": null
+        },
+        "sizes": {
+          "@id": "hctl:hasSizes",
+          "@language": null
+        },
         "type": {
           "@id": "hctl:hintsAtMediaType",
           "@language": null
@@ -246,24 +3043,194 @@
     },
     "output": {
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -277,6 +3244,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasOutputSchema",
@@ -290,18 +3270,173 @@
     "properties": {
       "@container": "@index",
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
+        },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
         },
         "name": {
           "@id": "name",
           "@language": null
         },
+        "observable": {
+          "@id": "isObservable"
+        },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
+        },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
         },
         "properties": {
           "@container": "@index",
@@ -317,6 +3452,21 @@
           "@index": "name",
           "@type": "@id"
         },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
+        },
         "type": {
           "@context": {
             "array": "jsonschema:ArraySchema",
@@ -329,6 +3479,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasPropertyAffordance",
@@ -339,30 +3502,201 @@
       "@id": "jsonschema:propertyName",
       "@language": null
     },
+    "qudt": "http://qudt.org/schema/qudt/",
     "safe": {
       "@id": "isSafe"
     },
     "schemaDefinitions": {
       "@container": "@id",
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -376,6 +3710,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "schemaDefinitions",
@@ -389,8 +3736,36 @@
     "securityDefinitions": {
       "@container": "@id",
       "@context": {
+        "alg": {
+          "@id": "wotsec:alg",
+          "@language": null
+        },
+        "allOf": {
+          "@container": "@list",
+          "@id": "wotsec:allOf",
+          "@language": null
+        },
+        "authorization": {
+          "@id": "wotsec:authorization",
+          "@type": "xsd:anyURI"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "flow": {
+          "@id": "wotsec:flow",
+          "@language": null
+        },
         "format": {
           "@id": "wotsec:format",
+          "@language": null
+        },
+        "identity": {
+          "@id": "wotsec:identity",
           "@language": null
         },
         "in": {
@@ -405,6 +3780,42 @@
           "@container": "@list",
           "@id": "wotsec:oneOf",
           "@language": null
+        },
+        "proxy": {
+          "@id": "wotsec:proxy",
+          "@type": "xsd:anyURI"
+        },
+        "qop": {
+          "@id": "wotsec:qop",
+          "@language": null
+        },
+        "refresh": {
+          "@id": "wotsec:refresh",
+          "@type": "xsd:anyURI"
+        },
+        "scheme": {
+          "@context": {
+            "apikey": "wotsec:APIKeySecurityScheme",
+            "auto": "wotsec:AutoSecurityScheme",
+            "basic": "wotsec:BasicSecurityScheme",
+            "bearer": "wotsec:BearerSecurityScheme",
+            "combo": "wotsec:ComboSecurityScheme",
+            "digest": "wotsec:DigestSecurityScheme",
+            "nosec": "wotsec:NoSecurityScheme",
+            "oauth2": "wotsec:OAuth2SecurityScheme",
+            "psk": "wotsec:PSKSecurityScheme"
+          },
+          "@id": "wotsec:scheme",
+          "@type": "@vocab"
+        },
+        "scopes": {
+          "@container": "@list",
+          "@id": "wotsec:scopes",
+          "@language": null
+        },
+        "token": {
+          "@id": "wotsec:token",
+          "@type": "xsd:anyURI"
         }
       },
       "@id": "definesSecurityScheme",
@@ -412,24 +3823,194 @@
     },
     "subscription": {
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -443,6 +4024,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasSubscriptionSchema",
@@ -467,24 +4061,194 @@
     "uriVariables": {
       "@container": "@index",
       "@context": {
+        "const": {
+          "@id": "jsonschema:const",
+          "@type": "@json"
+        },
+        "contentEncoding": {
+          "@id": "jsonschema:contentEncoding",
+          "@language": null
+        },
+        "contentMediaType": {
+          "@id": "jsonschema:contentMediaType",
+          "@language": null
+        },
+        "default": {
+          "@id": "jsonschema:default",
+          "@type": "@json"
+        },
+        "description": {
+          "@id": "description"
+        },
+        "descriptions": {
+          "@container": "@language",
+          "@id": "descriptionInLanguage"
+        },
+        "enum": {
+          "@id": "jsonschema:enum",
+          "@type": "@json"
+        },
+        "exclusiveMaximum": {
+          "@id": "jsonschema:exclusiveMaximum",
+          "@type": "xsd:double"
+        },
+        "exclusiveMinimum": {
+          "@id": "jsonschema:exclusiveMinimum",
+          "@type": "xsd:double"
+        },
         "format": {
           "@id": "jsonschema:format",
           "@language": null
         },
+        "forms": {
+          "@container": "@list",
+          "@context": {
+            "additionalResponses": {
+              "@container": "@list",
+              "@context": {
+                "contentType": {
+                  "@id": "hctl:forContentType",
+                  "@language": null
+                },
+                "schema": {
+                  "@id": "hctl:hasAdditionalOutputSchema",
+                  "@type": "@id"
+                },
+                "success": {
+                  "@id": "hctl:isSuccess"
+                }
+              },
+              "@id": "hctl:additionalReturns",
+              "@type": "@id"
+            },
+            "contentCoding": {
+              "@id": "hctl:forContentCoding",
+              "@language": null
+            },
+            "contentType": {
+              "@id": "hctl:forContentType",
+              "@language": null
+            },
+            "href": {
+              "@id": "hctl:hasTarget",
+              "@type": "xsd:anyURI"
+            },
+            "op": {
+              "@container": "@list",
+              "@context": {
+                "cancelaction": "td:cancelAction",
+                "invokeaction": "td:invokeAction",
+                "observeallproperties": "td:observeAllProperties",
+                "observeproperty": "td:observeProperty",
+                "queryaction": "td:queryAction",
+                "queryallactions": "td:queryAllActions",
+                "readallproperties": "td:readAllProperties",
+                "readmultipleproperties": "td:readMultipleProperties",
+                "readproperty": "td:readProperty",
+                "subscribeallevents": "td:subscribeAllEvents",
+                "subscribeevent": "td:subscribeEvent",
+                "unobserveallproperties": "td:unobserveAllProperties",
+                "unobserveproperty": "td:unobserveProperty",
+                "unsubscribeallevents": "td:unsubscribeAllEvents",
+                "unsubscribeevent": "td:unsubscribeEvent",
+                "writeallproperties": "td:writeAllProperties",
+                "writemultipleproperties": "td:writeMultipleProperties",
+                "writeproperty": "td:writeProperty"
+              },
+              "@id": "hctl:hasOperationType",
+              "@type": "@vocab"
+            },
+            "response": {
+              "@id": "hctl:returns",
+              "@type": "@id"
+            },
+            "scopes": {
+              "@container": "@list",
+              "@id": "wotsec:scopes",
+              "@language": null
+            },
+            "security": {
+              "@container": "@list",
+              "@id": "hasSecurityConfiguration",
+              "@type": "@id"
+            },
+            "subprotocol": {
+              "@id": "hctl:forSubProtocol",
+              "@language": null
+            }
+          },
+          "@id": "hasForm",
+          "@type": "@id"
+        },
+        "items": {
+          "@container": "@list",
+          "@id": "jsonschema:items",
+          "@type": "@id"
+        },
+        "maxItems": {
+          "@id": "jsonschema:maxItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "maxLength": {
+          "@id": "jsonschema:maxLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "maximum": {
+          "@id": "jsonschema:maximum",
+          "@type": "xsd:double"
+        },
+        "minItems": {
+          "@id": "jsonschema:minItems",
+          "@type": "xsd:unsignedInt"
+        },
+        "minLength": {
+          "@id": "jsonschema:minLength",
+          "@type": "xsd:unsignedInt"
+        },
+        "minimum": {
+          "@id": "jsonschema:minimum",
+          "@type": "xsd:double"
+        },
+        "multipleOf": {
+          "@id": "jsonschema:multipleOf",
+          "@type": "xsd:double"
+        },
         "name": {
           "@id": "name",
           "@language": null
+        },
+        "observable": {
+          "@id": "isObservable"
         },
         "oneOf": {
           "@container": "@list",
           "@id": "jsonschema:oneOf",
           "@type": "@id"
         },
+        "pattern": {
+          "@id": "jsonschema:pattern",
+          "@language": null
+        },
         "properties": {
           "@container": "@index",
           "@id": "jsonschema:properties",
           "@index": "propertyName",
           "@type": "@id"
+        },
+        "readOnly": {
+          "@id": "jsonschema:readOnly"
+        },
+        "required": {
+          "@container": "@list",
+          "@id": "jsonschema:required",
+          "@language": null
+        },
+        "title": {
+          "@id": "title"
+        },
+        "titles": {
+          "@container": "@language",
+          "@id": "titleInLanguage"
         },
         "type": {
           "@context": {
@@ -498,6 +4262,19 @@
           },
           "@id": "jsonschema:type",
           "@type": "@vocab"
+        },
+        "unit": {
+          "@id": "qudt:unit",
+          "@type": "@id"
+        },
+        "uriVariables": {
+          "@container": "@index",
+          "@id": "hasUriTemplateSchema",
+          "@index": "name",
+          "@type": "@id"
+        },
+        "writeOnly": {
+          "@id": "jsonschema:writeOnly"
         }
       },
       "@id": "hasUriTemplateSchema",
@@ -505,10 +4282,41 @@
       "@type": "@id"
     },
     "version": {
+      "@context": {
+        "instance": {
+          "@id": "instance",
+          "@language": null
+        },
+        "model": {
+          "@id": "model",
+          "@language": null
+        }
+      },
       "@id": "hasVersionInfo",
       "@type": "@id"
     },
     "wotsec": "https://www.w3.org/2019/wot/security#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
-  }
+  },
+  "dcterms:contributor": [
+    "https://vcharpenay.link/#me",
+    "http://maxime-lefrancois.info/me#",
+    "http://purl.org/net/mpoveda"
+  ],
+  "dcterms:created": "2023-12-05T00:00:00+00:00",
+  "dcterms:creator": "mailto:mahda.noura@siemens.com",
+  "dcterms:license": "http://purl.org/NET/rdflicense/cc-by4.0",
+  "dcterms:modified": "2026-12-10T00:00:00+00:00",
+  "dcterms:publisher": {
+    "@type": "schemaorg:Organization",
+    "schemaorg:name": "W3C Web of Things Working Group",
+    "schemaorg:url": "https://www.w3.org/WoT/WG/"
+  },
+  "description": "Vocabulary to describe the metadata and interfaces of Things in the W3C Web of Things.",
+  "owl:priorVersion": "https://www.w3.org/2022/wot/td/v1.1",
+  "rdfs:seeAlso": [
+    "https://www.w3.org/TR/wot-thing-description-2.0/"
+  ],
+  "title": "Thing Description",
+  "version": "td-next"
 }
