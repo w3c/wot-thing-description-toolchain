@@ -8,6 +8,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 from linkml_runtime.linkml_model import ClassDefinition, SlotDefinition
+from linkml_runtime.linkml_model.meta import AnonymousSlotExpression
 from linkml_runtime.utils.schemaview import SchemaView
 
 from ..artifacts.jsonschema.traversal import is_linkml_any
@@ -25,6 +26,8 @@ SVG_FONT = "Courier"
 HIDE_DETAILS_FOR: set[str] = {"MultiLanguage"}
 
 URI_ENUM = "linkml:uri"
+ARRAY = "Array"
+ARRAY_OF = "(Array of)"
 
 
 def _linkml_any_classes(sv: SchemaView) -> set[str]:
@@ -52,14 +55,34 @@ def _range_label(rng: str | None, sv: SchemaView, range_labels: Mapping[str, str
     return range_labels.get(rng, rng)
 
 
+def _alternative_labels(
+    alternative: AnonymousSlotExpression | SlotDefinition,
+    slot: SlotDefinition,
+    sv: SchemaView,
+    range_labels: Mapping[str, str],
+) -> list[str]:
+    """Return the labels of the types an alternative allows: its range, or else those of its own alternatives."""
+    nested = alternative.exactly_one_of or alternative.any_of
+    ranges = [alternative.range] if alternative.range or not nested else [each.range for each in nested]
+    labels = (_range_label(rng or slot.range, sv, range_labels) for rng in ranges)
+    return list(dict.fromkeys(label for label in labels if label))
+
+
 def _slot_type_text(slot: SlotDefinition, sv: SchemaView, range_labels: Mapping[str, str]) -> str:
-    """Return the type of an induced slot, its ``exactly_one_of`` or ``any_of`` alternatives joined with "or"."""
+    """Return the type of an induced slot, its ``exactly_one_of`` or ``any_of`` alternatives joined with "or".
+
+    An array of one member type is "(Array of)" that type; an array of several member types is "Array".
+    """
     alternatives = slot.exactly_one_of or slot.any_of or [slot]
     texts: dict[str, None] = {}
     for alternative in alternatives:
-        label = _range_label(alternative.range or slot.range, sv, range_labels)
-        if label:
-            texts[f"(Array of) {label}" if alternative.multivalued else label] = None
+        labels = _alternative_labels(alternative, slot, sv, range_labels)
+        if not alternative.multivalued:
+            texts.update(dict.fromkeys(labels))
+        elif len(labels) == 1:
+            texts[f"{ARRAY_OF} {labels[0]}"] = None
+        elif labels:
+            texts[ARRAY] = None
     return " or ".join(texts)
 
 
@@ -67,11 +90,13 @@ def _format_type_html(type_text: str) -> str:
     parts = type_text.split(" or ")
     formatted_parts = []
     for part in parts:
-        if part.startswith("(Array of) "):
-            range_part = part.replace("(Array of) ", "")
+        if part.startswith(f"{ARRAY_OF} "):
+            range_part = part.removeprefix(f"{ARRAY_OF} ")
             formatted_parts.append(
-                f'<FONT COLOR="black">(Array of)</FONT> <FONT COLOR="{ORANGE}">{_escape_dot(range_part)}</FONT>'
+                f'<FONT COLOR="black">{ARRAY_OF}</FONT> <FONT COLOR="{ORANGE}">{_escape_dot(range_part)}</FONT>'
             )
+        elif part == ARRAY:
+            formatted_parts.append(f'<FONT COLOR="black">{ARRAY}</FONT>')
         else:
             formatted_parts.append(f'<FONT COLOR="{ORANGE}">{_escape_dot(part)}</FONT>')
     return ' <FONT COLOR="black">or</FONT> '.join(formatted_parts)

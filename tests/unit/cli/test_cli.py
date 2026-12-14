@@ -1,6 +1,7 @@
 """Exit codes of the wot-toolchain command line interface and of the snippet validation script."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -268,6 +269,42 @@ def test_diagram_is_drawn_for_a_vocabulary_the_root_schema_does_not_import(tmp_p
     result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
     assert result.exit_code == 0
     assert "Gadget" in (tmp_path / "out" / "static" / "visualization" / "ext.svg").read_text(encoding="utf-8")
+
+
+_MIXED_ARRAY_SCHEMA = _BASE_SCHEMA + """      scope:
+        slot_uri: base:scope
+        exactly_one_of:
+          - range: uri
+          - multivalued: true
+            any_of:
+              - range: uri
+              - range: Any
+      names:
+        slot_uri: base:names
+        exactly_one_of:
+          - range: uri
+          - multivalued: true
+            any_of:
+              - range: uri
+  Any:
+    class_uri: linkml:Any
+"""
+
+
+def test_diagram_shows_an_array_of_several_member_types_as_array(tmp_path):
+    (tmp_path / "base.yaml").write_text(_MIXED_ARRAY_SCHEMA, encoding="utf-8")
+    vocabulary = {"schema": "base.yaml", "prefix": "base", "diagram": "base.svg"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"visualization": {"range_labels": {"uri": "anyURI"}}}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0, result.output
+    dot = (tmp_path / "out" / "static" / "visualization" / "base.svg.dot").read_text(encoding="utf-8")
+    types = {row.split("</FONT> : ")[0].rsplit(">", 1)[-1]: re.sub(r"<[^>]+>", "", row.split("</FONT> : ")[1].split("</TD>")[0]) for row in dot.split("<TR>") if "</FONT> : " in row}
+    assert types["scope"] == "anyURI or Array"
+    assert types["names"] == "anyURI or (Array of) anyURI"
+    assert types["label"] == "string"
+    assert '<FONT COLOR="black">Array</FONT>' in dot
 
 
 def _generated_files(tmp_path: Path, name: str, vocabularies: list[dict[str, str]]) -> dict[str, bytes]:

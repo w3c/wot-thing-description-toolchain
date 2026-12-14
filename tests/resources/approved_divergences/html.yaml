@@ -62,6 +62,36 @@ divergences:
       rdf:langString; the OWL range is rdf:PlainLiteral to cover both types.
     expected_generated:
       text: string or rdf:langString
+  - id: html-thing-at-type-type
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: table_cell
+      section_id: sec-core-vocabulary-definition
+      table: Vocabulary Terms in Thing Level
+      row_id: td-vocab-at-type--Thing
+      column: 3
+    rationale: >-
+      JSON-LD 1.1 requires the value of @type on a node object to be an IRI
+      reference, a compact IRI or a term expanding into an IRI; it is never a
+      plain string.
+    expected_generated:
+      text: anyURI or Array of anyURI
+  - id: html-interaction-affordance-at-type-type
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: table_cell
+      section_id: sec-core-vocabulary-definition
+      table: Vocabulary Terms in InteractionAffordance Level
+      row_id: td-vocab-at-type--InteractionAffordance
+      column: 3
+    rationale: >-
+      JSON-LD 1.1 requires the value of @type on a node object to be an IRI
+      reference, a compact IRI or a term expanding into an IRI; it is never a
+      plain string.
+    expected_generated:
+      text: anyURI or Array of anyURI
   - id: html-data-schema-title-type
     category: semantic-correction
     review: approved
