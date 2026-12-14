@@ -219,6 +219,9 @@ def _build_dot_from_schema_view(sv: SchemaView, *, local_classes: set[str], rang
         f'  edge  [fontname="{SVG_FONT}", fontsize=9, color="black"];',
         "",
     ]
+    nodes: dict[str, str] = {}
+    edges: list[str] = []
+    referrers: dict[str, set[str]] = defaultdict(set)
 
     for class_name in all_classes:
         if not _is_visible(class_name):
@@ -235,14 +238,15 @@ def _build_dot_from_schema_view(sv: SchemaView, *, local_classes: set[str], rang
                 f'<TR><TD BGCOLOR="{HEADER_BG}" WIDTH="200"><B><FONT COLOR="{ORANGE}">{_escape_dot(class_name)}</FONT></B></TD></TR>'
                 f"{attr_rows}</TABLE>>"
             )
-        lines.append(f'  "{class_name}" [label={label}];')
+        nodes[class_name] = f'  "{class_name}" [label={label}];'
 
     for child, class_def in all_classes.items():
         if not _is_visible(child) or not class_def.is_a:
             continue
         parent = _collapse_to_visible_ancestor(class_def.is_a, all_classes, hidden=hidden, stop_at=kept_external_bases)
         if parent and _is_visible(parent):
-            lines.append(f'  "{child}" -> "{parent}" [arrowhead=empty, color="{GRAY_BORDER}"];')
+            referrers[parent].add(child)
+            edges.append(f'  "{child}" -> "{parent}" [arrowhead=empty, color="{GRAY_BORDER}"];')
 
     edge_groups: dict[tuple[str, str, str], list[str]] = defaultdict(list)
     for src, class_def in all_classes.items():
@@ -264,8 +268,12 @@ def _build_dot_from_schema_view(sv: SchemaView, *, local_classes: set[str], rang
             for label in labels
         )
         merged_label = f'<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1">{label_rows}</TABLE>>'
-        lines.append(f'  "{src}" -> "{dst}" [label={merged_label}, minlen=1, arrowhead=open, color="black"];')
+        referrers[dst].add(src)
+        edges.append(f'  "{src}" -> "{dst}" [label={merged_label}, minlen=1, arrowhead=open, color="black"];')
 
+    # dot crosses fewer arrows when the classes that most other classes point to are declared first.
+    lines += [nodes[name] for name in sorted(nodes, key=lambda name: -len(referrers[name] - {name}))]
+    lines += edges
     lines.append("}")
     return "\n".join(lines)
 

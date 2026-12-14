@@ -279,7 +279,7 @@ classes:
     is_a: DataSchema
     annotations:
       spec_description: >-
-        Metadata describing data of type array. This subclass is indicated by the value `array` assigned to type in DataSchema instances.
+        Metadata describing data of type [=array=]. This [=subclass=] is indicated by the value `array` assigned to `type` in `DataSchema` instances.
     extra_slots:
       allowed: true
     slots:
@@ -315,7 +315,7 @@ classes:
               - "boolean"
     annotations:
       spec_description: >-
-        Metadata describing data of type `boolean`. This subclass is indicated by the value `boolean` assigned to type in `DataSchema` instances.
+        Metadata describing data of type `boolean`. This [=subclass=] is indicated by the value `boolean` assigned to `type` in `DataSchema` instances.
     extra_slots:
       allowed: true
   NumberSchema:
@@ -332,7 +332,7 @@ classes:
               - "number"
     annotations:
       spec_description: >-
-        Metadata describing data of type `number`. This subclass is indicated by the value `number` assigned to type in `DataSchema` instances.
+        Metadata describing data of type `number`. This [=subclass=] is indicated by the value `number` assigned to `type` in `DataSchema` instances.
     extra_slots:
       allowed: true
     slots:
@@ -349,7 +349,7 @@ classes:
     is_a: DataSchema
     annotations:
       spec_description: >-
-        Metadata describing data of type `integer`. This Subclass is indicated by the value `integer` assigned to `type` in `DataSchema` instances.
+        Metadata describing data of type `integer`. This [=Subclass=] is indicated by the value `integer` assigned to `type` in `DataSchema` instances.
     extra_slots:
       allowed: true
     slots:
@@ -382,7 +382,7 @@ classes:
     is_a: DataSchema
     annotations:
       spec_description: >-
-        Metadata describing data of type Object. This Subclass is indicated by the value `object` assigned to `type` in `DataSchema` instances.
+        Metadata describing data of type [=Object=]. This [=Subclass=] is indicated by the value `object` assigned to `type` in `DataSchema` instances.
     extra_slots:
       allowed: true
     slots:
@@ -415,7 +415,7 @@ classes:
               - "string"
     annotations:
       spec_description: >-
-        Metadata describing data of type `string`. This Subclass is indicated by the value `string` assigned to `type` in `DataSchema` instances.
+        Metadata describing data of type `string`. This [=Subclass=] is indicated by the value `string` assigned to `type` in `DataSchema` instances.
     extra_slots:
       allowed: true
     attributes:

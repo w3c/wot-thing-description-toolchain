@@ -381,6 +381,18 @@ def test_diagram_leaves_out_what_the_specification_tables_leave_out(tmp_path):
     assert not [row for row in rows if row.startswith("third")]
 
 
+def test_diagram_declares_the_most_referenced_classes_first(tmp_path):
+    (tmp_path / "base.yaml").write_text(_CARDINALITY_SCHEMA, encoding="utf-8")
+    vocabulary = {"schema": "base.yaml", "prefix": "base", "diagram": "base.svg"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"visualization": None}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0, result.output
+    dot = (tmp_path / "out" / "static" / "visualization" / "base.svg.dot").read_text(encoding="utf-8")
+    assert re.findall(r'^  "(\w+)" \[label=', dot, re.M) == ["Part", "Thing", "MultiLanguage"]
+
+
 def _generated_files(tmp_path: Path, name: str, vocabularies: list[dict[str, str]]) -> dict[str, bytes]:
     """Generate every artifact of ``vocabularies`` into the directory ``name`` and return the bytes of each file."""
     generators = yaml.safe_load(REPO_CONFIG.read_text(encoding="utf-8"))["generators"]

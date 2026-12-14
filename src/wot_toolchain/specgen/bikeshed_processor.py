@@ -25,6 +25,7 @@ Die On: nothing
 """
 
 SECTION_MARKER_ATTR = "data-wot-toolchain-section"
+_UNRESOLVED_LINK = re.compile(r'<u class="link-error"[^>]*>(.*?)</u>', re.DOTALL)
 
 
 def build_anchors_block(glossary_path: Path | None) -> str:
@@ -125,6 +126,7 @@ def process_fragments(
         processed_html = html_path.read_text(encoding="utf-8")
         body_content = _extract_body(processed_html)
         processed_fragments = _split_by_markers(body_content, section_ids)
+        _report_unresolved_links(section_ids, processed_fragments)
 
         bs_path.unlink(missing_ok=True)
         html_path.unlink(missing_ok=True)
@@ -134,6 +136,13 @@ def process_fragments(
     except Exception:
         logger.exception("Bikeshed fragment processing failed. Returning unprocessed fragments.")
         return list(fragments)
+
+
+def _report_unresolved_links(section_ids: list[str], fragments: list[str]) -> None:
+    """Log an error for every link that Bikeshed could not resolve to a glossary term."""
+    for section_id, fragment in zip(section_ids, fragments):
+        for term in _UNRESOLVED_LINK.findall(fragment):
+            logger.error("section %s links to [=%s=], which is not a term in the glossary", section_id, term)
 
 
 def _extract_body(html_str: str) -> str:

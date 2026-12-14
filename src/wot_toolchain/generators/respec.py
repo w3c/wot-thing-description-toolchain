@@ -179,7 +179,7 @@ def generate_respec_spec(
 
     This function:
       • Converts Markdown and annotations to HTML
-      • Applies glossary linking (bibliography [[...]] refs pass through for ReSpec)
+      • Resolves [=Term=] links against the glossary (bibliography [[...]] refs pass through for ReSpec)
       • Renders each class section with Jinja templates
       • Injects the resulting HTML into the ReSpec index template
 
