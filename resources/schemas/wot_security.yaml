@@ -234,20 +234,6 @@ classes:
       - descriptions
       - proxy
       - scheme
-    slot_usage:
-      atType:
-        range: string
-        exactly_one_of:
-          - range: string
-            pattern: '^\S+$'
-            none_of:
-              - equals_string: "tm:ThingModel"
-          - range: string
-            multivalued: true
-            minimum_cardinality: 1
-            pattern: '^\S+$'
-            none_of:
-              - equals_string: "tm:ThingModel"
   NoSecurityScheme:
     description: >-
       A security configuration indicating there is no authentication or other mechanism required to access the resource.
