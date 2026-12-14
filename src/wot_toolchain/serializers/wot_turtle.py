@@ -39,12 +39,20 @@ class WotTurtleSerializer(LongTurtleSerializer):
         SKOS.inScheme,
     ]
 
-    topClasses = [OWL.Ontology, OWL.Class, RDFS.Class]
+    sections: tuple[tuple[str, tuple[Node, ...]], ...] = (
+        ("Ontology", (OWL.Ontology,)),
+        ("Classes", (OWL.Class, RDFS.Class)),
+        ("Object Properties", (OWL.ObjectProperty,)),
+        ("Datatype Properties", (OWL.DatatypeProperty,)),
+        ("Annotation Properties", (OWL.AnnotationProperty,)),
+        ("Individuals", ()),
+    )
 
     def __init__(self, store: Graph) -> None:
         """Create a serializer for ``store`` that writes ``rdf:type`` in full instead of ``a``."""
         super().__init__(store)
         self.keywords = {}
+        self._section_starts: dict[Node, str] = {}
 
     def startDocument(self) -> None:
         """Write the optional ``BASE`` and the namespace declarations as ``@prefix`` lines, sorted by prefix."""
@@ -58,53 +66,28 @@ class WotTurtleSerializer(LongTurtleSerializer):
             self.write("\n")
 
     def orderSubjects(self) -> list[Node]:
-        """Order subjects: ontologies, classes, individuals, other named subjects such as properties, blank nodes.
+        """Order subjects by section, each section by IRI, and blank nodes last.
 
-        Individuals are named subjects with an ``rdf:type`` that is neither a top class nor an OWL property type.
-        Every group except the blank nodes is sorted by IRI.
+        A subject belongs to the first section whose type it has; a named subject of another type is an individual.
         """
-        seen: dict[Node, bool] = {}
-        subjects: list[Node] = []
+        named = sorted((s for s in self._subjects if not isinstance(s, BNode)), key=str)
+        ordered: dict[Node, None] = {}
+        self._section_starts = {}
+        for header, types in self.sections:
+            members = [s for s in named if s not in ordered and self._belongs_to(s, types)]
+            if members:
+                self._section_starts[members[0]] = header
+            ordered.update(dict.fromkeys(members))
+        for subject in ordered:
+            self._topLevels[subject] = True
+        return [*ordered, *(s for s in self._subjects if s not in ordered)]
 
-        for class_uri in self.topClasses:
-            members = sorted(
-                (s for s in self.store.subjects(RDF.type, class_uri) if not isinstance(s, BNode)),
-                key=lambda s: str(s),
-            )
-            for member in members:
-                if member not in seen:
-                    subjects.append(member)
-                    self._topLevels[member] = True
-                    seen[member] = True
+    def _belongs_to(self, subject: Node, types: tuple[Node, ...]) -> bool:
+        """Return whether ``subject`` has one of ``types``; a section without types takes every subject."""
+        return not types or any((subject, RDF.type, kind) in self.store for kind in types)
 
-        individuals = sorted(
-            (
-                s
-                for s in self._subjects
-                if s not in seen
-                and not isinstance(s, BNode)
-                and any(
-                    o
-                    for o in self.store.objects(s, RDF.type)
-                    if o not in {OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty}
-                    and o not in set(self.topClasses)
-                )
-            ),
-            key=lambda s: str(s),
-        )
-        for s in individuals:
-            subjects.append(s)
-            seen[s] = True
-
-        properties = sorted(
-            (s for s in self._subjects if s not in seen and not isinstance(s, BNode)),
-            key=lambda s: str(s),
-        )
-        for s in properties:
-            subjects.append(s)
-            seen[s] = True
-
-        bnodes = [s for s in self._subjects if s not in seen]
-        subjects.extend(bnodes)
-
-        return subjects
+    def statement(self, subject: Node) -> bool:
+        """Write the header of the section that ``subject`` starts, then the subject."""
+        if header := self._section_starts.get(subject):
+            self.write(f"\n# {header}\n")
+        return bool(super().statement(subject))
