@@ -77,6 +77,36 @@ divergences:
       plain string.
     expected_generated:
       text: anyURI or Array of anyURI
+  - id: html-data-schema-at-type-type
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: table_cell
+      section_id: sec-data-schema-vocabulary-definition
+      table: Vocabulary Terms in DataSchema Level
+      row_id: td-vocab-at-type--DataSchema
+      column: 3
+    rationale: >-
+      JSON-LD 1.1 requires the value of @type on a node object to be an IRI
+      reference, a compact IRI or a term expanding into an IRI; it is never a
+      plain string.
+    expected_generated:
+      text: anyURI or Array of anyURI
+  - id: html-security-scheme-at-type-type
+    category: semantic-correction
+    review: approved
+    upstream_locator:
+      kind: table_cell
+      section_id: sec-security-vocabulary-definition
+      table: Vocabulary Terms in SecurityScheme Level
+      row_id: td-vocab-at-type--SecurityScheme
+      column: 3
+    rationale: >-
+      JSON-LD 1.1 requires the value of @type on a node object to be an IRI
+      reference, a compact IRI or a term expanding into an IRI; it is never a
+      plain string.
+    expected_generated:
+      text: anyURI or Array of anyURI
   - id: html-interaction-affordance-at-type-type
     category: semantic-correction
     review: approved
