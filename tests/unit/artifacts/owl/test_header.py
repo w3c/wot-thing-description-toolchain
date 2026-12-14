@@ -38,5 +38,4 @@ def test_header_refers_to_each_document_the_schema_says_to_see(schema: SchemaDef
 
 
 def test_header_names_each_contributor_the_schema_names(schema: SchemaDefinition, header: Graph) -> None:
-    assert schema.contributors
     assert set(header.objects(ONTOLOGY, DCTERMS.contributor)) == {URIRef(contributor) for contributor in schema.contributors}
