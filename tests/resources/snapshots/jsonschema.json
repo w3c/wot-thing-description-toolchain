@@ -1451,12 +1451,12 @@
     "MultiLanguage": {
       "additionalProperties": true,
       "properties": {
-        "language_value": {
+        "@value": {
           "type": "string"
         }
       },
       "required": [
-        "language_value"
+        "@value"
       ],
       "type": "object"
     },
