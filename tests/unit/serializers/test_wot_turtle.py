@@ -6,6 +6,7 @@ import pytest
 from rdflib import Graph
 
 import wot_toolchain.artifacts.owl.postprocess  # noqa: F401  registers the serializer
+import wot_toolchain.artifacts.shacl.postprocess  # noqa: F401  registers the serializer
 
 ONTOLOGY = """
 @prefix : <https://example.org/v#> .
@@ -47,3 +48,21 @@ def test_sections_do_not_change_the_triples(turtle: str) -> None:
 def test_a_kind_without_subjects_has_no_section() -> None:
     turtle = Graph().parse(data=ONTOLOGY.replace(":it a :Thing .", ""), format="turtle").serialize(format="wot-turtle")
     assert "# Individuals" not in turtle
+
+
+SHAPES = """
+@prefix : <https://example.org/v#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:AShape a sh:NodeShape .
+[] a sh:NodeShape ; sh:targetClass :B .
+[] a owl:Ontology ; owl:versionInfo "1" .
+"""
+
+
+def test_shapes_start_with_their_header() -> None:
+    turtle = Graph().parse(data=SHAPES, format="turtle").serialize(format="wot-shapes-turtle")
+    first = next(line for line in turtle.splitlines() if line and not line.startswith("@prefix"))
+    assert first == "[] a owl:Ontology ;"
+    assert Graph().parse(data=turtle, format="turtle").isomorphic(Graph().parse(data=SHAPES, format="turtle"))

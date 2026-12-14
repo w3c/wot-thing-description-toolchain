@@ -5,11 +5,15 @@ from __future__ import annotations
 from rdflib import BNode, Graph, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import RDF, RDFS, SH
+from rdflib.plugin import register
+from rdflib.serializer import Serializer
 from rdflib.term import Node
 
 from linkml_runtime.utils.schemaview import SchemaView
 
 from ..transforms import Transform, TransformKind, run_transforms
+
+register("wot-shapes-turtle", Serializer, "wot_toolchain.serializers.wot_shapes_turtle", "WotShapesTurtleSerializer")
 
 
 def _langstring_unions(schema_view: SchemaView) -> dict[tuple[URIRef, URIRef], list[URIRef]]:
@@ -94,4 +98,4 @@ def post_process_shacl(raw_shacl: str, schema_view: SchemaView) -> str:
     graph = Graph()
     graph.parse(data=raw_shacl, format="turtle")
     run_transforms(SHACL_TRANSFORMS, graph, schema_view)
-    return graph.serialize(format="turtle")
+    return graph.serialize(format="wot-shapes-turtle")
