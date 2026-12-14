@@ -13,7 +13,7 @@ from linkml_runtime.utils.schemaview import SchemaView
 
 from ..artifacts.jsonschema.traversal import is_linkml_any
 from ..errors import GenerationError
-from ..schema_utils import SchemaStore
+from ..schema_utils import SchemaStore, annotation_str_value
 from ..specgen.tables import get_assignment
 
 ORANGE = "#C83500"
@@ -174,6 +174,11 @@ def _referenced_external_classes(sv: SchemaView, local_classes: set[str]) -> set
     return referenced - local_classes
 
 
+def _is_left_out_of_specification(slot: SlotDefinition) -> bool:
+    """Return whether the specification tables leave this slot out."""
+    return (annotation_str_value(slot, "spec_exclude") or "").lower() == "true"
+
+
 def _attribute_rows(
     class_name: str, sv: SchemaView, range_labels: Mapping[str, str], association_classes: set[str]
 ) -> str:
@@ -182,7 +187,7 @@ def _attribute_rows(
     class_def = sv.get_class(class_name)
     for slot_name in _own_slot_names(class_def):
         slot = sv.induced_slot(slot_name, class_name)
-        if slot.range in association_classes:
+        if slot.range in association_classes or _is_left_out_of_specification(slot):
             continue
         type_display = _format_type_html(_slot_type_text(slot, sv, range_labels))
         mandatory_marker = " <I>(mandatory)</I>" if _is_mandatory(slot, slot_name, class_def, sv) else ""
