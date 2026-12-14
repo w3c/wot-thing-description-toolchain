@@ -217,17 +217,14 @@ divergences:
     rationale: >-
       Upstream lists dcterms:author, which DCMI Terms does not define, and two dcterms:contributor values, and has
       no owl:priorVersion. The generated header takes its metadata from the schema: one dcterms:creator, the
-      upstream author and contributors as dcterms:contributor, the schema description as rdfs:comment, and
-      owl:priorVersion pointing at TD 1.1.
+      schema description as rdfs:comment, and owl:priorVersion pointing at TD 1.1. The schema names no
+      contributors until the working group decides how to credit them.
     expected_generated:
       terms:
         https://www.w3.org/2019/wot/td:
           owl:priorVersion: [https://www.w3.org/2022/wot/td/v1.1]
           dcterms:author: []
-          dcterms:contributor:
-            - https://vcharpenay.link/#me
-            - http://maxime-lefrancois.info/me#
-            - http://purl.org/net/mpoveda
+          dcterms:contributor: []
   - id: owl-jsonschema-no-all-of-any-of
     category: vocabulary-change
     review: approved

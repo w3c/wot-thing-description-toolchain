@@ -108,15 +108,16 @@ class WotJsonSchemaGenerator(JsonSchemaGenerator):
             target["type"] = typ
 
     def after_generate_schema(self, schema: SchemaResult, sv: SchemaView) -> SchemaResult:
-        """State the metadata of the schema in place of the LinkML metamodel version, and drop each def's own metadata.
+        """State title, description and version in place of the LinkML metamodel version, and drop each def's own metadata.
 
         A profile states only the metadata that differs from the schema it narrows; that schema states the rest.
+        Metadata under a CURIE key is RDF: JSON Schema has no such keywords, and strict validators reject them.
         """
         schema.schema_.pop("metamodel_version", None)
         if schema.schema_.get("version") is None:
             schema.schema_.pop("version", None)
-        stated = schema_metadata(self.profiled) if self.profiled else {}
-        schema.schema_.update(stated | schema_metadata(sv.schema))
+        stated = (schema_metadata(self.profiled) if self.profiled else {}) | schema_metadata(sv.schema)
+        schema.schema_.update({key: value for key, value in stated.items() if ":" not in key})
         # Here rather than per class: upstream titles every def when it is added, after the class hook has run.
         for definition in schema.schema_.get("$defs", {}).values():
             definition.pop("description", None)

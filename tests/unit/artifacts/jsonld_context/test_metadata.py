@@ -27,7 +27,7 @@ def document(schema: SchemaDefinition) -> dict[str, Any]:
 
 def test_context_document_states_the_fields_of_the_schema(schema: SchemaDefinition, document: dict[str, Any]) -> None:
     stated = {key: value for key, value in document.items() if key != "@context"}
-    assert stated == {
+    fields = {
         "title": schema.title,
         "description": " ".join(schema.description.split()),
         "version": schema.version,
@@ -44,7 +44,7 @@ def test_context_document_states_the_fields_of_the_schema(schema: SchemaDefiniti
         },
         "owl:priorVersion": "https://www.w3.org/2022/wot/td/v1.1",
     }
-    assert all(stated.values()), "the schema leaves a metadata field empty"
+    assert stated == {key: value for key, value in fields.items() if value}
 
 
 def test_context_is_the_last_member_of_the_document(document: dict[str, Any]) -> None:

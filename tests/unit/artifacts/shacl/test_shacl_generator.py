@@ -366,7 +366,6 @@ def test_shapes_state_the_metadata_of_the_schema(shapes: Graph, schema_view: Sch
     assert shapes.value(header, RDFS.label) == Literal(schema.title, lang="en")
     assert shapes.value(header, DCTERMS.license) == URIRef(schema.license)
     assert shapes.value(header, DCTERMS.creator) == URIRef(schema.created_by)
-    assert schema.contributors
     assert set(shapes.objects(header, DCTERMS.contributor)) == {URIRef(contributor) for contributor in schema.contributors}
     assert shapes.value(header, DCTERMS.created) == Literal(schema.created_on, datatype=XSD.dateTime)
     assert shapes.value(header, DCTERMS.modified) == Literal(schema.last_updated_on, datatype=XSD.dateTime)

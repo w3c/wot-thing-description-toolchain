@@ -1,4 +1,4 @@
-"""The generated JSON Schema states the metadata of the schema its profile narrows, where the profile states none."""
+"""The generated JSON Schema states the version of the schema its profile narrows, and no RDF metadata."""
 
 import json
 from pathlib import Path
@@ -38,20 +38,10 @@ def test_profile_repeats_no_metadata_of_the_schema_it_narrows(schema: SchemaDefi
     assert not repeated
 
 
-def test_json_schema_states_the_fields_of_the_schema(schema: SchemaDefinition, document: dict[str, Any]) -> None:
-    stated = {
-        "version": schema.version,
-        "dcterms:license": schema.license,
-        "dcterms:creator": schema.created_by,
-        "dcterms:contributor": list(schema.contributors),
-        "dcterms:created": schema.created_on,
-        "dcterms:modified": schema.last_updated_on,
-        "rdfs:seeAlso": list(schema.see_also),
-        "dcterms:publisher": {
-            "@type": "schemaorg:Organization",
-            "schemaorg:name": "W3C Web of Things Working Group",
-            "schemaorg:url": "https://www.w3.org/WoT/WG/",
-        },
-    }
-    assert all(stated.values()), "the schema leaves a metadata field empty"
-    assert {key: document.get(key) for key in stated} == stated
+def test_json_schema_states_the_version_of_its_profile(profile: SchemaDefinition, document: dict[str, Any]) -> None:
+    assert profile.version, "the profile states no version"
+    assert document["version"] == profile.version
+
+
+def test_json_schema_states_no_rdf_metadata(document: dict[str, Any]) -> None:
+    assert not [key for key in document if ":" in key]
