@@ -11,7 +11,7 @@
     <caption>Vocabulary Terms in Thing Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -135,55 +135,55 @@ Also see <a href="#note-uri-iri">the note</a> about the type of base URI.
       </td><td><a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> of <a href="#dataschema"><code>DataSchema</code></a>
    </td></tr></tbody></table>
    <div class="note" role="note">
-    <p>The following list items about the <code>@context</code> URL rules will go through major changes.</p>
+    <p>The exact value of <code>@context</code> URI will change upon the publication of the <i>W3C Recommendation</i> version.</p>
    </div>
 
-For <code>@context</code> the following rules are defined for Thing Description instances:
+For <code>@context</code> the following rules are defined for <a data-link-type="dfn" href="#dfn-thing-description" id="ref-for-dfn-thing-description">Thing Description</a> instances:
 
 
    <ul>
     <li><span class="rfc2119-assertion" id="td-context-ns-thing-mandatory">The <code>@context</code> name-value pair MUST contain the anyURI <code>https://www.w3.org/ns/wot-next/td</code> in order
-to identify the document as a td-next TD which would allow Consumers to use the newly introduced terms.
+to identify the document as a td-next TD which would allow <a data-link-type="dfn" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumers</a> to use the newly introduced terms.
 </span>
-    </li><li><span class="rfc2119-assertion" id="td-context-ns-thing-optional">When <code>@context</code> is an Array, the anyURI <code>https://www.w3.org/ns/wot-next/td</code> MAY be followed by elements of type
-<code>anyURI</code> or type Map in any order, while it is RECOMMENDED to include only one Map with all the name-value pairs in the <code>@context</code> Array.
+    </li><li><span class="rfc2119-assertion" id="td-context-ns-thing-optional">When <code>@context</code> is an <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a>, the anyURI <code>https://www.w3.org/ns/wot-next/td</code> MAY be followed by elements of type
+<code>anyURI</code> or type <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> in any order, while it is RECOMMENDED to include only one <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> with all the name-value pairs in the <code>@context</code> <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a>.
 </span>
-    </li><li><span class="rfc2119-assertion" id="td-context-ns-thing-map-of-namespaces">Maps contained in an <code>@context</code> Array MAY contain name-value pairs, where the value is a namespace
-identifier of type anyURI and the name a Term or prefix denoting that namespace.
+    </li><li><span class="rfc2119-assertion" id="td-context-ns-thing-map-of-namespaces"><a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Maps</a> contained in an <code>@context</code> <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> MAY contain name-value pairs, where the value is a namespace
+identifier of type <code>anyURI</code> and the name a <a data-link-type="dfn" href="#dfn-term" id="ref-for-dfn-term">Term</a> or prefix denoting that namespace.
 </span>
-    </li><li><span class="rfc2119-assertion" id="td-context-default-language">One Map contained in an <code>@context</code> Array SHOULD contain a name-value pair that defines the default language
-for the Thing Description (human-readable metadata only: <code>title</code>, <code>description</code>), where the name is the Term @language and the value is a well-formed language tag as defined by [[BCP47]] (e.g., en, de-AT, gsw-CH, zh-Hans, zh-Hant-HK, sl-nedis).
+    </li><li><span class="rfc2119-assertion" id="td-context-default-language">One <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> contained in an <code>@context</code> <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> SHOULD contain a name-value pair that defines the default language
+for the Thing Description (human-readable metadata only: <code>title</code>, <code>description</code>), where the name is the <a data-link-type="dfn" href="#dfn-term" id="ref-for-dfn-term">Term</a> <code>@language</code> and the value is a well-formed language tag as defined by [[BCP47]] (e.g., <code>en</code>, <code>de-AT</code>, <code>gsw-CH</code>, <code>zh-Hans</code>, <code>zh-Hant-HK</code>, <code>sl-nedis</code>).
 </span> All other string values are language-neutral.
    </li></ul>
 
-To determine the base direction of all human-readable text in Thing Description and Thing Model instances this specification recommends to follow the [[STRING-META]] guideline about <a href="https://www.w3.org/TR/string-meta/#string_specific_direction">string-specific directional information</a> when no built-in mechanism for associating base direction metadata is available.
+To determine the base direction of all human-readable text in <a data-link-type="dfn" href="#dfn-thing-description" id="ref-for-dfn-thing-description">Thing Description</a> and <a data-link-type="dfn" href="#dfn-tm" id="ref-for-dfn-tm">Thing Model</a> instances this specification recommends to follow the [[STRING-META]] guideline about <a href="https://www.w3.org/TR/string-meta/#string_specific_direction">string-specific directional information</a> when no built-in mechanism for associating base direction metadata is available.
 
 
-   <p>TD Processors SHOULD be aware of certain special cases when processing bidirectional text. <span class="rfc2119-assertion" id="td-processor-bidi-isolation">TD Processors SHOULD take care to use bidi isolation when presenting strings to users, particularly when embedding in surrounding text (e.g., for Web user interface).
+   <p><a data-link-type="dfn" href="#dfn-td-processor" id="ref-for-dfn-td-processor">TD Processors</a> SHOULD be aware of certain special cases when processing bidirectional text. <span class="rfc2119-assertion" id="td-processor-bidi-isolation"><a data-link-type="dfn" href="#dfn-td-processor" id="ref-for-dfn-td-processor">TD Processors</a> SHOULD take care to use bidi isolation when presenting strings to users, particularly when embedding in surrounding text (e.g., for Web user interface).
 </span> Mixed direction text can occur in any language, even when the language is properly identified.</p>
-   <p><span class="rfc2119-assertion" id="td-producer-mixed-direction">TD producers SHOULD attempt to provide mixed direction strings in a way that can be displayed successfully by a naive user agent.
+   <p><span class="rfc2119-assertion" id="td-producer-mixed-direction">TD <a data-link-type="dfn" href="#dfn-producer" id="ref-for-dfn-producer">producers</a> SHOULD attempt to provide mixed direction strings in a way that can be displayed successfully by a naive user agent.
 </span> For example, if an RTL string begins with an LTR run (such as a number or a brand or trade name in Latin script), including an RLM character at the start of the string or wrapping opposite direction runs in bidi controls can assist in proper display.</p>
 
-<em>Strings on the Web: Language and Direction Metadata</em> string-meta provides some guidance and illustrates a number of pitfalls when using bidirectional text.
+<em>Strings on the Web: Language and Direction Metadata</em> [[string-meta]] provides some guidance and illustrates a number of pitfalls when using bidirectional text.
 
 
-   <p>In addition to the explicitly provided Interaction Affordances in the <code>properties</code>, <code>actions</code>, and <code>events</code> Maps, a Thing can also provide meta-interactions, which are indicated by <code>Form</code> instances in its optional <code>forms</code> Array. <span class="rfc2119-assertion" id="td-op-for-thing">When the <code>forms</code> Array of a Thing instance contains <code>Form</code> instances, it MUST contain <code>op</code> member with the string values assigned to the name <code>op</code>, either directly or within an Array, MUST be one of the following <em>operation types</em>: <code>readallproperties</code>, <code>writeallproperties</code>, <code>readmultipleproperties</code>, <code>writemultipleproperties</code>, <code>observeallproperties</code>, <code>unobserveallproperties</code>, <code>queryallactions</code>, <code>subscribeallevents</code>, or <code>unsubscribeallevents</code>.
+   <p>In addition to the explicitly provided <a data-link-type="dfn" href="#dfn-interaction-affordance" id="ref-for-dfn-interaction-affordance">Interaction Affordances</a> in the <code>properties</code>, <code>actions</code>, and <code>events</code> <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Maps</a>, a <a data-link-type="dfn" href="#dfn-thing" id="ref-for-dfn-thing">Thing</a> can also provide meta-interactions, which are indicated by <code>Form</code> instances in its optional <code>forms</code> <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a>. <span class="rfc2119-assertion" id="td-op-for-thing">When the <code>forms</code> <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> of a <a data-link-type="dfn" href="#dfn-thing" id="ref-for-dfn-thing">Thing</a> instance contains <code>Form</code> instances, it MUST contain <code>op</code> member with the string values assigned to the name <code>op</code>, either directly or within an <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a>, MUST be one of the following <em>operation types</em>: <code>readallproperties</code>, <code>writeallproperties</code>, <code>readmultipleproperties</code>, <code>writemultipleproperties</code>, <code>observeallproperties</code>, <code>unobserveallproperties</code>, <code>queryallactions</code>, <code>subscribeallevents</code>, or <code>unsubscribeallevents</code>.
 </span> (See <a href="#td-forms-readall-example">an example</a> for an usage of <code>form</code> in a Thing instance.)</p>
 
-The data schema for each of the property meta-interactions is constructed by combining the data schemas of each <code>PropertyAffordance</code> instance in a single <code>ObjectSchema</code> instance, where the <code>properties</code> Map of the <code>ObjectSchema</code> instance contains each data schema of the <code>PropertyAffordances</code> identified by the name of the corresponding <code>PropertyAffordances</code> instance.
+The data schema for each of the property meta-interactions is constructed by combining the data schemas of each <code>PropertyAffordance</code> instance in a single <code>ObjectSchema</code> instance, where the <code>properties</code> <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> of the <code>ObjectSchema</code> instance contains each data schema of the <code>PropertyAffordances</code> identified by the name of the corresponding <code>PropertyAffordances</code> instance.
 
 
-   <p>If not specified otherwise (e.g., through a TD Context Extension), the request data of the <code>readmultipleproperties</code> operation is an Array that contains the intended <code>PropertyAffordances</code> instance names, which is serialized to the content type specified by the <code>Form</code> instance.</p>
+   <p>If not specified otherwise (e.g., through a <a data-link-type="dfn" href="#dfn-context-ext" id="ref-for-dfn-context-ext">TD Context Extension</a>), the request data of the <code>readmultipleproperties</code> operation is an <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> that contains the intended <code>PropertyAffordances</code> instance names, which is serialized to the content type specified by the <code>Form</code> instance.</p>
   </section>
 
   <section>
    <h3 id="interactionaffordance"><code>InteractionAffordance</code></h3>
-   <p>Metadata of a Thing that shows the possible choices to Consumers, thereby suggesting how Consumers may interact with the Thing. There are many types of potential affordances, but W3C WoT defines three types of Interaction Affordances: Properties, Actions, and Events.</p>
+   <p>Metadata of a Thing that shows the possible choices to <a data-link-type="dfn" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumers</a>, thereby suggesting how <a data-link-type="dfn" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumers</a> may interact with the Thing. There are many types of potential affordances, but W3C WoT defines three types of Interaction Affordances: Properties, Actions, and Events.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in InteractionAffordance Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -227,11 +227,11 @@ The data schema for each of the property meta-interactions is constructed by com
    <p>The class <code>InteractionAffordance</code> has the following subclasses:</p>
    <ul>
     <li data-md="">
-     <p>PropertyAffordance</p>
+     <p><code><a data-link-type="dfn" href="#propertyaffordance" id="ref-for-propertyaffordance">PropertyAffordance</a></code></p>
     </li><li data-md="">
-     <p>ActionAffordance</p>
+     <p><code><a data-link-type="dfn" href="#actionaffordance" id="ref-for-actionaffordance">ActionAffordance</a></code></p>
     </li><li data-md="">
-     <p>EventAffordance</p>
+     <p><code><a data-link-type="dfn" href="#eventaffordance" id="ref-for-eventaffordance">EventAffordance</a></code></p>
    </li></ul>
   </section>
 
@@ -242,7 +242,7 @@ The data schema for each of the property meta-interactions is constructed by com
     <caption>Vocabulary Terms in PropertyAffordance Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -254,15 +254,15 @@ The data schema for each of the property meta-interactions is constructed by com
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#boolean"><code>boolean</code></a>
    </td></tr></tbody></table>
    <div class="note" role="note">
-    <p>Property instances are also instances of the class DataSchema. Therefore, it can contain the <code>type</code>, <code>unit</code>, <code>readOnly</code> and <code>writeOnly</code> members, among others.</p>
+    <p>Property instances are also instances of the class <a data-link-type="dfn" href="#dataschema" id="ref-for-dataschema">DataSchema</a>. Therefore, it can contain the <code>type</code>, <code>unit</code>, <code>readOnly</code> and <code>writeOnly</code> members, among others.</p>
    </div>
-   <p><code>PropertyAffordance</code> is a Subclass of the <code>InteractionAffordance</code> Class and the DataSchema Class. <span class="rfc2119-assertion" id="td-op-for-property">When a Form instance is within a <code>PropertyAffordance</code> instance, the value assigned to <code>op</code> MUST be one of <code>readproperty</code>, <code>writeproperty</code>, <code>observeproperty</code>, <code>unobserveproperty</code> or an Array containing a combination of these terms.
+   <p><code>PropertyAffordance</code> is a <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">Subclass</a> of the <code>InteractionAffordance</code> <a data-link-type="dfn" href="#dfn-class" id="ref-for-dfn-class">Class</a> and the <code>DataSchema</code> <a data-link-type="dfn" href="#dfn-class" id="ref-for-dfn-class">Class</a>. <span class="rfc2119-assertion" id="td-op-for-property">When a Form instance is within a <code>PropertyAffordance</code> instance, the value assigned to <code>op</code> MUST be one of <code>readproperty</code>, <code>writeproperty</code>, <code>observeproperty</code>, <code>unobserveproperty</code> or an <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> containing a combination of these terms.
 </span></p>
    <div class="note" role="note">
     <p>It is considered to be good practice that each <code>observeproperty</code> has a corresponding <code>unobserveproperty</code> unless the protocol supports implicit unsubscription mechanisms (e.g., heartbeat to detect connection loss).</p>
    </div>
    <div class="note" role="note">
-    <p>The observation mechanism depends on the underlying protocol or sub-protocol. Having said that, it is not guaranteed that the current Property value will be provided once the subscription is initiated. Hence, it may be necessary to read the current Property value before/after the subscription to get a first value.</p>
+    <p>The observation mechanism depends on the underlying protocol or sub-protocol. Having said that, it is not guaranteed that the current <a data-link-type="dfn" href="#dfn-property" id="ref-for-dfn-property">Property</a> value will be provided once the subscription is initiated. Hence, it may be necessary to read the current <a data-link-type="dfn" href="#dfn-property" id="ref-for-dfn-property">Property</a> value before/after the subscription to get a first value.</p>
    </div>
   </section>
 
@@ -273,7 +273,7 @@ The data schema for each of the property meta-interactions is constructed by com
     <caption>Vocabulary Terms in ActionAffordance Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -304,18 +304,18 @@ The data schema for each of the property meta-interactions is constructed by com
       </td><td>optional
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#boolean"><code>boolean</code></a>
    </td></tr></tbody></table>
-   <p><code>ActionAffordance</code> is a Subclass of the <code>InteractionAffordance</code> Class. <span class="rfc2119-assertion" id="td-op-for-action">When a Form instance is within an <code>ActionAffordance</code> instance, the value assigned to <code>op</code> MUST either be <code>invokeaction</code>, <code>queryaction</code>, <code>cancelaction</code>, or an Array containing a combination of these terms.
+   <p><code>ActionAffordance</code> is a <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">Subclass</a> of the <code>InteractionAffordance</code> <a data-link-type="dfn" href="#dfn-class" id="ref-for-dfn-class">Class</a>. <span class="rfc2119-assertion" id="td-op-for-action">When a Form instance is within an <code>ActionAffordance</code> instance, the value assigned to <code>op</code> MUST either be <code>invokeaction</code>, <code>queryaction</code>, <code>cancelaction</code>, or an <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> containing a combination of these terms.
 </span></p>
   </section>
 
   <section>
    <h3 id="eventaffordance"><code>EventAffordance</code></h3>
-   <p>An Interaction Affordance that describes an event source, which asynchronously pushes event data to Consumers (e.g., overheating alerts).</p>
+   <p>An Interaction Affordance that describes an event source, which asynchronously pushes event data to <a data-link-type="dfn" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumers</a> (e.g., overheating alerts).</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in EventAffordance Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -341,23 +341,23 @@ The data schema for each of the property meta-interactions is constructed by com
       </td><td>optional
       </td><td><a href="#dataschema"><code>DataSchema</code></a>
    </td></tr></tbody></table>
-   <p><code>EventAffordance</code> is a Subclass of the <code>InteractionAffordance</code> Class. <span class="rfc2119-assertion" id="td-op-for-event">When a Form instance is within an EventAffordance instance, the value assigned to <code>op</code> MUST be either <code>subscribeevent</code>, <code>unsubscribeevent</code>, or both terms within an Array.
+   <p><code>EventAffordance</code> is a <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">Subclass</a> of the <code>InteractionAffordance</code> <a data-link-type="dfn" href="#dfn-class" id="ref-for-dfn-class">Class</a>. <span class="rfc2119-assertion" id="td-op-for-event">When a Form instance is within an <code>EventAffordance</code> instance, the value assigned to <code>op</code> MUST be either <code>subscribeevent</code>, <code>unsubscribeevent</code>, or both terms within an <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a>.
 </span></p>
    <div class="note" role="note">
     <p>It is considered to be good practice that each <code>subscribeevent</code> has a corresponding <code>unsubscribeevent</code> unless the protocol supports implicit unsubscription mechanisms (e.g., heartbeat to detect connection loss).</p>
    </div>
    <p>EventAffordances are similar to observable PropertyAffordances in the sense that the Thing itself informs interested Consumers about state changes. However, a main difference of EventAffordances is that not every change of the associated resource needs to trigger an event message to be emitted, e.g., a critical threshold for a numeric value. <span class="rfc2119-assertion" id="td-event-trigger">Events MAY be triggered through conditions that are not exposed as Properties.
-</span> Furthermore, EventAffordances allow for more complex subscribing and unsubscribing mechanisms via the definition of subscription, dataResponse, and cancellation DataSchema definitions. Not all protocols might support these more advanced mechanisms, however, which is why in some scenarios, events may be very similar to observable PropertyAffordances. In these cases, the choice between a Property and a Event for modelling the Affordance should be made based on the semantics of the underlying resource; for example, if the state of the affordance is also supposed to be read or written by a Consumer, then a Property is most likely the appropriate choice.</p>
+</span> Furthermore, EventAffordances allow for more complex subscribing and unsubscribing mechanisms via the definition of <code>subscription</code>, <code>dataResponse</code>, and <code>cancellation</code> DataSchema definitions. Not all protocols might support these more advanced mechanisms, however, which is why in some scenarios, events may be very similar to observable PropertyAffordances. In these cases, the choice between a Property and a Event for modelling the Affordance should be made based on the semantics of the underlying resource; for example, if the state of the affordance is also supposed to be read or written by a Consumer, then a Property is most likely the appropriate choice.</p>
   </section>
 
   <section>
    <h3 id="versioninfo"><code>VersionInfo</code></h3>
-   <p>Metadata of a Thing that provides version information about the TD document. If required, additional version information such as firmware and hardware version (term definitions outside of the TD namespace) can be extended via the TD Context Extension mechanism.</p>
+   <p>Metadata of a Thing that provides version information about the TD document. If required, additional version information such as firmware and hardware version (term definitions outside of the TD namespace) can be extended via the <a data-link-type="dfn" href="#dfn-context-ext" id="ref-for-dfn-context-ext">TD Context Extension</a> mechanism.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in VersionInfo Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -378,9 +378,9 @@ The data schema for each of the property meta-interactions is constructed by com
 
   <section>
    <h3 id="multilanguage"><code>MultiLanguage</code></h3>
-   <p>A Map providing a set of human-readable texts in different languages identified by language tags as defined in [[BCP47]]. See <a href="#titles-descriptions-serialization-json">6.3.2 Human-Readable Metadata</a> for example usages of this container in a Thing Description instance.</p>
-   <p><span class="rfc2119-assertion" id="td-multilanguage-language-tag">Each name of the <code>MultiLanguage</code> Map MUST be a language tag as defined in [[!BCP47]].
-</span> <span class="rfc2119-assertion" id="td-multilanguage-value">Each value of the <code>MultiLanguage</code> Map MUST be of type string.
+   <p>A <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> providing a set of human-readable texts in different languages identified by language tags as defined in [[BCP47]]. See <a href="#titles-descriptions-serialization-json">6.3.2 Human-Readable Metadata</a> for example usages of this container in a Thing Description instance.</p>
+   <p><span class="rfc2119-assertion" id="td-multilanguage-language-tag">Each name of the <code>MultiLanguage</code> <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> MUST be a language tag as defined in [[!BCP47]].
+</span> <span class="rfc2119-assertion" id="td-multilanguage-value">Each value of the <code>MultiLanguage</code> <a data-link-type="dfn" href="#dfn-map" id="ref-for-dfn-map">Map</a> MUST be of type <code>string</code>.
 </span></p>
   </section>
         </section>
@@ -454,7 +454,7 @@ The data schema for each of the property meta-interactions is constructed by com
     <caption>Vocabulary Terms in DataSchema Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -530,43 +530,43 @@ The data schema for each of the property meta-interactions is constructed by com
       </td><td>optional
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#anyURI"><code>anyURI</code></a> (one of <code>object</code>, <code>array</code>, <code>string</code>, <code>number</code>, <code>integer</code>, <code>boolean</code>, or <code>null</code>)
    </td></tr></tbody></table>
-   <p>The class DataSchema has the following subclasses:</p>
+   <p>The class <code>DataSchema</code> has the following subclasses:</p>
    <ul>
     <li data-md="">
-     <p>ArraySchema</p>
+     <p><code><a data-link-type="dfn" href="#arrayschema" id="ref-for-arrayschema">ArraySchema</a></code></p>
     </li><li data-md="">
-     <p>BooleanSchema</p>
+     <p><code><a data-link-type="dfn" href="#booleanschema" id="ref-for-booleanschema">BooleanSchema</a></code></p>
     </li><li data-md="">
-     <p>NumberSchema</p>
+     <p><code><a data-link-type="dfn" href="#numberschema" id="ref-for-numberschema">NumberSchema</a></code></p>
     </li><li data-md="">
-     <p>IntegerSchema</p>
+     <p><code><a data-link-type="dfn" href="#integerschema" id="ref-for-integerschema">IntegerSchema</a></code></p>
     </li><li data-md="">
-     <p>ObjectSchema</p>
+     <p><code><a data-link-type="dfn" href="#objectschema" id="ref-for-objectschema">ObjectSchema</a></code></p>
     </li><li data-md="">
-     <p>StringSchema</p>
+     <p><code><a data-link-type="dfn" href="#stringschema" id="ref-for-stringschema">StringSchema</a></code></p>
     </li><li data-md="">
-     <p>NullSchema</p>
+     <p><code><a data-link-type="dfn" href="#nullschema" id="ref-for-nullschema">NullSchema</a></code></p>
    </li></ul>
-   <p>The format string values are known from a fixed set of values and their corresponding format rules defined in [[JSON-SCHEMA]] (Section 7.3 Defined Formats in particular). <span class="rfc2119-assertion" id="td-format-validation-known-values">Servients MAY use the <code>format</code> value to perform additional validation accordingly.
+   <p>The <code>format</code> string values are known from a fixed set of values and their corresponding format rules defined in [[JSON-SCHEMA]] (Section 7.3 Defined Formats in particular). <span class="rfc2119-assertion" id="td-format-validation-known-values">Servients MAY use the <code>format</code> value to perform additional validation accordingly.
 </span> <span class="rfc2119-assertion" id="td-format-validation-other-values">When a value that is not found in the known set of values is assigned to <code>format</code>, such a validation SHOULD succeed.
 </span></p>
 
-Vocabulary terms typed as any <code>type</code> (e.g., <code>const</code>, <code>default</code>) follow data types compatible with JSON Schema (boolean, integer, number, string, object, array, or null).
+Vocabulary terms typed as <code>any</code> <code>type</code> (e.g., <code>const</code>, <code>default</code>) follow data types compatible with JSON Schema (boolean, integer, number, string, object, array, or null).
 
 
    <div class="note" role="note">
-    <p>The format term is not widely implemented by JSON Schema tools. In addition, the term <code>format</code> is being discussed by the JSON Schema standardisation community and may be replaced by another mechanism or removed in a future JSON Schema version.</p>
+    <p>The <code>format</code> term is not widely implemented by JSON Schema tools. In addition, the term <code>format</code> is being discussed by the JSON Schema standardisation community and may be replaced by another mechanism or removed in a future JSON Schema version.</p>
    </div>
   </section>
 
   <section>
    <h3 id="arrayschema"><code>ArraySchema</code></h3>
-   <p>Metadata describing data of type array. This subclass is indicated by the value <code>array</code> assigned to type in DataSchema instances.</p>
+   <p>Metadata describing data of type <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">array</a>. This <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">subclass</a> is indicated by the value <code>array</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in ArraySchema Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -591,17 +591,17 @@ Vocabulary terms typed as any <code>type</code> (e.g., <code>const</code>, <code
 
   <section>
    <h3 id="booleanschema"><code>BooleanSchema</code></h3>
-   <p>Metadata describing data of type <code>boolean</code>. This subclass is indicated by the value <code>boolean</code> assigned to type in <code>DataSchema</code> instances.</p>
+   <p>Metadata describing data of type <code>boolean</code>. This <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">subclass</a> is indicated by the value <code>boolean</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
   </section>
 
   <section>
    <h3 id="numberschema"><code>NumberSchema</code></h3>
-   <p>Metadata describing data of type <code>number</code>. This subclass is indicated by the value <code>number</code> assigned to type in <code>DataSchema</code> instances.</p>
+   <p>Metadata describing data of type <code>number</code>. This <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">subclass</a> is indicated by the value <code>number</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in NumberSchema Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -636,12 +636,12 @@ Vocabulary terms typed as any <code>type</code> (e.g., <code>const</code>, <code
 
   <section>
    <h3 id="integerschema"><code>IntegerSchema</code></h3>
-   <p>Metadata describing data of type <code>integer</code>. This Subclass is indicated by the value <code>integer</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
+   <p>Metadata describing data of type <code>integer</code>. This <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">Subclass</a> is indicated by the value <code>integer</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in IntegerSchema Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -676,12 +676,12 @@ Vocabulary terms typed as any <code>type</code> (e.g., <code>const</code>, <code
 
   <section>
    <h3 id="objectschema"><code>ObjectSchema</code></h3>
-   <p>Metadata describing data of type Object. This Subclass is indicated by the value <code>object</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
+   <p>Metadata describing data of type <a data-link-type="dfn" href="#dfn-object" id="ref-for-dfn-object">Object</a>. This <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">Subclass</a> is indicated by the value <code>object</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in ObjectSchema Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -701,12 +701,12 @@ Vocabulary terms typed as any <code>type</code> (e.g., <code>const</code>, <code
 
   <section>
    <h3 id="stringschema"><code>StringSchema</code></h3>
-   <p>Metadata describing data of type <code>string</code>. This Subclass is indicated by the value <code>string</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
+   <p>Metadata describing data of type <code>string</code>. This <a data-link-type="dfn" href="#dfn-subclass" id="ref-for-dfn-subclass">Subclass</a> is indicated by the value <code>string</code> assigned to <code>type</code> in <code>DataSchema</code> instances.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in StringSchema Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -770,7 +770,7 @@ Vocabulary terms typed as any <code>type</code> (e.g., <code>const</code>, <code
           <!-- rendered from RDF definitions -->
           <section>
    <h3 id="securityscheme"><code>SecurityScheme</code></h3>
-   <p>Metadata describing the configuration of a security mechanism. <span class="rfc2119-assertion" id="td-security-scheme-name">The value assigned to the name <code>scheme</code> MUST be defined within a Vocabulary included in the Thing Description, either in the standard Vocabulary defined in <a href="#sec-vocabulary-definition">TD Information Model</a> or in a <a href="#sec-vocabulary-definition">TD Context Extension</a>.
+   <p>Metadata describing the configuration of a security mechanism. <span class="rfc2119-assertion" id="td-security-scheme-name">The value assigned to the name <code>scheme</code> MUST be defined within a <a data-link-type="dfn" href="#dfn-vocabulary" id="ref-for-dfn-vocabulary">Vocabulary</a> included in the <a data-link-type="dfn" href="#dfn-thing-description" id="ref-for-dfn-thing-description">Thing Description</a>, either in the standard <a data-link-type="dfn" href="#dfn-vocabulary" id="ref-for-dfn-vocabulary">Vocabulary</a> defined in <a href="#sec-vocabulary-definition">TD Information Model</a> or in a <a data-link-type="dfn" href="#dfn-context-ext" id="ref-for-dfn-context-ext">TD Context Extension</a>.
 </span></p>
    <p><span class="rfc2119-assertion" id="td-security-no-secrets">For all security schemes, any keys, passwords, or other sensitive information directly providing access MUST NOT be stored in the TD and should instead be shared and stored out-of-band via other mechanisms.
 </span> The purpose of a TD is to describe how to access a Thing if and only if a Consumer already has authorization, and is not meant be used to grant that authorization.</p>
@@ -779,27 +779,27 @@ Each security scheme object used in a TD defines a set of requirements to be met
 
 
    <p>Security schemes generally may require additional authentication parameters, such as a password or key. The location of this information is indicated by the value associated with the name <code>in</code>, often in combination with the value associated with <code>name</code>. The value associated with <code>in</code> can take one of the following values:</p>
-   <p><strong>header</strong>:
-The parameter will be given in a header provided by the protocol, with the name of the header provided by the value of name.</p>
-   <p><strong>query</strong>:
-The parameter will be appended to the URI as a query parameter, with the name of the query parameter provided by name.</p>
-   <p><strong>body</strong>: The parameter will be provided in the body of the request payload, with the data schema element used provided by <em>name</em>. <span class="rfc2119-assertion" id="td-security-body-name-json-pointer">When used in the context of a <em>body</em> security information location, the value of name MUST be in the form of a JSON pointer [[!RFC6901]] relative to the root of the input <code>DataSchema</code> for each interaction it is used with.
-</span> Since this value is not a fragment identifier, and is not relative to the root of the TD but to whichever data schemas the security scheme is bound to, this value should not start with #; it is a "pure" JSON pointer. Since this value is not a fragment identifier, it also does not need to URL-encode special characters. The targeted element may or may not already exist at the specified location in the referenced object or array schema (consequently the mechanism is not applicable to simple types). If it does not, it will be inserted. This avoids having to duplicate definitions in the data schemas of every interaction. <span class="rfc2119-assertion" id="td-security-body-name-json-pointer-creatable">When an element of a data schema indicated by a JSON pointer indicated in a body locator does not already exist in the indicated schema, it MUST be possible to insert the indicated element at the location indicated by the pointer.
-</span> <span class="rfc2119-assertion" id="td-security-body-name-json-pointer-array">The JSON pointer used in the body locator MAY use the "-" character to indicate a non-existent array element when it is necessary to insert an element after the last element of an existing array.
-</span> <span class="rfc2119-assertion" id="td-security-body-name-json-pointer-type">The element referenced (or created) by a <code>body</code> security information location MUST be required and of type "string".
-</span> If name is not given, it is assumed the entire body is to be used as the security parameter.</p>
+   <p><code>header</code>:
+The parameter will be given in a header provided by the protocol, with the name of the header provided by the value of <code>name</code>.</p>
+   <p><code>query</code>:
+The parameter will be appended to the URI as a query parameter, with the name of the query parameter provided by <code>name</code>.</p>
+   <p><code>body</code>: The parameter will be provided in the body of the request payload, with the data schema element used provided by <code>name</code>. <span class="rfc2119-assertion" id="td-security-body-name-json-pointer">When used in the context of a <code>body</code> security information location, the value of <code>name</code> MUST be in the form of a JSON pointer [[!RFC6901]] relative to the root of the input <code>DataSchema</code> for each interaction it is used with.
+</span> Since this value is not a fragment identifier, and is not relative to the root of the TD but to whichever data schemas the security scheme is bound to, this value should not start with <code>#</code>; it is a "pure" JSON pointer. Since this value is not a fragment identifier, it also does not need to URL-encode special characters. The targeted element may or may not already exist at the specified location in the referenced object or array schema (consequently the mechanism is not applicable to simple types). If it does not, it will be inserted. This avoids having to duplicate definitions in the data schemas of every interaction. <span class="rfc2119-assertion" id="td-security-body-name-json-pointer-creatable">When an element of a data schema indicated by a JSON pointer indicated in a <code>body</code> locator does not already exist in the indicated schema, it MUST be possible to insert the indicated element at the location indicated by the pointer.
+</span> <span class="rfc2119-assertion" id="td-security-body-name-json-pointer-array">The JSON pointer used in the <code>body</code> locator MAY use the "<code>-</code>" character to indicate a non-existent array element when it is necessary to insert an element after the last element of an existing array.
+</span> <span class="rfc2119-assertion" id="td-security-body-name-json-pointer-type">The element referenced (or created) by a <code>body</code> security information location MUST be required and of type "<code>string</code>".
+</span> If <code>name</code> is not given, it is assumed the entire body is to be used as the security parameter.</p>
 
-<strong>cookie</strong>:
-The parameter is stored in a cookie identified by the value of name.
+<code>cookie</code>:
+The parameter is stored in a cookie identified by the value of <code>name</code>.
 
 
-   <p><strong>uri</strong>: The parameter is embedded in the URI itself, which is encoded in the relevant interaction using a URI template variable defined by the value of name. This is more general than the query mechanism but more complex. <span class="rfc2119-assertion" id="td-security-in-query-over-uri">The value uri SHOULD be specified for the name in in a security scheme only if query is not applicable.
-</span> <span class="rfc2119-assertion" id="td-security-in-uri-variable">The URIs provided in interactions where a security scheme using uri as the value for in MUST be a URI template including the defined variable.
+   <p><code>uri</code>: The parameter is embedded in the URI itself, which is encoded in the relevant interaction using a URI template variable defined by the value of <code>name</code>. This is more general than the <code>query</code> mechanism but more complex. <span class="rfc2119-assertion" id="td-security-in-query-over-uri">The value <code>uri</code> SHOULD be specified for the name <code>in</code> in a security scheme only if <code>query</code> is not applicable.
+</span> <span class="rfc2119-assertion" id="td-security-in-uri-variable">The URIs provided in interactions where a security scheme using <code>uri</code> as the value for <code>in</code> MUST be a URI template including the defined variable.
 </span></p>
-   <p><strong>auto</strong>: The location is determined as part of the protocol, or negotiated. <span class="rfc2119-assertion" id="td-security-security-vocab-auto-in-no-name">If a value of <code>auto</code> is set for the <code>in</code> field of a <code>SecurityScheme</code>, then the name field SHOULD NOT be set.
+   <p><code>auto</code>: The location is determined as part of the protocol, or negotiated. <span class="rfc2119-assertion" id="td-security-security-vocab-auto-in-no-name">If a value of <code>auto</code> is set for the <code>in</code> field of a <code>SecurityScheme</code>, then the <code>name</code> field SHOULD NOT be set.
 </span> In this case, the application of the <code>SecurityScheme</code> is subject to the respective specification for the given protocol (e.g. [[RFC7617]] when using the <code>BasicSecurityScheme</code> with HTTP).</p>
 
-If multiple parameters are needed for a security scheme, repeat the security scheme definition for each parameter and combine them using a combo security scheme and <code>allOf</code>. In some cases parameters may not actually be secret but a user may wish to leave them out of the TD to help protect privacy. As an example of this, some security mechanisms require both a client identifier and a secret key. In theory, the client identifier is public however it may be hard to update and pose a tracking risk. In such a case it can be provided as an additional security parameter so it does not appear in the TD.
+If multiple parameters are needed for a security scheme, repeat the security scheme definition for each parameter and combine them using a <code>combo</code> security scheme and <code>allOf</code>. In some cases parameters may not actually be secret but a user may wish to leave them out of the TD to help protect privacy. As an example of this, some security mechanisms require both a client identifier and a secret key. In theory, the client identifier is public however it may be hard to update and pose a tracking risk. In such a case it can be provided as an additional security parameter so it does not appear in the TD.
 
 
    <p><span class="rfc2119-assertion" id="td-security-uri-variables-distinct">The names of URI variables declared in a <code>SecurityScheme</code> MUST be distinct from all other URI variables declared in the TD.
@@ -808,7 +808,7 @@ If multiple parameters are needed for a security scheme, repeat the security sch
     <caption>Vocabulary Terms in SecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -842,45 +842,45 @@ If multiple parameters are needed for a security scheme, repeat the security sch
    <p>The class <code>SecurityScheme</code> has the following subclasses:</p>
    <ul>
     <li data-md="">
-     <p>NoSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#nosecurityscheme" id="ref-for-nosecurityscheme">NoSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>AutoSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#autosecurityscheme" id="ref-for-autosecurityscheme">AutoSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>ComboSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#combosecurityscheme" id="ref-for-combosecurityscheme">ComboSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>BasicSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#basicsecurityscheme" id="ref-for-basicsecurityscheme">BasicSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>DigestSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#digestsecurityscheme" id="ref-for-digestsecurityscheme">DigestSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>APIKeySecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#apikeysecurityscheme" id="ref-for-apikeysecurityscheme">APIKeySecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>BearerSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#bearersecurityscheme" id="ref-for-bearersecurityscheme">BearerSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>PSKSecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#psksecurityscheme" id="ref-for-psksecurityscheme">PSKSecurityScheme</a></code></p>
     </li><li data-md="">
-     <p>OAuth2SecurityScheme</p>
+     <p><code><a data-link-type="dfn" href="#oauth2securityscheme" id="ref-for-oauth2securityscheme">OAuth2SecurityScheme</a></code></p>
    </li></ul>
   </section>
 
   <section>
    <h3 id="nosecurityscheme"><code>NoSecurityScheme</code></h3>
-   <p>A security configuration identified by the Vocabulary Term <code>nosec</code> (i.e., "scheme": "nosec"), indicating there is no authentication or other mechanism required to access the resource.</p>
+   <p>A security configuration identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>nosec</code> (i.e., <code>"scheme": "nosec"</code>), indicating there is no authentication or other mechanism required to access the resource.</p>
   </section>
 
   <section>
    <h3 id="autosecurityscheme"><code>AutoSecurityScheme</code></h3>
-   <p>An automatic authentication security configuration identified by the term <code>auto</code> (i.e., "scheme": "auto"). This scheme indicates that the security parameters are going to be negotiated by the underlying protocols at runtime, subject to the respective specifications for the protocol (e.g. [[RFC7617]] for Basic Authentication when using HTTP).</p>
+   <p>An automatic authentication security configuration identified by the term <code>auto</code> (i.e., <code>"scheme": "auto"</code>). This scheme indicates that the security parameters are going to be negotiated by the underlying protocols at runtime, subject to the respective specifications for the protocol (e.g. [[RFC7617]] for Basic Authentication when using HTTP).</p>
   </section>
 
   <section>
    <h3 id="combosecurityscheme"><code>ComboSecurityScheme</code></h3>
-   <p>A combination of other security schemes identified by the Vocabulary Term <code>combo</code> (i.e., "scheme": "combo"). Elements of this scheme define various ways in which other named schemes defined in <code>securityDefinitions</code>, including other ComboSecurityScheme definitions, are to be combined to create a new scheme definition. <span class="rfc2119-assertion" id="td-security-combo-exclusive-oneof-or-allof">Exactly one of either <code>oneOf</code> or <code>allOf</code> vocabulary terms MUST be included.
+   <p>A combination of other security schemes identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>combo</code> (i.e., <code>"scheme": "combo"</code>). Elements of this scheme define various ways in which other named schemes defined in <code>securityDefinitions</code>, including other <code><a data-link-type="dfn" href="#combosecurityscheme" id="ref-for-combosecurityscheme">ComboSecurityScheme</a></code> definitions, are to be combined to create a new scheme definition. <span class="rfc2119-assertion" id="td-security-combo-exclusive-oneof-or-allof">Exactly one of either <code>oneOf</code> or <code>allOf</code> vocabulary terms MUST be included.
 </span> Only security scheme definitions which can be used together can be combined with <code>allOf</code>. For example, it is not possible in general to combine different OAuth 2.0 flows together using <code>allOf</code> unless one applies to a proxy and one to the endpoint. Note that when multiple named security scheme definitions are listed in a <code>security</code> field the same semantics apply as in an <code>allOf</code> combination (and the same limitations on allowable combinations). The <code>oneOf</code> combination is equivalent to using different security schemes on forms that are otherwise identical. In this sense a <code>oneOf</code> scheme is not an essential feature but it does avoid redundancy in such cases.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in ComboSecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -900,12 +900,12 @@ If multiple parameters are needed for a security scheme, repeat the security sch
 
   <section>
    <h3 id="basicsecurityscheme"><code>BasicSecurityScheme</code></h3>
-   <p>Basic Authentication [[RFC7617]] security configuration identified by the Vocabulary Term <code>basic</code> (i.e., "scheme": "basic"), using an unencrypted username and password.</p>
+   <p>Basic Authentication [[RFC7617]] security configuration identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>basic</code> (i.e., <code>"scheme": "basic"</code>), using an unencrypted username and password.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in BasicSecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -925,12 +925,12 @@ If multiple parameters are needed for a security scheme, repeat the security sch
 
   <section>
    <h3 id="digestsecurityscheme"><code>DigestSecurityScheme</code></h3>
-   <p>Digest Access Authentication [[RFC7616]] security configuration identified by the Vocabulary Term <code>digest</code> (i.e., "scheme": "digest"). This scheme is similar to basic authentication but with added features to avoid man-in-the-middle attacks.</p>
+   <p>Digest Access Authentication [[RFC7616]] security configuration identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>digest</code> (i.e., <code>"scheme": "digest"</code>). This scheme is similar to basic authentication but with added features to avoid man-in-the-middle attacks.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in DigestSecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -955,12 +955,12 @@ If multiple parameters are needed for a security scheme, repeat the security sch
 
   <section>
    <h3 id="apikeysecurityscheme"><code>APIKeySecurityScheme</code></h3>
-   <p>API key authentication security configuration identified by the Vocabulary Term <code>apikey</code> (i.e., "scheme": "apikey"). This scheme is to be used when the access token is opaque, for example when a key in an unknown or proprietary format is provided by a cloud service provider. In this case the key may not be using a standard token format. This scheme indicates that the key provided by the service provider needs to be supplied as part of service requests using the mechanism indicated by the <code>in</code> field.</p>
+   <p>API key authentication security configuration identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>apikey</code> (i.e., <code>"scheme": "apikey"</code>). This scheme is to be used when the access token is opaque, for example when a key in an unknown or proprietary format is provided by a cloud service provider. In this case the key may not be using a standard token format. This scheme indicates that the key provided by the service provider needs to be supplied as part of service requests using the mechanism indicated by the <code>in</code> field.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in APIKeySecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -980,13 +980,13 @@ If multiple parameters are needed for a security scheme, repeat the security sch
 
   <section>
    <h3 id="bearersecurityscheme"><code>BearerSecurityScheme</code></h3>
-   <p>Bearer Token [[RFC6750]] security configuration identified by the Vocabulary Term <code>bearer</code> (i.e., "scheme": "bearer") for situations where bearer tokens are used independently of OAuth2. If the <code>oauth2</code> scheme is specified it is not generally necessary to specify this scheme as well as it is implied. For <code>format</code>, the value <code>jwt</code> indicates conformance with [[RFC7519]], <code>jws</code> indicates conformance with [[RFC7797]], <code>cwt</code> indicates conformance with [[RFC8392]], and <code>jwe</code> indicates conformance with [[RFC7516]], with values for <code>alg</code> interpreted consistently with those standards. <span class="rfc2119-assertion" id="td-security-bearer-format-extensions">Other formats and algorithms for bearer tokens MAY be specified in vocabulary extensions.
+   <p>Bearer Token [[RFC6750]] security configuration identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>bearer</code> (i.e., <code>"scheme": "bearer"</code>) for situations where bearer tokens are used independently of OAuth2. If the <code>oauth2</code> scheme is specified it is not generally necessary to specify this scheme as well as it is implied. For <code>format</code>, the value <code>jwt</code> indicates conformance with [[RFC7519]], <code>jws</code> indicates conformance with [[RFC7797]], <code>cwt</code> indicates conformance with [[RFC8392]], and <code>jwe</code> indicates conformance with [[RFC7516]], with values for <code>alg</code> interpreted consistently with those standards. <span class="rfc2119-assertion" id="td-security-bearer-format-extensions">Other formats and algorithms for bearer tokens MAY be specified in vocabulary extensions.
 </span></p>
    <table class="def numbered">
     <caption>Vocabulary Terms in BearerSecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1021,12 +1021,12 @@ If multiple parameters are needed for a security scheme, repeat the security sch
 
   <section>
    <h3 id="psksecurityscheme"><code>PSKSecurityScheme</code></h3>
-   <p>Pre-shared key authentication security configuration identified by the Vocabulary Term <code>psk</code> (i.e., "scheme": "psk"). This is meant to identify that a standard is used for pre-shared keys such as TLS-PSK [[RFC4279]], and that the ciphersuite used for keys will be established during protocol negotiation.</p>
+   <p>Pre-shared key authentication security configuration identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>psk</code> (i.e., <code>"scheme": "psk"</code>). This is meant to identify that a standard is used for pre-shared keys such as TLS-PSK [[RFC4279]], and that the ciphersuite used for keys will be established during protocol negotiation.</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in PSKSecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1041,12 +1041,12 @@ If multiple parameters are needed for a security scheme, repeat the security sch
 
   <section>
    <h3 id="oauth2securityscheme"><code>OAuth2SecurityScheme</code></h3>
-   <p>OAuth 2.0 authentication security configuration for systems conformant with [[RFC6749]] and [[RFC8252]], identified by the Vocabulary Term <code>oauth2</code> (i.e., "scheme": "oauth2").</p>
+   <p>OAuth 2.0 authentication security configuration for systems conformant with [[RFC6749]] and [[RFC8252]], identified by the <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary Term</a> <code>oauth2</code> (i.e., <code>"scheme": "oauth2"</code>).</p>
    <table class="def numbered">
     <caption>Vocabulary Terms in OAuth2SecurityScheme Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1077,9 +1077,9 @@ If multiple parameters are needed for a security scheme, repeat the security sch
       </td><td>mandatory
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#string"><code>string</code></a> (e.g., <code>code</code>, or <code>client</code>)
    </td></tr></tbody></table>
-   <p><span class="rfc2119-assertion" id="td-security-oauth2-code-flow">For the code flow, both <code>authorization</code> and token vocabulary terms MUST be included.
-</span> <span class="rfc2119-assertion" id="td-security-oauth2-client-flow">For the <code>client</code> flow, token vocabulary term MUST be included.
-</span> <span class="rfc2119-assertion" id="td-security-oauth2-client-flow-no-auth">For the <code>client</code> flow, <code>authorization</code> vocabulary term MUST NOT be included.
+   <p><span class="rfc2119-assertion" id="td-security-oauth2-code-flow">For the <code>code</code> flow, both <code>authorization</code> and <code>token</code> <a data-link-type="dfn" data-refhint-key="6870fab7" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">vocabulary terms</a> MUST be included.
+</span> <span class="rfc2119-assertion" id="td-security-oauth2-client-flow">For the <code>client</code> flow, <code>token</code> <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">vocabulary term</a> MUST be included.
+</span> <span class="rfc2119-assertion" id="td-security-oauth2-client-flow-no-auth">For the <code>client</code> flow, <code>authorization</code> <a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">vocabulary term</a> MUST NOT be included.
 </span> The mandatory elements for each flow are summarized in the following table:</p>
    <table class="def numbered">
     <tbody>
@@ -1124,7 +1124,7 @@ If multiple parameters are needed for a security scheme, repeat the security sch
     <caption>Vocabulary Terms in Link Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1161,7 +1161,7 @@ If multiple parameters are needed for a security scheme, repeat the security sch
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#string"><code>string</code></a> or <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> of <a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#string"><code>string</code></a>
    </td></tr></tbody></table>
    <div class="note" role="note" title="hreflang type">
-    <p>The hreflang attribute is allowed to be a <code>string</code> or <code>array</code> in this version of the spec. Depending on the result of [[LINKSET-MEDIA-TYPES]] the values of <code>hrefLang</code> can be restricted to <code>array</code> only.</p>
+    <p>The <code>hreflang</code> attribute is allowed to be a <code>string</code> or <code>array</code> in this version of the spec. Depending on the result of [[LINKSET-MEDIA-TYPES]] the values of <code>hrefLang</code> can be restricted to <code>array</code> only.</p>
    </div>
 
 Link relations can be used to describe relations such as to other Things (e.g., a Switch Thing controls a Lamp Thing), to a specific kind of Thing Models (e.g., a Thing Description is an instance of a specific Thing Model), or to further documentations information (e.g., device manual of a Thing). It is recommended to reuse existing and established <a href="https://www.iana.org/assignments/link-relations">Link Relation definitions from IANA.</a>
@@ -1175,7 +1175,7 @@ Link relations can be used to describe relations such as to other Things (e.g., 
 </span> Note that while this is the recommended practice for newly defined extensions, some existing WoT-specific relation types in the table below (such as <code>controlledBy</code>) have historically used mixed casing. Due to the case-insensitive comparison requirement, these legacy mixed-case types remain fully valid and interoperable.
    </li></ul>
 
-In the following a best practice relation type table is introduced that is recommended to use within WoT <a data-link-type="dfn" href="#dfn-td" id="ref-for-dfn-td">Thing Description</a> or <a data-link-type="dfn" href="#dfn-tm" id="ref-for-dfn-tm">Thing Model</a> instances.
+In the following a best practice relation type table is introduced that is recommended to use within WoT <a data-link-type="dfn" href="#dfn-thing-description" id="ref-for-dfn-thing-description">Thing Description</a> or <a data-link-type="dfn" href="#dfn-tm" id="ref-for-dfn-tm">Thing Model</a> instances.
 
 
    <div id="table-rel-type">
@@ -1259,7 +1259,7 @@ In the following a best practice relation type table is introduced that is recom
     <caption>Vocabulary Terms in Form Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1310,13 +1310,10 @@ In the following a best practice relation type table is introduced that is recom
       </td><td><a href="#sec-default-values">with default</a>
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#string"><code>string</code></a> or <a data-link-type="dfn" href="#dfn-array" id="ref-for-dfn-array">Array</a> of <a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#string"><code>string</code></a> (one of <code>readproperty</code>, <code>writeproperty</code>, <code>observeproperty</code>, <code>unobserveproperty</code>, <code>invokeaction</code>, <code>queryaction</code>, <code>cancelaction</code>, <code>subscribeevent</code>, <code>unsubscribeevent</code>, <code>readallproperties</code>, <code>writeallproperties</code>, <code>readmultipleproperties</code>, <code>writemultipleproperties</code>, <code>observeallproperties</code>, <code>unobserveallproperties</code>, <code>subscribeallevents</code>, <code>unsubscribeallevents</code>, or <code>queryallactions</code>)
    </td></tr></tbody></table>
-   <div class="note" role="note">
-    <p>The value of the <code>href</code> property in a Form instance can be a relative URI or an absolute URI.</p>
-   </div>
-   <p><span class="rfc2119-assertion" id="td-form-href-relative">To properly build the target URI, if base is present in the Thing level, the <code>href</code> value MUST be resolved using the base URI.
+   <p class="note" role="note">The value of the <code>href</code> property in a <a data-link-type="dfn" href="#form" id="ref-for-form">Form</a> instance can be a <a data-link-type="dfn" href="#dfn-relative-uri" id="ref-for-dfn-relative-uri">relative URI</a> or an <a data-link-type="dfn" href="#dfn-absolute-uri" id="ref-for-dfn-absolute-uri">absolute URI</a>. <span class="rfc2119-assertion" id="td-form-href-relative">To properly build the target URI, if <code>base</code> is present in the <a data-link-type="dfn" href="#dfn-td-thing-level" id="ref-for-dfn-td-thing-level">Thing level</a>, the <code>href</code> value MUST be resolved using the <code>base</code> URI.
 </span></p>
    <p>While this table defines the terms available in a form, <span class="rfc2119-assertion" id="td-form-additional-mediatype-metadata">Bindings MAY have additional information that specifies representation formats in more detail than the media type alone.
-</span> For example, in a TD with the Modbus Binding, <code>modv:mostSignificantByte</code> in a form describes the endianness of the payload. Please see <a href="#bindings">Bindings</a> for further information. Furthermore, possible values for the <code>contentCoding</code> property can be found, e.g., in the IANA HTTP content coding registry.</p>
+</span> For example, in a TD with the Modbus Binding, <code>modv:mostSignificantByte</code> in a form describes the endianness of the payload. Please see <a href="#bindings">Bindings</a> for further information. Furthermore, possible values for the <code>contentCoding</code> property can be found, e.g., in the <a data-link-type="dfn" href="https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding" id="ref-for-content-coding">IANA HTTP content coding registry</a>.</p>
    <p>The list of possible operation types of a form is fixed. As of this version of the specification, it only includes the well-known types necessary to implement the WoT interaction model described in [[wot-architecture11]]. Future versions of the standard may extend this list but <span class="rfc2119-assertion" id="well-known-operation-types-only">operations types MUST be restricted to the values in the table below.
 </span></p>
    <div id="table-operation-types">
@@ -1384,11 +1381,11 @@ In the following a best practice relation type table is introduced that is recom
     </td></tr></tbody></table>
    </div>
 
-A Thing Description of a WoT producer may have multiple forms entries with, e.g., different protocol and/or content types declarations that a Consumer could possibly support. In that case the Consumer may choose any form entry that works (e.g., the protocol and content type is supported) for them. When one form is chosen, it is expected that the Consumer will continue to use it as long as possible for every new interaction with the WoT producer.
+A <a data-link-type="dfn" href="#dfn-thing-description" id="ref-for-dfn-thing-description">Thing Description</a> of a WoT <a data-link-type="dfn" data-refhint-key="10c860c4" href="#dfn-producer" id="ref-for-dfn-producer">producer</a> may have multiple forms entries with, e.g., different protocol and/or content types declarations that a <a data-link-type="dfn" data-refhint-key="f5e79261" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumer</a> could possibly support. In that case the Consumer may choose any form entry that works (e.g., the protocol and content type is supported) for them. When one form is chosen, it is expected that the <a data-link-type="dfn" data-refhint-key="f5e79261" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumer</a> will continue to use it as long as possible for every new interaction with the WoT <a data-link-type="dfn" data-refhint-key="10c860c4" href="#dfn-producer" id="ref-for-dfn-producer">producer</a>.
 
 
-   <p><span class="rfc2119-assertion" id="td-form-context-submission-target">As a Form but not just the <code>href</code> defines how to execute the interaction, <code>href</code> of multiple Forms MAY point to the same resource, where the different Forms represent different operations on that resource.
-</span> For example, in a TD with the HTTP Binding, two Forms with HTTP GET and PUT methods can point to the same resource but represent different operations such as <code>readproperty</code> and <code>writeproperty</code>.</p>
+   <p><span class="rfc2119-assertion" id="td-form-context-submission-target">As a <a data-link-type="dfn" href="#form" id="ref-for-form">Form</a> but not just the <code>href</code> defines how to execute the interaction, <code>href</code> of multiple <a data-link-type="dfn" href="#form" id="ref-for-form">Forms</a> MAY point to the same resource, where the different <a data-link-type="dfn" href="#form" id="ref-for-form">Forms</a> represent different operations on that resource.
+</span> For example, in a TD with the HTTP Binding, two <a data-link-type="dfn" href="#form" id="ref-for-form">Forms</a> with HTTP GET and PUT methods can point to the same resource but represent different operations such as <code>readproperty</code> and <code>writeproperty</code>.</p>
   </section>
 
   <section>
@@ -1398,7 +1395,7 @@ A Thing Description of a WoT producer may have multiple forms entries with, e.g.
     <caption>Vocabulary Terms in ExpectedResponse Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1410,12 +1407,12 @@ A Thing Description of a WoT producer may have multiple forms entries with, e.g.
       </td><td><a href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/#string"><code>string</code></a>
    </td></tr></tbody></table>
    <p>The optional <code>response</code> name-value pair can be used to provide metadata for the expected response message. With the core vocabulary, it can include only content type information, but TD Context Extensions could be applied. <span class="rfc2119-assertion" id="td-expectedResponse-default-contentType">If no <code>response</code> name-value pair is provided, it MUST be assumed that the content type of the response is equal to the content type assigned to the Form instance.
-</span> Note that <code>contentType</code> within an <code>ExpectedResponse</code> Class does not have a Default Value.</p>
+</span> Note that <code>contentType</code> within an <code>ExpectedResponse</code> <a data-link-type="dfn" href="#dfn-class" id="ref-for-dfn-class">Class</a> does not have a <a data-link-type="dfn" href="#dfn-default-value" id="ref-for-dfn-default-value">Default Value</a>.</p>
    <p>In some use cases, input and output data might be represented in a different form, for instance an Action that accepts JSON, but returns an image. In such a case, the optional <code>response</code> key-value pair can describe the content type of the expected response. As there is no default value defined, the following assertions apply:</p>
    <ul>
-    <li><span class="rfc2119-assertion" id="td-expectedResponse-missing-contentType">If there is no <code>contentType</code> value defined in a <code>response</code> object within a form, a Consumer MUST expect that the respective response does not contain any payload.
+    <li><span class="rfc2119-assertion" id="td-expectedResponse-missing-contentType">If there is no <code>contentType</code> value defined in a <code>response</code> object within a form, a <a data-link-type="dfn" data-refhint-key="f5e79261" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumer</a> MUST expect that the respective response does not contain any payload.
 </span>
-    </li><li><span class="rfc2119-assertion" id="td-expectedResponse-defined-contentType">If a content type is defined in the <code>response</code> object within a form, a Consumer MUST expect a response containing a payload in the respective format, e.g., an image in the case of <code>image/jpeg</code>.
+    </li><li><span class="rfc2119-assertion" id="td-expectedResponse-defined-contentType">If a content type is defined in the <code>response</code> object within a form, a <a data-link-type="dfn" data-refhint-key="f5e79261" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumer</a> MUST expect a response containing a payload in the respective format, e.g., an image in the case of <code>image/jpeg</code>.
 </span>
    </li></ul>
   </section>
@@ -1427,7 +1424,7 @@ A Thing Description of a WoT producer may have multiple forms entries with, e.g.
     <caption>Vocabulary Terms in AdditionalExpectedResponse Level</caption>
     <thead>
      <tr>
-      <th>Vocabulary term
+      <th><a data-link-type="dfn" href="#dfn-vocab-term" id="ref-for-dfn-vocab-term">Vocabulary term</a>
       </th><th>Description
       </th><th>Assignment
       </th><th>Type
@@ -1455,7 +1452,7 @@ Similar expected response, additional responses have the following consideration
    <ul>
     <li><span class="rfc2119-assertion" id="td-additionalExpectedResponse-contentType">If the content type of an additional expected response differs from the content type of the form, the <code>Form</code> instance MUST include an entry in the array associated with the name <code>additionalResponses</code>.
 </span>
-    </li><li><span class="rfc2119-assertion" id="td-additionalExpectedResponse-missing-contentType">If there is no <code>contentType</code> value defined in an additional expected response object, a Consumer MUST expect that the respective response does not contain any payload.
+    </li><li><span class="rfc2119-assertion" id="td-additionalExpectedResponse-missing-contentType">If there is no <code>contentType</code> value defined in an additional expected response object, a <a data-link-type="dfn" data-refhint-key="f5e79261" href="#dfn-consumer" id="ref-for-dfn-consumer">Consumer</a> MUST expect that the respective response does not contain any payload.
 </span>
     </li><li><span class="rfc2119-assertion" id="td-additionalExpectedResponse-schema">If the data schema of an additional expected response differs from the output data schema of the interaction, the <code>Form</code> MUST include an entry in the array associated with the name <code>additionalResponses</code> that includes a value for the name <code>schema</code>.
 </span>
