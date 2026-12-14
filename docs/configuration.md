@@ -99,96 +99,29 @@ But for some outputs some fields needed for generation process. Look into the ta
 | `owl` | OWL ontologies | [OWL ontologies](generators/owl.md) |
 | `linkml` | Merged LinkML schema | [Merged LinkML schema](generators/linkml.md) |
 
-## Example: the WoT Thing Description
+## Example
+
+A config with only the required fields, for the schema from [Writing a schema](writing-a-schema.md)
+saved as `resources/schemas/example.yaml`:
 
 ```yaml
-# wot-toolchain config of the WoT Thing Description.
-# Paths are relative to the directory of this file.
-
-root_schema: resources/schemas/thing_description.yaml
+root_schema: resources/schemas/example.yaml
 output_dir: resources/gens
 
 vocabularies:
-  - schema: resources/schemas/thing_description.yaml
-    prefix: td
-    diagram: td.svg
-    ontology: td.ttl
-    context: td-context.jsonld
-  - schema: resources/schemas/hypermedia.yaml
-    prefix: hctl
-    diagram: hctl.svg
-    ontology: hctl.ttl
-    context: hypermedia-context.jsonld
-  - schema: resources/schemas/wot_security.yaml
-    prefix: wotsec
-    diagram: wotsec.svg
-    ontology: wotsec.ttl
-    context: wot-security-context.jsonld
-  - schema: resources/schemas/jsonschema.yaml
-    prefix: jsonschema
-    diagram: jsonschema.svg
-    ontology: jsonschema.ttl
-    context: json-schema-context.jsonld
+  - schema: resources/schemas/example.yaml
+    prefix: eg                # the default_prefix of the schema
 
 generators:
-  jsonschema:
-    top_class: JsonThing
-    schema: resources/schemas/profiles/td_jsonschema.yaml
-  jsonldcontext:
-    keyword_aliases:
-      id: "@id"
-  shacl:
-  owl:
-    metadata_profile: rdfs
-    only_root_schema: true
-    permissible_values: instance
-  linkml:
-  visualization:
-    # The class diagrams name these LinkML ranges as the published TD specification does.
-    range_labels:
-      Any: any type
-      uri: anyURI
-      uriorcurie: anyURI
-      datetime: dateTime
-      NonNegativeInteger: unsignedInt
-      decimal: double
-  spec:
-    template: resources/index.template.html
-    output: resources/gens/index.html
-    # The type column of the vocabulary tables names these LinkML ranges as the published TD specification does.
-    range_labels:
-      Any: any type
-      linkml:Any: any type
-      langString: rdf:langString
-      uri: anyURI
-      uriorcurie: anyURI
-      datetime: dateTime
-      NonNegativeInteger: unsignedInt
-      decimal: double
-    # The "with default" assignment in the vocabulary tables links to this section of the TD specification template.
-    default_values_anchor: sec-default-values
-    sections:
-      - id: sec-core-vocabulary-definition
-        schema: resources/schemas/thing_description.yaml
-      - id: sec-data-schema-vocabulary-definition
-        schema: resources/schemas/jsonschema.yaml
-      - id: sec-security-vocabulary-definition
-        schema: resources/schemas/wot_security.yaml
-      - id: sec-hypermedia-vocabulary-definition
-        schema: resources/schemas/hypermedia.yaml
-    # Prose of the class sections: <Class>.html after the vocabulary table, <Class>.intro.html before it.
-    prose: resources/spec/sections
-    # Hand-drawn figures of the TD specification, copied next to the generated class diagrams.
-    figures: resources/static/visualization
-    snippets: resources/snippets
-    glossary: resources/xref/glossary.yaml
-    # Assertions that are tested but are not in the specification. They are added to assertions_csv.
-    extra_asserts: resources/upstream/extra-asserts.html
-    assertions_csv: resources/gens/assertions/assertions.csv
+  jsonldcontext:              # at least one generator; this one needs no settings
 ```
+
+It writes `resources/gens/jsonldcontext/context.jsonld`. For a config that uses every generator, see the
+[`wot-toolchain.yaml`](https://github.com/w3c/wot-thing-description-toolchain/blob/main/wot-toolchain.yaml)
+of the WoT Thing Description.
 
 Run it from the folder that holds the config:
 
 ```bash
-wot-toolchain generate-wot-resources -c wot-toolchain.yaml
+uv run wot-toolchain generate-wot-resources
 ```

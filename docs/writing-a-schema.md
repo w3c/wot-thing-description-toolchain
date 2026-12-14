@@ -4,6 +4,9 @@ Your schema is a normal [LinkML](https://linkml.io) schema.
 This page lists only the rules where the WoT Toolchain differs from plain LinkML.
 New to LinkML? Start with the [LinkML tutorial](https://linkml.io/linkml/intro/tutorial.html).
 
+If you have already a LinkML schema file the go to [Configuration](configuration.md)
+Otherwise create new example.yaml schema file with an example content:
+
 ## Example
 
 ```yaml
