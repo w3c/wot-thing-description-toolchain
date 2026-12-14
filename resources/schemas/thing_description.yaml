@@ -681,6 +681,7 @@ classes:
 
     attributes:
       language_tag:
+        alias: "@language"
         identifier: true
         range: string
         required: true
@@ -688,6 +689,7 @@ classes:
         annotations:
           spec_exclude: true
       language_value:
+        alias: "@value"
         range: string
         required: true
         annotations:

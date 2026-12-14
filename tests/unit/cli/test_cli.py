@@ -307,6 +307,65 @@ def test_diagram_shows_an_array_of_several_member_types_as_array(tmp_path):
     assert '<FONT COLOR="black">Array</FONT>' in dot
 
 
+_CARDINALITY_SCHEMA = _BASE_SCHEMA + """      parts:
+        slot_uri: base:parts
+        range: Part
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      spare:
+        slot_uri: base:spare
+        range: Part
+      extras:
+        slot_uri: base:extras
+        range: Part
+        exactly_one_of:
+          - range: Part
+          - range: Part
+            multivalued: true
+  Part:
+    class_uri: base:Part
+    attributes:
+      first:
+        slot_uri: base:first
+        range: string
+      second:
+        slot_uri: base:second
+        range: string
+      third:
+        slot_uri: base:third
+        range: string
+    exactly_one_of:
+      - slot_conditions:
+          first:
+            required: true
+      - slot_conditions:
+          second:
+            required: true
+  MultiLanguage:
+    class_uri: base:MultiLanguage
+    attributes:
+      text:
+        slot_uri: base:text
+        range: string
+"""
+
+
+def test_diagram_takes_mandatory_and_multiplicity_from_the_schema(tmp_path):
+    (tmp_path / "base.yaml").write_text(_CARDINALITY_SCHEMA, encoding="utf-8")
+    vocabulary = {"schema": "base.yaml", "prefix": "base", "diagram": "base.svg"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"visualization": None}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0, result.output
+    dot = (tmp_path / "out" / "static" / "visualization" / "base.svg.dot").read_text(encoding="utf-8")
+    rows = [re.sub(r"<[^>]+>", "", row).strip() for row in re.findall(r"<TR>.*?</TR>", dot, re.S)]
+    assert {"parts [1..*]", "spare [0..1]", "extras [0..*]"} <= set(rows)
+    assert {"first : string (mandatory)", "second : string (mandatory)", "third : string"} <= set(rows)
+    assert "text : string" in rows
+
+
 def _generated_files(tmp_path: Path, name: str, vocabularies: list[dict[str, str]]) -> dict[str, bytes]:
     """Generate every artifact of ``vocabularies`` into the directory ``name`` and return the bytes of each file."""
     generators = yaml.safe_load(REPO_CONFIG.read_text(encoding="utf-8"))["generators"]

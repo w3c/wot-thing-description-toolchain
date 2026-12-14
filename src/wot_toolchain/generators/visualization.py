@@ -14,6 +14,7 @@ from linkml_runtime.utils.schemaview import SchemaView
 from ..artifacts.jsonschema.traversal import is_linkml_any
 from ..errors import GenerationError
 from ..schema_utils import SchemaStore
+from ..specgen.tables import get_assignment
 
 ORANGE = "#C83500"
 BLUE_BORDER = "#8CCBF2"
@@ -22,8 +23,6 @@ HEADER_BG = "#8CCBF2"
 GRAY_BG = "#F2F2F2"
 GRAY_BORDER = "#8C8C8C"
 SVG_FONT = "Courier"
-
-HIDE_DETAILS_FOR: set[str] = {"MultiLanguage"}
 
 URI_ENUM = "linkml:uri"
 ARRAY = "Array"
@@ -113,6 +112,19 @@ def _dot_to_svg(dot_source: str, out_svg: Path) -> None:
     subprocess.run(["dot", "-Tsvg", str(tmp_dot), "-o", str(out_svg)], check=True)
 
 
+def _is_mandatory(slot: SlotDefinition, slot_name: str, class_def: ClassDefinition, sv: SchemaView) -> bool:
+    """Return whether the induced slot is required, or the specification's vocabulary table calls it mandatory."""
+    declared = class_def.attributes.get(slot_name) or sv.get_slot(slot_name)
+    return bool(slot.required) or get_assignment(slot_name, class_def, declared) == "mandatory"
+
+
+def _multiplicity(slot: SlotDefinition, *, mandatory: bool) -> str:
+    """Return the multiplicity of an association: at least one if mandatory, many if any alternative is an array."""
+    alternatives = slot.exactly_one_of or slot.any_of or []
+    many = slot.multivalued or any(alternative.multivalued for alternative in alternatives)
+    return f"{1 if mandatory else 0}..{'*' if many else 1}"
+
+
 def _escape_dot(text: str) -> str:
     return (text or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
@@ -167,12 +179,13 @@ def _attribute_rows(
 ) -> str:
     """Return a table row for each own slot of a class that is not drawn as an association."""
     rows = ""
-    for slot_name in _own_slot_names(sv.get_class(class_name)):
+    class_def = sv.get_class(class_name)
+    for slot_name in _own_slot_names(class_def):
         slot = sv.induced_slot(slot_name, class_name)
         if slot.range in association_classes:
             continue
         type_display = _format_type_html(_slot_type_text(slot, sv, range_labels))
-        mandatory_marker = " <I>(mandatory)</I>" if slot.required else ""
+        mandatory_marker = " <I>(mandatory)</I>" if _is_mandatory(slot, slot_name, class_def, sv) else ""
         rows += (
             f'<TR><TD ALIGN="LEFT" BGCOLOR="{BLUE_BG}" COLOR="{BLUE_BORDER}" WIDTH="200">'
             f'<FONT COLOR="{ORANGE}">{_escape_dot(_display_name(slot))}</FONT> : {type_display}{mandatory_marker}'
@@ -211,11 +224,7 @@ def _build_dot_from_schema_view(sv: SchemaView, *, local_classes: set[str], rang
                 f'<TR><TD BGCOLOR="{GRAY_BG}" WIDTH="200"><B><FONT COLOR="black"><I>{_escape_dot(class_name)}</I></FONT></B></TD></TR></TABLE>>'
             )
         else:
-            attr_rows = (
-                ""
-                if class_name in HIDE_DETAILS_FOR
-                else _attribute_rows(class_name, sv, range_labels, association_classes)
-            )
+            attr_rows = _attribute_rows(class_name, sv, range_labels, association_classes)
             label = (
                 f'<<TABLE BORDER="0.5" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" COLOR="{BLUE_BORDER}">'
                 f'<TR><TD BGCOLOR="{HEADER_BG}" WIDTH="200"><B><FONT COLOR="{ORANGE}">{_escape_dot(class_name)}</FONT></B></TD></TR>'
@@ -240,7 +249,7 @@ def _build_dot_from_schema_view(sv: SchemaView, *, local_classes: set[str], rang
                 continue
             dst = _collapse_to_visible_ancestor(slot.range, all_classes, hidden=hidden, stop_at=kept_external_bases)
             if dst and _is_visible(dst):
-                mult = "0..*" if slot.multivalued else "0..1"
+                mult = _multiplicity(slot, mandatory=_is_mandatory(slot, slot_name, class_def, sv))
                 edge_groups[(src, dst, mult)].append(_display_name(slot))
 
     for (src, dst, mult), labels in edge_groups.items():
