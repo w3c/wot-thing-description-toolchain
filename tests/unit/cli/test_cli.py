@@ -366,6 +366,21 @@ def test_diagram_takes_mandatory_and_multiplicity_from_the_schema(tmp_path):
     assert "text : string" in rows
 
 
+def test_diagram_leaves_out_what_the_specification_tables_leave_out(tmp_path):
+    hidden = "      third:\n        annotations:\n          spec_exclude: true\n"
+    (tmp_path / "base.yaml").write_text(_CARDINALITY_SCHEMA.replace("      third:\n", hidden), encoding="utf-8")
+    vocabulary = {"schema": "base.yaml", "prefix": "base", "diagram": "base.svg"}
+    data = {"root_schema": "base.yaml", "output_dir": "out", "vocabularies": [vocabulary]}
+    data["generators"] = {"visualization": None}
+    (tmp_path / "wot-toolchain.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(tmp_path / "wot-toolchain.yaml")])
+    assert result.exit_code == 0, result.output
+    dot = (tmp_path / "out" / "static" / "visualization" / "base.svg.dot").read_text(encoding="utf-8")
+    rows = [re.sub(r"<[^>]+>", "", row).strip() for row in re.findall(r"<TR>.*?</TR>", dot, re.S)]
+    assert "second : string (mandatory)" in rows
+    assert not [row for row in rows if row.startswith("third")]
+
+
 def _generated_files(tmp_path: Path, name: str, vocabularies: list[dict[str, str]]) -> dict[str, bytes]:
     """Generate every artifact of ``vocabularies`` into the directory ``name`` and return the bytes of each file."""
     generators = yaml.safe_load(REPO_CONFIG.read_text(encoding="utf-8"))["generators"]
