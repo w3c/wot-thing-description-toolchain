@@ -88,13 +88,13 @@ slots:
     description: JSON-LD keyword to label the object with semantic tags (or types).
     annotations:
       spec_description: JSON-LD keyword to label the object with [=semantic tags=] (or types).
-    range: string
+    range: uriorcurie
     exactly_one_of:
-      - range: string
+      - range: uriorcurie
         pattern: '^\S+$'
         none_of:
           - equals_string: "tm:ThingModel"
-      - range: string
+      - range: uriorcurie
         multivalued: true
         minimum_cardinality: 1
         pattern: '^\S+$'
