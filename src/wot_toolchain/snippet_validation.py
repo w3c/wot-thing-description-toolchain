@@ -1,9 +1,6 @@
-#!/usr/bin/env python3
 """Validate the specification snippets against the Thing Description and Thing Model JSON Schemas."""
 
-import argparse
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -12,15 +9,8 @@ from jsonschema.exceptions import SchemaError
 from jsonschema.protocols import Validator
 from jsonschema.validators import validator_for
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-SNIPPETS = REPO_ROOT / "resources" / "snippets"
-TD_SCHEMA = REPO_ROOT / "resources" / "gens" / "jsonschema" / "jsonschema.json"
-TM_SCHEMA = REPO_ROOT / "resources" / "upstream" / "schemas" / "tm-json-schema-validation.json"
 METADATA_FILE = "_snippets.yaml"
 THING_MODEL_TYPE = "tm:ThingModel"
-
-EXIT_INVALID_SNIPPETS = 1
-EXIT_UNUSABLE_INPUT = 2
 
 
 class UnusableInput(Exception):
@@ -70,31 +60,14 @@ def snippet_errors(path: Path, td_validator: Validator, tm_validator: Validator)
     ]
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snippets", type=Path, default=SNIPPETS, help="directory with the snippets")
-    parser.add_argument("--td-schema", type=Path, default=TD_SCHEMA, help="JSON Schema for Thing Descriptions")
-    parser.add_argument("--tm-schema", type=Path, default=TM_SCHEMA, help="JSON Schema for Thing Models")
-    args = parser.parse_args()
-
-    try:
-        td_validator, tm_validator = load_validator(args.td_schema), load_validator(args.tm_schema)
-        metadata = load_metadata(args.snippets)
-    except UnusableInput as exc:
-        print(exc, file=sys.stderr)
-        return EXIT_UNUSABLE_INPUT
-
+def validate_snippets(snippets_dir: Path, td_schema: Path, tm_schema: Path) -> tuple[int, int, list[str]]:
+    """Return how many snippets were validated, how many were skipped and one message for each error."""
+    td_validator, tm_validator = load_validator(td_schema), load_validator(tm_schema)
+    metadata = load_metadata(snippets_dir)
     validated = [name for name, entry in metadata.items() if entry.get("validate") is not False]
     errors = [
         message
         for name in validated
-        for message in snippet_errors(args.snippets / f"{name}.json", td_validator, tm_validator)
+        for message in snippet_errors(snippets_dir / f"{name}.json", td_validator, tm_validator)
     ]
-    for message in errors:
-        print(message, file=sys.stderr)
-    print(f"{len(validated)} snippets validated, {len(metadata) - len(validated)} skipped, {len(errors)} errors")
-    return EXIT_INVALID_SNIPPETS if errors else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    return len(validated), len(metadata) - len(validated), errors
