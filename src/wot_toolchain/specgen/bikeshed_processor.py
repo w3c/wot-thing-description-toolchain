@@ -10,6 +10,8 @@ from urllib.parse import urlparse
 import yaml
 from lxml import html as lxml_html
 
+from ..errors import GenerationError
+
 logger = logging.getLogger(__name__)
 
 BYOS_METADATA = """\
@@ -100,49 +102,41 @@ def process_fragments(
         "\n".join(body_parts),
     ])
 
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".bs", delete=False, encoding="utf-8"
-        ) as bs_file:
-            bs_file.write(bs_source)
-            bs_path = Path(bs_file.name)
-
+    with tempfile.TemporaryDirectory() as directory:
+        bs_path = Path(directory) / "fragments.bs"
         html_path = bs_path.with_suffix(".html")
-
-        result = subprocess.run(
-            ["bikeshed", "spec", str(bs_path), str(html_path), "--force"],
-            capture_output=True,
-            text=True,
-            timeout=120,
-        )
+        bs_path.write_text(bs_source, encoding="utf-8")
+        try:
+            result = subprocess.run(
+                ["bikeshed", "spec", str(bs_path), str(html_path), "--force"],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise GenerationError(f"Bikeshed could not be run on the class sections: {exc}") from exc
 
         if result.returncode != 0:
             logger.warning("Bikeshed exited with code %d:\n%s", result.returncode, result.stderr)
-
         if not html_path.exists():
-            logger.error("Bikeshed produced no output. Returning unprocessed fragments.")
-            return list(fragments)
-
+            raise GenerationError(f"Bikeshed produced no output for the class sections:\n{result.stderr}")
         processed_html = html_path.read_text(encoding="utf-8")
-        body_content = _extract_body(processed_html)
-        processed_fragments = _split_by_markers(body_content, section_ids)
-        _report_unresolved_links(section_ids, processed_fragments)
 
-        bs_path.unlink(missing_ok=True)
-        html_path.unlink(missing_ok=True)
-
-        return processed_fragments
-
-    except Exception:
-        logger.exception("Bikeshed fragment processing failed. Returning unprocessed fragments.")
-        return list(fragments)
+    processed_fragments = _split_by_markers(_extract_body(processed_html), section_ids)
+    _require_resolved_links(section_ids, processed_fragments)
+    return processed_fragments
 
 
-def _report_unresolved_links(section_ids: list[str], fragments: list[str]) -> None:
-    """Log an error for every link that Bikeshed could not resolve to a glossary term."""
-    for section_id, fragment in zip(section_ids, fragments):
-        for term in _UNRESOLVED_LINK.findall(fragment):
-            logger.error("section %s links to [=%s=], which is not a term in the glossary", section_id, term)
+def _require_resolved_links(section_ids: list[str], fragments: list[str]) -> None:
+    """Raise when Bikeshed could not resolve a link to a glossary term."""
+    unresolved = [
+        f"section {section_id} links to [={term}=], which is not a term in the glossary"
+        for section_id, fragment in zip(section_ids, fragments)
+        for term in _UNRESOLVED_LINK.findall(fragment)
+    ]
+    if unresolved:
+        raise GenerationError("\n".join(unresolved))
+
 
 
 def _extract_body(html_str: str) -> str:

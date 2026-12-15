@@ -474,28 +474,40 @@ def test_spec_without_figures_copies_none(tmp_path):
     assert not (tmp_path / "gens" / "static").exists()
 
 
-def _spec_without_snippets_and_glossary(tmp_path: Path, template_body: str) -> Path:
-    """Write a config whose spec has no snippets and no glossary, and a template with one slot per section."""
-    template = tmp_path / "index.template.html"
-    config = _config(tmp_path, "spec", output=str(tmp_path / "gens" / "index.html"), template=str(template))
-    data = yaml.safe_load(config.read_text(encoding="utf-8"))
-    spec = data["generators"]["spec"]
-    del spec["snippets"], spec["glossary"]
-    slots = "".join(f'<section id="{section["id"]}">%s</section>' for section in spec["sections"])
-    template.write_text(f"<html><body>{template_body}{slots}</body></html>", encoding="utf-8")
+def _spec_without_snippets(tmp_path: Path, template_body: str) -> Path:
+    """Write a config whose spec has no snippets and whose glossary has the one term every class table links to."""
+    (tmp_path / "base.yaml").write_text(_BASE_SCHEMA, encoding="utf-8")
+    (tmp_path / "glossary.yaml").write_text("terms:\n  Vocabulary term:\n    id: dfn-vocab-term\n", encoding="utf-8")
+    template = '<html><body>%s<section id="sec-base">%%s</section></body></html>' % template_body
+    (tmp_path / "index.template.html").write_text(template, encoding="utf-8")
+    spec = {"template": "index.template.html", "output": "gens/index.html", "glossary": "glossary.yaml"}
+    spec["sections"] = [{"id": "sec-base", "schema": "base.yaml"}]
+    data = {"root_schema": "base.yaml", "output_dir": "gens", "generators": {"spec": spec}}
+    data["vocabularies"] = [{"schema": "base.yaml", "prefix": "base"}]
+    config = tmp_path / "wot-toolchain.yaml"
     config.write_text(yaml.safe_dump(data), encoding="utf-8")
     return config
 
 
-def test_spec_is_generated_without_snippets_and_glossary(tmp_path):
-    config = _spec_without_snippets_and_glossary(tmp_path, "")
+def test_spec_is_generated_without_snippets(tmp_path):
+    config = _spec_without_snippets(tmp_path, "")
     result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
     assert result.exit_code == 0
     assert 'id="thing"' in (tmp_path / "gens" / "index.html").read_text(encoding="utf-8")
 
 
+def test_spec_without_glossary_is_rejected(tmp_path, caplog):
+    config = _spec_without_snippets(tmp_path, "")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    del data["generators"]["spec"]["glossary"]
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
+    assert result.exit_code == 5
+    assert "[=Vocabulary term=]" in caplog.text
+
+
 def test_snippet_in_template_without_snippets_directory_is_rejected(tmp_path, caplog):
-    config = _spec_without_snippets_and_glossary(tmp_path, "%snippet('simple-td')%")
+    config = _spec_without_snippets(tmp_path, "%snippet('simple-td')%")
     result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
     assert result.exit_code != 0
     assert "simple-td" in caplog.text + result.output
