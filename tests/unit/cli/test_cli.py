@@ -3,19 +3,17 @@
 import json
 import re
 import shutil
-import subprocess
-import sys
 from pathlib import Path
 
 import yaml
-from click.testing import CliRunner
+from click.testing import CliRunner, Result
 import rdflib
 
 from wot_toolchain.cli import main
 
 REPO_CONFIG = Path(__file__).parents[3] / "wot-toolchain.yaml"
 REPO = REPO_CONFIG.parent
-VALIDATE_SNIPPETS = REPO / "scripts" / "validate_snippets.py"
+TM_SCHEMA = REPO / "resources" / "upstream" / "schemas" / "tm-json-schema-validation.json"
 
 
 def _config(tmp_path: Path, *generators: str, **spec) -> Path:
@@ -55,47 +53,47 @@ def test_removed_generate_docs_option_exits_2():
     assert "No such option '-d'" in result.output
 
 
-def _validate_snippets(tmp_path: Path, snippets: Path) -> subprocess.CompletedProcess[str]:
-    """Generate the JSON Schema into tmp_path and run the snippet validation script against it."""
+def _validate_snippets(tmp_path: Path, snippets: Path) -> Result:
+    """Generate the JSON Schema into tmp_path and run the validate-snippets command against it."""
     config = _config(tmp_path, "jsonschema")
     assert CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)]).exit_code == 0
-    command = [sys.executable, str(VALIDATE_SNIPPETS), "--snippets", str(snippets)]
-    command += ["--td-schema", str(tmp_path / "gens" / "jsonschema" / "jsonschema.json")]
-    return subprocess.run(command, capture_output=True, text=True, check=False)
+    td_schema = tmp_path / "gens" / "jsonschema" / "jsonschema.json"
+    arguments = ["--snippets", str(snippets), "--td-schema", str(td_schema), "--tm-schema", str(TM_SCHEMA)]
+    return CliRunner().invoke(main, ["validate-snippets", *arguments])
 
 
-def test_snippet_script_accepts_repository_snippets(tmp_path):
+def test_validate_snippets_accepts_repository_snippets(tmp_path):
     result = _validate_snippets(tmp_path, REPO / "resources" / "snippets")
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.output
 
 
-def test_snippet_script_rejects_td_snippet_that_generated_json_schema_rejects(tmp_path):
+def test_validate_snippets_rejects_td_snippet_that_generated_json_schema_rejects(tmp_path):
     snippets = tmp_path / "snippets"
     shutil.copytree(REPO / "resources" / "snippets", snippets)
     snippet = json.loads((snippets / "action-serialization.json").read_text(encoding="utf-8"))
     snippet["@type"] = []  # The upstream TD schema accepts an empty @type; the generated JSON Schema rejects it.
     (snippets / "action-serialization.json").write_text(json.dumps(snippet), encoding="utf-8")
     result = _validate_snippets(tmp_path, snippets)
-    assert result.returncode == 1
-    assert "action-serialization.json: @type" in result.stderr
+    assert result.exit_code == 1
+    assert "action-serialization.json: @type" in result.output
 
 
-def test_snippet_script_rejects_invalid_thing_model_snippet(tmp_path):
+def test_validate_snippets_rejects_invalid_thing_model_snippet(tmp_path):
     snippets = tmp_path / "snippets"
     shutil.copytree(REPO / "resources" / "snippets", snippets)
     snippet = json.loads((snippets / "basic-on-off-tm.json").read_text(encoding="utf-8"))
     snippet["title"] = None
     (snippets / "basic-on-off-tm.json").write_text(json.dumps(snippet), encoding="utf-8")
     result = _validate_snippets(tmp_path, snippets)
-    assert result.returncode == 1
-    assert "basic-on-off-tm.json: title" in result.stderr
+    assert result.exit_code == 1
+    assert "basic-on-off-tm.json: title" in result.output
 
 
-def test_snippet_script_without_json_schema_exits_2(tmp_path):
-    command = [sys.executable, str(VALIDATE_SNIPPETS), "--td-schema", str(tmp_path / "nope.json")]
-    result = subprocess.run(command, capture_output=True, text=True, check=False)
-    assert result.returncode == 2
-    assert "nope.json" in result.stderr
+def test_validate_snippets_without_json_schema_exits_2(tmp_path):
+    arguments = ["--snippets", str(REPO / "resources" / "snippets"), "--tm-schema", str(TM_SCHEMA)]
+    result = CliRunner().invoke(main, ["validate-snippets", *arguments, "--td-schema", str(tmp_path / "nope.json")])
+    assert result.exit_code == 2
+    assert "nope.json" in result.output
 
 
 def test_prose_file_of_unknown_class_exits_5(tmp_path, caplog):
@@ -476,28 +474,40 @@ def test_spec_without_figures_copies_none(tmp_path):
     assert not (tmp_path / "gens" / "static").exists()
 
 
-def _spec_without_snippets_and_glossary(tmp_path: Path, template_body: str) -> Path:
-    """Write a config whose spec has no snippets and no glossary, and a template with one slot per section."""
-    template = tmp_path / "index.template.html"
-    config = _config(tmp_path, "spec", output=str(tmp_path / "gens" / "index.html"), template=str(template))
-    data = yaml.safe_load(config.read_text(encoding="utf-8"))
-    spec = data["generators"]["spec"]
-    del spec["snippets"], spec["glossary"]
-    slots = "".join(f'<section id="{section["id"]}">%s</section>' for section in spec["sections"])
-    template.write_text(f"<html><body>{template_body}{slots}</body></html>", encoding="utf-8")
+def _spec_without_snippets(tmp_path: Path, template_body: str) -> Path:
+    """Write a config whose spec has no snippets and whose glossary has the one term every class table links to."""
+    (tmp_path / "base.yaml").write_text(_BASE_SCHEMA, encoding="utf-8")
+    (tmp_path / "glossary.yaml").write_text("terms:\n  Vocabulary term:\n    id: dfn-vocab-term\n", encoding="utf-8")
+    template = '<html><body>%s<section id="sec-base">%%s</section></body></html>' % template_body
+    (tmp_path / "index.template.html").write_text(template, encoding="utf-8")
+    spec = {"template": "index.template.html", "output": "gens/index.html", "glossary": "glossary.yaml"}
+    spec["sections"] = [{"id": "sec-base", "schema": "base.yaml"}]
+    data = {"root_schema": "base.yaml", "output_dir": "gens", "generators": {"spec": spec}}
+    data["vocabularies"] = [{"schema": "base.yaml", "prefix": "base"}]
+    config = tmp_path / "wot-toolchain.yaml"
     config.write_text(yaml.safe_dump(data), encoding="utf-8")
     return config
 
 
-def test_spec_is_generated_without_snippets_and_glossary(tmp_path):
-    config = _spec_without_snippets_and_glossary(tmp_path, "")
+def test_spec_is_generated_without_snippets(tmp_path):
+    config = _spec_without_snippets(tmp_path, "")
     result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
     assert result.exit_code == 0
     assert 'id="thing"' in (tmp_path / "gens" / "index.html").read_text(encoding="utf-8")
 
 
+def test_spec_without_glossary_is_rejected(tmp_path, caplog):
+    config = _spec_without_snippets(tmp_path, "")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    del data["generators"]["spec"]["glossary"]
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
+    assert result.exit_code == 5
+    assert "[=Vocabulary term=]" in caplog.text
+
+
 def test_snippet_in_template_without_snippets_directory_is_rejected(tmp_path, caplog):
-    config = _spec_without_snippets_and_glossary(tmp_path, "%snippet('simple-td')%")
+    config = _spec_without_snippets(tmp_path, "%snippet('simple-td')%")
     result = CliRunner().invoke(main, ["generate-wot-resources", "-c", str(config)])
     assert result.exit_code != 0
     assert "simple-td" in caplog.text + result.output

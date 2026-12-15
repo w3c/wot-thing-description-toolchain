@@ -106,7 +106,7 @@ known failures. `tests/README.md` lists what each test file checks.
 | `WARNING: Failed to parse JSON in snippet: *.json` | **Investigate** — snippet has invalid JSON syntax |
 | Any other `ERROR:` line | **Fix** — generation failed |
 
-Generation does not validate the snippets against the JSON Schema. Run `uv run python scripts/validate_snippets.py` after generation; it prints `FILE: PATH — MESSAGE` for each invalid snippet and exits 1. Fix before declaring the change complete.
+Generation does not validate the snippets against the JSON Schema. Run `uv run wot-toolchain validate-snippets --snippets resources/snippets --td-schema resources/gens/jsonschema/jsonschema.json --tm-schema resources/upstream/schemas/tm-json-schema-validation.json` after generation; it prints `FILE: PATH — MESSAGE` for each invalid snippet and exits 1. Fix before declaring the change complete.
 
 ### Failure Policy
 
@@ -132,7 +132,7 @@ A change is complete when all of these hold:
 
 1. `uv run wot-toolchain generate-wot-resources` exits without ERROR.
 2. `uv run pytest` passes with no failures.
-3. `uv run python scripts/validate_snippets.py` exits 0: Thing Description snippets in `resources/snippets/` validate against the generated JSON Schema, Thing Model snippets against the upstream TM JSON Schema. Every `.json` linked to a changed class or slot must pass; `validate: false` is only acceptable for non-TD/TM examples.
+3. `wot-toolchain validate-snippets` (command above) exits 0: Thing Description snippets in `resources/snippets/` validate against the generated JSON Schema, Thing Model snippets against the upstream TM JSON Schema. Every `.json` linked to a changed class or slot must pass; `validate: false` is only acceptable for non-TD/TM examples.
 4. HTML output is correct — see below.
 
 #### HTML Correctness
@@ -242,7 +242,7 @@ Files with high concurrent-edit risk. Check for in-progress PRs before touching.
 
 1. JSON Schema correctness — all td-next instance validations pass.
 2. HTML spec correctness — structure and vocabulary tables match `resources/upstream/html/index.html`.
-3. Snippet validity — `scripts/validate_snippets.py` exits 0.
+3. Snippet validity — `wot-toolchain validate-snippets` exits 0.
 4. Assertion CSVs — assertions match anchors in `index.html`.
 
 Out of scope for now: automated ontology/SHACL consistency.
