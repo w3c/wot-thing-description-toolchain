@@ -28,6 +28,7 @@ Die On: nothing
 
 SECTION_MARKER_ATTR = "data-wot-toolchain-section"
 _UNRESOLVED_LINK = re.compile(r'<u class="link-error"[^>]*>(.*?)</u>', re.DOTALL)
+_TAG_END_ON_NEXT_LINE = re.compile(r"(</?[A-Za-z][^<>]*?)\s*\n\s*(/?>)")
 
 
 def build_anchors_block(glossary_path: Path | None) -> str:
@@ -93,7 +94,7 @@ def process_fragments(
     body_parts: list[str] = []
     for sid, frag in zip(section_ids, fragments):
         body_parts.append(f'<span {SECTION_MARKER_ATTR}="{sid}"></span>')
-        body_parts.append(frag)
+        body_parts.append(_close_tags_on_their_line(frag))
 
     bs_source = "\n".join([
         BYOS_METADATA,
@@ -125,6 +126,14 @@ def process_fragments(
     processed_fragments = _split_by_markers(_extract_body(processed_html), section_ids)
     _require_resolved_links(section_ids, processed_fragments)
     return processed_fragments
+
+
+def _close_tags_on_their_line(fragment: str) -> str:
+    """Return the fragment with no tag closed on a line of its own.
+
+    Bikeshed reads a line that starts with ``>`` as a Markdown block quote.
+    """
+    return _TAG_END_ON_NEXT_LINE.sub(r"\1\2", fragment)
 
 
 def _require_resolved_links(section_ids: list[str], fragments: list[str]) -> None:
